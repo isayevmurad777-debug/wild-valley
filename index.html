@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V108</title>
+<title>Wild Valley — Survival · V109</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V108</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V109</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">56 DAYS OF SURVIVAL · V108</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V109</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V108'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V109'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V108 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V109 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -32644,6 +32644,370 @@ if(flowV42.debug&&window.wildValleyTestV44){
  };
 }
 /* /V108 */
+
+/* ============================================================
+   V109 — VULKAN DİYARI (15-ci mərhələ, 57–60-cı günlər) + FİNAL EKRANI.
+   1) Kampaniyaya 15-ci mərhələ: "Volcano Lands". campaignStageIndex-in sərt 13 həddi
+      siyahının uzunluğuna bağlandı.
+   2) Biom 'volcano': kül rəngli torpaq, seyrək meşə + yanmış gövdələr, lava gölməçələri və
+      çatları (basanda yandırır, heyvanlar dolanır), buxar, kül yağışı və qığılcımlar,
+      qırmızımtıl səma və duman, üfüqdə tüstüləyən böyük vulkan (içindən keçmək olmur),
+      arabir yer titrəməsi. Püskürmə daşları böyük vulkandan gəlir; bu diyarda püskürmə
+      hadisəsi tez-tez olur, 60-cı gün son püskürmə.
+   3) Final: 60-cı gecədən sonra sübhdə "60 gün sağ qaldın" ekranı (bir dəfə), sonra
+      sərbəst oyun davam edir.
+   ============================================================ */
+const errOnceV109=new Set();
+function safeV109(name,fn){try{return fn();}catch(e){if(!errOnceV109.has(name)){errOnceV109.add(name);console.warn('V109 '+name,e);try{logErrV98('V109 '+name,e);}catch(_){}}}}
+
+/* ---------- 1) Mərhələ ---------- */
+const VOLC_STAGE_V109=CAMPAIGN_STAGES.length;   // 14
+CAMPAIGN_STAGES.push({day:60,title:"Ash fields and the fire mountain",task:"Days 57–60: cross the ash fields. Keep off the lava cracks, shelter from eruptions and survive the last nights.",valley:"Volcano Lands"});
+campaignStageIndex=function(day=campaignDay()){
+ const calendar=Math.min(CAMPAIGN_STAGES.length-1,Math.floor((Math.max(1,day)-1)/4));
+ const cap=flowV42.step<9?0:!flowV42.strongHome?1:flowV42.eventsSurvived<1?2:CAMPAIGN_STAGES.length-1;
+ return Math.min(calendar,cap);
+};
+// Yaddaş yoxlaması mərhələni 0–13 ilə məhdudlaşdırırdı: 15-ci mərhələdə oyun yadda saxlanmır, köhnə
+// (etibarlı) yaddaş qalırdı. Yeni mərhələ də etibarlı sayılır.
+validateSaveV42=(c=>function(d){
+ if(d&&Number.isInteger(d.stage)&&d.stage>=14&&d.stage<CAMPAIGN_STAGES.length){const st=d.stage;d.stage=13;try{return c.call(this,d);}finally{d.stage=st;}}
+ return c.apply(this,arguments);
+})(validateSaveV42);
+// Səhifə açılanda yaddaş faylın əvvəlində (köhnə yoxlama ilə) oxunur: 15-ci mərhələnin yaddaşı rədd
+// olunub köhnə nüsxəyə düşürdü. Yeni yoxlama ilə yenidən oxunur və başlanğıc ekranı yenilənir.
+safeV109('boot',()=>{
+ const again=readSaveV42('latest')||readSaveV42('backup')||readSaveV42('safe');
+ if(!again||(bootSaveV42&&!((again.savedAt||0)>(bootSaveV42.savedAt||0))))return;
+ bootSaveV42=again;
+ const c=document.getElementById('continue42'),st=document.getElementById('startStatus42');if(c)c.hidden=false;
+ if(st)st.textContent="Saved game: Day "+Math.min(CAMPAIGN_STAGES[CAMPAIGN_STAGES.length-1].day,again.nights+1)+' · '+Math.round(again.player.health)+" health. You will have a short recovery period when you continue.";
+});
+const volcV109={active:false,built:false,root:null,k:0,cells:new Set(),big:null,pools:[],cracks:0,ash:null,embers:null,steam:[],smoke:[],glowMats:[],burnT:0,burnMsg:-99,tremor:55,tremorMsg:false,colorT:0,planCycle:-1,t:0,burns:0,tremors:0};
+const VOLC_COL_V109={ground:0x514943,dense:0x5E5A45,tall:0x736A4C};
+function volcanoLandV109(){return activeBiome==='volcano';}
+applyCampaignValleyTheme=(c=>function(i){
+ const r=c.apply(this,arguments);
+ if(i===VOLC_STAGE_V109)safeV109('theme',()=>{
+  activeBiome='volcano';setSeason('autumn');
+  volcColorsV109();refreshDenseGrass();
+ });
+ return r;
+})(applyCampaignValleyTheme);
+// Meşə seyrəlir: beş ağacdan biri qalır (yeri ağacın koordinatından asılıdır — yükləmədən sonra da eyni).
+function thinTreesV109(){
+ let n=0;
+ for(let i=trees.length-1;i>=0;i--){
+  const t=trees[i],h=Math.abs(Math.sin(t.x*12.9898+t.z*78.233)*43758.5453)%1;
+  if(h<.22)continue;
+  safeV109('treeFruit',()=>clearAttachedTreeFruits(t.root));disposeDynamicRoot(t.root);scene.remove(t.root);trees.splice(i,1);n++;
+ }
+ if(n)perfV43.treeDirty=true;
+ return n;
+}
+const ASH_MEADOW_V109=[0x6E6654,0x857A5E,0x5B5546];
+function ashMeadowV109(){
+ if(typeof meadowAccent==='undefined'||!meadowAccent||!meadowAccent.instanceColor)return;
+ const c=new THREE.Color();for(let i=0;i<meadowAccent.count;i++){c.setHex(ASH_MEADOW_V109[i%3]);meadowAccent.setColorAt(i,c);}
+ meadowAccent.instanceColor.needsUpdate=true;
+}
+refreshSeasonMeadow=(c=>function(){const r=c.apply(this,arguments);if(volcanoLandV109())safeV109('meadow',ashMeadowV109);return r;})(refreshSeasonMeadow);
+function volcColorsV109(){
+ safeV109('nearGrass',()=>{const m=typeof grassV48!=='undefined'&&grassV48.mesh&&grassV48.mesh.material;if(m&&m.color){if(volcV109.grassOrig===undefined)volcV109.grassOrig=m.color.getHex();if(m.color.getHex()!==0x6F6851)m.color.setHex(0x6F6851);}});
+ if(groundMesh.material.color.getHex()!==VOLC_COL_V109.ground)groundMesh.material.color.setHex(VOLC_COL_V109.ground);
+ if(denseGrassMat.color.getHex()!==VOLC_COL_V109.dense)denseGrassMat.color.setHex(VOLC_COL_V109.dense);
+ if(tallGrassMat.color.getHex()!==VOLC_COL_V109.tall)tallGrassMat.color.setHex(VOLC_COL_V109.tall);
+}
+spawnCampaignStageAnimals=(c=>function(i){
+ const r=c.apply(this,arguments);
+ if(i===VOLC_STAGE_V109&&!gameOver)safeV109('grazers',()=>spawnMixedGrazers(false));
+ return r;
+})(spawnCampaignStageAnimals);
+runCampaignMilestone=(c=>function(day){
+ if(day===60&&!campaignMilestonesDone.has(60)){
+  campaignMilestonesDone.add(60);
+  safeV109('final',()=>{requestEventV42('volcano',15);showEvent("🌋 DAY 60 · THE LAST NIGHT · the fire mountain is waking — survive until dawn!",5200);});
+  return;
+ }
+ return c.apply(this,arguments);
+})(runCampaignMilestone);
+
+/* ---------- 2) Biomun qurulması ---------- */
+function rngV109(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function cellV109(x,z){return ((Math.round(x/.8)+4096)<<13)|(Math.round(z/.8)+4096);}
+function lavaAtV109(x,z){return volcV109.cells.has(cellV109(x,z));}
+const glowTexV109=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.42)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);t.userData={shared:true};return t;})();
+function geoV109(pos,uv,idx){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));if(uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;}
+function matOffsetV109(m){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2;return m;}
+function pickVolcanoSpotV109(ax,az){
+ let best=null,bs=-1e9;const E=WORLD_V48.edge-150;
+ for(let k=0;k<12;k++){
+  const a=k/12*6.283+.3,x=ax+Math.cos(a)*235,z=az+Math.sin(a)*235;
+  if(Math.abs(x)>E||Math.abs(z)>E)continue;
+  const dA=Math.hypot(x-ALPINE_MOUNTAIN.x,z-ALPINE_MOUNTAIN.z);let s=Math.min(dA,420)*.5-Math.abs(terrainHeightAt(x,z))*6-(onWaterAt(x,z)?60:0);
+  for(const m of ALPINE_SATELLITES)s-=Math.max(0,180-Math.hypot(x-m.x,z-m.z));
+  if(s>bs){bs=s;best={x,z};}
+ }
+ return best||{x:THREE.MathUtils.clamp(ax+235,-E,E),z:THREE.MathUtils.clamp(az,-E,E)};
+}
+function buildBigVolcanoV109(root,ax,az){
+ const c=pickVolcanoSpotV109(ax,az),R=88,H=96,top=15,na=LOW_POWER?22:30,nr=6;
+ let base=1e9;for(let k=0;k<10;k++){const a=k/10*6.283;base=Math.min(base,terrainHeightAt(c.x+Math.cos(a)*R*.8,c.z+Math.sin(a)*R*.8));}
+ base-=5;
+ const pos=[],col=[],idx=[],rnd=rngV109(4401);
+ const rad=(a,u)=>(R-(R-top)*Math.pow(u,.82))*(1+Math.sin(a*5+u*3)*.07+Math.cos(a*11-u*2)*.035);
+ for(let j=0;j<=nr;j++)for(let i=0;i<=na;i++){
+  const a=i/na*6.283,u=j/nr,r=rad(a,u);
+  pos.push(Math.cos(a)*r,u*H+(j===nr?Math.sin(a*4)*2.2:0),Math.sin(a)*r);
+  const s=.2+.1*(.5+.5*Math.sin(a*7+u*9))+rnd()*.03,hot=Math.max(0,u-.72)*1.5;col.push(s+hot*.5,s*.92+hot*.12,s*.88);
+  if(j&&i){const b=j*(na+1)+i;idx.push(b,b-na-1,b-1,b-1,b-na-1,b-na-2);}
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+ const cone=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));cone.position.set(c.x,base,c.z);cone.frustumCulled=false;root.add(cone);
+ // Yamacdan axan lava zolaqları (dumandan təsirlənmir — gecə üfüqdə parlayır).
+ const lp=[],luv=[],li=[];let v=0;
+ for(let k=0;k<4;k++){
+  const a0=k*1.57+.5,n=10;
+  for(let j=0;j<=n;j++){const u=1-j/n*.62,a=a0+Math.sin(j*.7+k)*.07,r=rad(a,u)+.9,w=(1.2+j*.28),tx=-Math.sin(a),tz=Math.cos(a);
+   lp.push(Math.cos(a)*r-tx*w,u*H,Math.sin(a)*r-tz*w,Math.cos(a)*r+tx*w,u*H,Math.sin(a)*r+tz*w);luv.push(0,j*.5,1,j*.5);
+   if(j){li.push(v-2,v-1,v,v,v-1,v+1);}v+=2;}
+ }
+ const flowMat=lavaFlowMatV36.clone();flowMat.fog=false;flowMat.side=THREE.DoubleSide;
+ const flows=new THREE.Mesh(geoV109(lp,luv,li),flowMat);flows.position.copy(cone.position);flows.frustumCulled=false;root.add(flows);
+ // Krater parıltısı və tüstü sütunu.
+ const glowMat=new THREE.SpriteMaterial({map:glowTexV109,color:0xFF6A22,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+ const glow=new THREE.Sprite(glowMat);glow.position.set(c.x,base+H+6,c.z);glow.scale.set(92,62,1);root.add(glow);
+ const ns=LOW_POWER?5:8;
+ for(let i=0;i<ns;i++){const s=cloudSpriteV107(i);s.material.color.setHex(0x4A403C);s.userData.ph=i/ns;root.add(s);volcV109.smoke.push(s);}
+ volcV109.big={x:c.x,z:c.z,base,R,H,glow,glowMat,cone,flows};
+}
+function buildLavaV109(root,ax,az,rnd){
+ const V=volcV109,cells=V.cells,homes=[];
+ for(const h of [typeof playerHomeV36!=='undefined'?playerHomeV36:null,typeof starterV42!=='undefined'?starterV42:null])if(h&&Number.isFinite(h.x)&&Number.isFinite(h.z))homes.push(h);
+ const okSpot=(x,z,r)=>{
+  if(Math.hypot(x-ax,z-az)<16+r||onWaterAt(x,z)||blocked(x,z))return false;
+  for(const h of homes)if(Math.hypot(x-h.x,z-h.z)<13+r)return false;
+  const y=terrainHeightAt(x,z);for(let k=0;k<4;k++){const a=k*1.571;if(Math.abs(terrainHeightAt(x+Math.cos(a)*r,z+Math.sin(a)*r)-y)>.32||onWaterAt(x+Math.cos(a)*r,z+Math.sin(a)*r))return false;}
+  for(const t of trees)if(Math.hypot(t.x-x,t.z-z)<r+1.6)return false;
+  return true;
+ };
+ // --- gölməçələr ---
+ const dp=[],duv=[],di=[],rp=[],ri=[],gp=[],guv=[],gi=[];let dv=0,rv=0,gv=0;const want=LOW_POWER?5:8;
+ for(let t=0;t<90&&V.pools.length<want;t++){
+  const a=rnd()*6.283,d=20+rnd()*58,x=ax+Math.cos(a)*d,z=az+Math.sin(a)*d,r=2.1+rnd()*2.4;
+  if(!okSpot(x,z,r)||V.pools.some(p=>Math.hypot(p.x-x,p.z-z)<p.r+r+7))continue;
+  const y=terrainHeightAt(x,z),n=12,c0=dv;dp.push(x,y+.07,z);duv.push(x*.16,z*.16);dv++;
+  const r0=rv;
+  for(let i=0;i<n;i++){const an=i/n*6.283,rr=r*(.82+rnd()*.3),px=x+Math.cos(an)*rr,pz=z+Math.sin(an)*rr;
+   dp.push(px,y+.07,pz);duv.push(px*.16,pz*.16);dv++;
+   const ro=rr*(1.22+rnd()*.16),ox=x+Math.cos(an)*ro,oz=z+Math.sin(an)*ro;rp.push(px,y+.09,pz,ox,terrainHeightAt(ox,oz)+.05,oz);rv+=2;}
+  for(let i=0;i<n;i++){const j=(i+1)%n;di.push(c0,c0+1+j,c0+1+i);ri.push(r0+i*2,r0+j*2,r0+i*2+1,r0+i*2+1,r0+j*2,r0+j*2+1);}
+  const gs=r*1.75;gp.push(x-gs,y+.14,z-gs,x+gs,y+.14,z-gs,x+gs,y+.14,z+gs,x-gs,y+.14,z+gs);guv.push(0,0,1,0,1,1,0,1);gi.push(gv,gv+2,gv+1,gv,gv+3,gv+2);gv+=4;
+  for(let cx=-r;cx<=r;cx+=.8)for(let cz=-r;cz<=r;cz+=.8)if(cx*cx+cz*cz<r*r*.82)cells.add(cellV109(x+cx,z+cz));
+  V.pools.push({x,z,y,r});
+ }
+ // --- çatlar ---
+ const cp=[],cuv=[],ci=[],sp=[],suv=[],si=[];let cv=0,sv=0;const nCr=LOW_POWER?2:3;
+ for(let t=0;t<40&&V.cracks<nCr;t++){
+  let a=rnd()*6.283,d=22+rnd()*40,x=ax+Math.cos(a)*d,z=az+Math.sin(a)*d,head=a+1.57+(rnd()-.5)*.8;const pts=[];
+  const len=22+rnd()*16|0;
+  for(let i=0;i<len;i++){
+   if(Math.hypot(x-ax,z-az)<15||onWaterAt(x,z)||homes.some(h=>Math.hypot(x-h.x,z-h.z)<12)||V.pools.some(p=>Math.hypot(p.x-x,p.z-z)<p.r+1.5))break;
+   pts.push({x,z,h:head,w:.3+rnd()*.24});head+=(rnd()-.5)*.5;x+=Math.cos(head)*1.25;z+=Math.sin(head)*1.25;
+  }
+  if(pts.length<12)continue;
+  for(let i=0;i<pts.length;i++){
+   const p=pts[i],k=Math.min(1,i/3,(pts.length-1-i)/3),w=p.w*(.25+.75*k),nx=-Math.sin(p.h),nz=Math.cos(p.h);
+   const lx=p.x+nx*w,lz=p.z+nz*w,rx=p.x-nx*w,rz=p.z-nz*w;
+   cp.push(lx,terrainHeightAt(lx,lz)+.06,lz,rx,terrainHeightAt(rx,rz)+.06,rz);cuv.push(0,i*.4,.35,i*.4);
+   const gw=w*4.2,glx=p.x+nx*gw,glz=p.z+nz*gw,grx=p.x-nx*gw,grz=p.z-nz*gw;
+   sp.push(glx,terrainHeightAt(glx,glz)+.11,glz,p.x,terrainHeightAt(p.x,p.z)+.11,p.z,grx,terrainHeightAt(grx,grz)+.11,grz);suv.push(0,.5,.5,.5,1,.5);
+   if(i){ci.push(cv-2,cv,cv-1,cv-1,cv,cv+1);si.push(sv-3,sv,sv-2,sv-2,sv,sv+1,sv-2,sv+1,sv-1,sv-1,sv+1,sv+2);}
+   cv+=2;sv+=3;
+   cells.add(cellV109(p.x,p.z));if(i){const q=pts[i-1];cells.add(cellV109((p.x+q.x)/2,(p.z+q.z)/2));}
+  }
+  V.cracks++;
+ }
+ const lava=matOffsetV109(lavaFlowMatV36.clone());lava.side=THREE.DoubleSide;
+ const crust=matOffsetV109(new THREE.MeshLambertMaterial({color:0x1A1614,side:THREE.DoubleSide}));
+ const heat=new THREE.MeshBasicMaterial({map:glowTexV109,color:0xFF6418,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ V.glowMats.push(heat);
+ if(dv){const m=new THREE.Mesh(geoV109(dp,duv,di),lava);m.frustumCulled=false;root.add(m);const m2=new THREE.Mesh(geoV109(rp,null,ri),crust);m2.frustumCulled=false;root.add(m2);const m3=new THREE.Mesh(geoV109(gp,guv,gi),heat);m3.frustumCulled=false;m3.renderOrder=2;root.add(m3);}
+ if(cv){const m=new THREE.Mesh(geoV109(cp,cuv,ci),lava);m.frustumCulled=false;root.add(m);const m2=new THREE.Mesh(geoV109(sp,suv,si),heat);m2.frustumCulled=false;m2.renderOrder=2;root.add(m2);}
+ // --- buxar ---
+ const nv=Math.min(V.pools.length,LOW_POWER?2:3);
+ for(let i=0;i<nv;i++){const p=V.pools[i];for(let k=0;k<3;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:campPuffTexV35,color:0xD9D2CB,transparent:true,opacity:0,depthWrite:false}));s.userData={x:p.x,y:p.y,z:p.z,ph:k/3+i*.17};root.add(s);V.steam.push(s);}}
+}
+function buildCharredV109(root,ax,az,rnd){
+ const n=LOW_POWER?14:28,trunkG=new THREE.CylinderGeometry(.13,.3,1,6),brG=new THREE.CylinderGeometry(.035,.09,1,4);
+ trunkG.translate(0,.5,0);brG.translate(0,.5,0);
+ const mat=new THREE.MeshLambertMaterial({color:0x211C1A}),T=new THREE.InstancedMesh(trunkG,mat,n),B=new THREE.InstancedMesh(brG,mat,n*3);
+ const d=new THREE.Object3D();let made=0,bm=0;
+ for(let t=0;t<n*5&&made<n;t++){
+  const a=rnd()*6.283,r=10+rnd()*78,x=ax+Math.cos(a)*r,z=az+Math.sin(a)*r;
+  if(onWaterAt(x,z)||blocked(x,z)||lavaAtV109(x,z))continue;
+  const y=terrainHeightAt(x,z),h=3.2+rnd()*3.4,lean=(rnd()-.5)*.22,yawT=rnd()*6.283;
+  d.position.set(x,y-.1,z);d.rotation.set(lean,yawT,(rnd()-.5)*.2);d.scale.set(1+rnd()*.5,h,1+rnd()*.5);d.updateMatrix();T.setMatrixAt(made++,d.matrix);
+  for(let k=0;k<3;k++){const by=y+h*(.45+k*.17+rnd()*.06),ba=yawT+k*2.2+rnd();d.position.set(x,by,z);d.rotation.set(0,0,0);d.rotation.y=ba;d.rotateZ(.75+rnd()*.5);d.scale.set(1,1+rnd()*1.3,1);d.updateMatrix();B.setMatrixAt(bm++,d.matrix);}
+ }
+ T.count=made;B.count=bm;T.instanceMatrix.needsUpdate=true;B.instanceMatrix.needsUpdate=true;T.frustumCulled=false;B.frustumCulled=false;root.add(T);root.add(B);
+}
+function buildParticlesV109(){
+ const V=volcV109,mk=(n,size,color,add)=>{const pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*16-4;pos[i*3+2]=(Math.random()-.5)*30;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const m=new THREE.PointsMaterial({map:glowTexV109,color,size,transparent:true,opacity:0,depthWrite:false,fog:false,sizeAttenuation:true,blending:add?THREE.AdditiveBlending:THREE.NormalBlending});
+  const P=new THREE.Points(g,m);P.frustumCulled=false;P.renderOrder=4;scene.add(P);return P;};
+ V.ash=mk(LOW_POWER?130:260,.13,0x8E8782,false);V.embers=mk(LOW_POWER?26:54,.11,0xFF8A2E,true);
+}
+function buildVolcanoLandV109(){
+ const V=volcV109,A=flowV42.stageAnchor,p=camHolder.position;
+ const ax=A&&Number.isFinite(A.x)?A.x:p.x,az=A&&Number.isFinite(A.z)?A.z:p.z,rnd=rngV109(10957+Math.round(ax)*31+Math.round(az)*17);
+ V.root=new THREE.Group();V.root.name='volcanoLandV109';scene.add(V.root);
+ V.thinned=thinTreesV109();safeV109('meadow0',ashMeadowV109);
+ // Ev yanındakı çəmənliyin (V36) parlaq yaşıl otu da kül rənginə düşür; çıxanda geri qaytarılır.
+ safeV109('scenicGrass',()=>{V.tinted=[];scene.traverse(o=>{const m=o.isInstancedMesh&&o.material;if(m&&m.color&&typeof m.customProgramCacheKey==='function'&&m.customProgramCacheKey()==='meadow-wind-snow-v36'&&!V.tinted.some(t=>t.m===m)){V.tinted.push({m,hex:m.color.getHex()});m.color.setHex(0x7C7458);}});});
+ buildLavaV109(V.root,ax,az,rnd);buildCharredV109(V.root,ax,az,rnd);buildBigVolcanoV109(V.root,ax,az);
+ if(!V.ash)buildParticlesV109();
+ V.built=true;V.anchor={x:ax,z:az};
+}
+function disposeVolcanoLandV109(){
+ const V=volcV109;
+ if(V.root){V.root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry&&!o.isSprite&&!o.geometry.userData.shared)o.geometry.dispose();if(o.material&&o.material!==lavaFlowMatV36&&!o.material.userData.shared)o.material.dispose();});scene.remove(V.root);}
+ V.root=null;V.built=false;V.cells.clear();V.pools.length=0;V.cracks=0;V.steam.length=0;V.smoke.length=0;V.glowMats.length=0;V.big=null;
+ if(V.ash)V.ash.visible=false;if(V.embers)V.embers.visible=false;
+ safeV109('tintBack',()=>{for(const t of V.tinted||[])t.m.color.setHex(t.hex);V.tinted=null;});
+ safeV109('grassBack',()=>{const m=typeof grassV48!=='undefined'&&grassV48.mesh&&grassV48.mesh.material;if(m&&m.color&&V.grassOrig!==undefined)m.color.setHex(V.grassOrig);V.grassOrig=undefined;});
+}
+function movePointsV109(P,p,dt,vy,sway,t){
+ P.position.copy(p);const arr=P.geometry.attributes.position.array,wx=Math.sin(t*.37)*sway*dt,wz=Math.cos(t*.29)*sway*dt;
+ for(let i=0;i<arr.length;i+=3){
+  arr[i]+=wx+Math.sin(t*1.7+i)*.006;arr[i+2]+=wz+Math.cos(t*1.3+i)*.006;arr[i+1]+=vy*dt*(.7+(i%7)*.09);
+  if(arr[i+1]<-4)arr[i+1]+=16;else if(arr[i+1]>12)arr[i+1]-=16;
+  if(arr[i]>15)arr[i]-=30;else if(arr[i]<-15)arr[i]+=30;
+  if(arr[i+2]>15)arr[i+2]-=30;else if(arr[i+2]<-15)arr[i+2]+=30;
+ }
+ P.geometry.attributes.position.needsUpdate=true;
+}
+function volcanoTickV109(dt){
+ const V=volcV109,on=volcanoLandV109();V.t+=dt;
+ V.k+=((on?1:0)-V.k)*Math.min(1,dt*.6);if(V.k<.004)V.k=0;
+ if(V.built&&flowV42.restoring)disposeVolcanoLandV109();
+ if(on&&!V.built&&!journeying&&!flowV42.restoring&&flowV42.started)buildVolcanoLandV109();
+ if(!on&&V.built&&V.k===0)disposeVolcanoLandV109();
+ if(!on){if(V.ash&&V.k===0){V.ash.visible=false;V.embers.visible=false;}if(!V.built)return;}
+ const p=camHolder.position,erupt=worldEvent.active==='volcano',night=typeof skyNightBlend==='number'?skyNightBlend:0;
+ if(on){V.colorT-=dt;if(V.colorT<=0){V.colorT=1;volcColorsV109();}}
+ // lava parıltısı
+ const pulse=.3+Math.sin(V.t*1.7)*.05+Math.sin(V.t*4.3)*.025+night*.16+(erupt?.12:0);
+ for(const m of V.glowMats)m.opacity=pulse*V.k;
+ // buxar
+ for(const s of V.steam){const u=s.userData,ph=(V.t*.16+u.ph)%1;s.position.set(u.x+Math.sin(ph*5+u.ph*9)*ph*1.2,u.y+.5+ph*5.5,u.z+ph*1.5);s.scale.setScalar(1.4+ph*3.6);s.material.opacity=Math.sin(ph*Math.PI)*.3*V.k;}
+ // böyük vulkan
+ const B=V.big;
+ if(B){
+  B.glowMat.opacity=(.5+Math.sin(V.t*1.1)*.1+night*.25+(erupt?.25:0))*V.k;
+  for(const s of V.smoke){const ph=(V.t*(erupt?.05:.028)+s.userData.ph)%1;s.position.set(B.x+ph*46+Math.sin(ph*4+s.userData.ph*7)*8,B.base+B.H+4+ph*(erupt?110:74),B.z+ph*20);const w=34+ph*(erupt?120:84);s.scale.set(w,w*.5,1);s.material.opacity=Math.sin(ph*Math.PI)*(erupt?.8:.6)*V.k;s.material.color.setHex(0x4A403C).multiplyScalar(1-night*.55);s.visible=s.material.opacity>.01;}
+ }
+ // kül və qığılcımlar
+ if(V.ash){
+  const vis=V.k>.02;V.ash.visible=vis;V.embers.visible=vis;
+  if(vis){V.ash.material.opacity=V.k*.75*(1-night*.35);V.embers.material.opacity=V.k*(.55+night*.35);movePointsV109(V.ash,p,dt,-.75,.9,V.t);movePointsV109(V.embers,p,dt,1.25,.5,V.t+9);}
+ }
+ if(!on||!V.built||gameOver||journeying)return;
+ // lava yandırır
+ V.burnT-=dt;
+ if(V.burnT<=0&&lavaAtV109(p.x,p.z)&&p.y-terrainHeightAt(p.x,p.z)<2.3){
+  V.burnT=.55;V.burns++;hurtPlayer(6,'Lava');shake=Math.max(shake,.22);
+  if(elapsed-V.burnMsg>6){V.burnMsg=elapsed;showEvent('🔥 LAVA! Step back — the glowing ground burns',2400);}
+ }
+ // yer titrəməsi
+ V.tremor-=dt;
+ if(V.tremor<=0){
+  V.tremor=48+Math.random()*40;V.tremors++;shake=Math.max(shake,.3);
+  safeV109('rumble',()=>{rollV99(0,.5,3.2);});
+  if(!V.tremorMsg){V.tremorMsg=true;showEvent('🌋 The ground trembles · the fire mountain is restless',3200);}
+ }
+ // bu diyarda püskürmə tez-tez olur
+ const c=directorV42.cycle;
+ if(c!==V.planCycle){const first=V.planCycle<0;V.planCycle=c;if(!first&&c%2===0&&flowV42.step>=6)requestEventV42('volcano',15);}
+}
+/* ---------- Səma və duman ---------- */
+const ASH_TOP_V109=new THREE.Color(0x40302E),ASH_BOT_V109=new THREE.Color(0xB5633A),ASH_FOG_V109=new THREE.Color(0x7A5B4C),tmpColV109=new THREE.Color();
+updateAtmosphereVisuals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(volcV109.k>0)safeV109('sky',()=>{const k=volcV109.k,u=skyMat.uniforms,n=skyNightBlend;
+  u.top.value.lerp(ASH_TOP_V109,k*.8*(1-n*.6));u.bot.value.lerp(ASH_BOT_V109,k*.72*(1-n*.5));u.cover.value=Math.max(u.cover.value,.5*k);});
+ return r;
+})(updateAtmosphereVisuals);
+updateWeather=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0&&volcV109.k>0)safeV109('fog',()=>{const k=volcV109.k,F=scene.fog,n=typeof skyNightBlend==='number'?skyNightBlend:0;
+  tmpColV109.copy(ASH_FOG_V109).multiplyScalar(1-n*.7);F.color.lerp(tmpColV109,k*.55);F.far=THREE.MathUtils.lerp(F.far,Math.min(F.far,150),k);});
+ return r;
+})(updateWeather);
+/* ---------- Maneələr: lava və böyük vulkan ---------- */
+function bigVolcanoBlockedV109(x,z){const B=volcV109.big;return !!B&&(x-B.x)*(x-B.x)+(z-B.z)*(z-B.z)<(B.R*.9)*(B.R*.9);}
+blocked=(c=>function(x,z){if(volcV109.built&&bigVolcanoBlockedV109(x,z))return true;return c.apply(this,arguments);})(blocked);
+wildlifeBlockedV39=(c=>function(a,x,z){if(volcV109.built&&(volcV109.cells.has(cellV109(x,z))||bigVolcanoBlockedV109(x,z)))return true;return c.apply(this,arguments);})(wildlifeBlockedV39);
+// Püskürmə daşları bu diyarda böyük vulkandan atılır.
+spawnVolcanoRock=(c=>function(){
+ const B=volcV109.big;if(!volcV109.built||!B)return c.apply(this,arguments);
+ const ox=VOLCANO.x,oz=VOLCANO.z,oh=VOLCANO.h;VOLCANO.x=B.x;VOLCANO.z=B.z;VOLCANO.h=B.base+B.H;
+ try{return c.apply(this,arguments);}finally{VOLCANO.x=ox;VOLCANO.z=oz;VOLCANO.h=oh;}
+})(spawnVolcanoRock);
+
+/* ---------- 3) Final ekranı ---------- */
+const endV109={seen:false,open:false,el:null,shown:0};
+function endingStatsV109(){
+ const s=Math.floor(flowV42.seconds||0),h=Math.floor(s/3600),m=Math.floor(s%3600/60);
+ const rows=[['Days survived',String(Math.min(60,nightsSurvived))],['Time played',(h?h+' h ':'')+m+' min'],['Disasters survived',String(flowV42.eventsSurvived||0)]];
+ safeV109('statSeen',()=>{if(typeof mapV49!=='undefined'&&mapV49.seen)rows.push(['Animal species seen',String(Object.keys(mapV49.seen).length)]);});
+ safeV109('statDiff',()=>{rows.push(['Difficulty',DIFF_V92[diffV92.mode].label]);});
+ return rows;
+}
+function showEndingV109(force){
+ if(endV109.open||(!force&&endV109.seen))return false;
+ let el=endV109.el;
+ if(!el){
+  const st=document.createElement('style');
+  st.textContent='#end109{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(120,46,16,.55),rgba(8,10,9,.9));font-family:inherit;padding:16px;box-sizing:border-box}#end109[hidden]{display:none}#end109 .card{max-width:430px;width:100%;max-height:92vh;overflow:auto;background:#152a1f;border:1px solid #6d7a4a;border-radius:18px;padding:22px 20px;text-align:center;color:#e8e3c8;box-shadow:0 18px 60px rgba(0,0,0,.6)}#end109 .eye{letter-spacing:.22em;font-size:11px;color:#c9b877;font-weight:700}#end109 h2{margin:8px 0 6px;font-size:30px;line-height:1.1;color:#f3dca0}#end109 p{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#cfd3bd}#end109 table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}#end109 td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.09)}#end109 td:first-child{text-align:left;color:#b9c0a6}#end109 td:last-child{text-align:right;font-weight:700;color:#f3dca0}#end109 button{width:100%;padding:14px;border:0;border-radius:12px;background:#e0bf78;color:#1c2416;font-weight:800;font-size:15px;letter-spacing:.06em;cursor:pointer}';
+  document.head.appendChild(st);
+  el=endV109.el=document.createElement('div');el.id='end109';el.hidden=true;
+  el.innerHTML='<div class="card"><div class="eye">WILD VALLEY · THE END</div><h2>You survived 60 days</h2><p>From the first shelter in the Starting Forest to the fire mountain of the Volcano Lands. The valley is yours now.</p><table></table><button type="button">KEEP PLAYING</button></div>';
+  document.body.appendChild(el);
+  const close=e=>{if(e){e.preventDefault();e.stopPropagation();}endV109.open=false;el.hidden=true;flowV42.saveDue=1;showEvent('🌄 Free play · the valley goes on',3000);};
+  el.querySelector('button').addEventListener('click',close);
+  for(const ev of ['pointerdown','touchstart','mousedown','wheel'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+ }
+ el.querySelector('table').innerHTML=endingStatsV109().map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+ el.hidden=false;endV109.open=true;endV109.seen=true;endV109.shown++;flowV42.saveDue=1;
+ safeV109('unlock',()=>{if(document.pointerLockElement)document.exitPointerLock();});
+ return true;
+}
+function endingTickV109(){
+ if(nightsSurvived<57){if(endV109.seen&&!endV109.open)endV109.seen=false;return;}
+ if(endV109.seen||endV109.open||nightsSurvived<60||gameOver||journeying||!actionAllowedV42()||isNight()||dayT<.055||dayT>.4)return;
+ if(directorV42.active||combatNearV42())return;
+ showEndingV109(false);
+}
+hurtPlayer=(c=>function(){if(endV109.open)return;return c.apply(this,arguments);})(hurtPlayer);
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);if(d)d.endV109=!!endV109.seen;return d;})(snapshotV42);
+restoreV42=(c=>async function(d){const r=await c.apply(this,arguments);safeV109('endRestore',()=>{endV109.seen=!!(d&&d.endV109);endV109.open=false;if(endV109.el)endV109.el.hidden=true;});return r;})(restoreV42);
+
+/* ---------- Bağlantılar ---------- */
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0){safeV109('volcano',()=>volcanoTickV109(dt));safeV109('ending',endingTickV109);}
+ return r;
+})(updateAnimals);
+if(flowV42.debug&&window.wildValleyTestV44){
+ window.wildValleyTestV44.v109={
+  go:()=>{flowV42.step=Math.max(flowV42.step,9);flowV42.strongHome=true;flowV42.eventsSurvived=Math.max(1,flowV42.eventsSurvived||0);nightsSurvived=56;dayT=.3;updateCampaignProgress();return campaignStageIndex();},
+  ending:()=>showEndingV109(true),
+  state:()=>({stage:campaignStageIndex(),day:campaignDay(),biome:activeBiome,built:volcV109.built,k:+volcV109.k.toFixed(2),thinned:volcV109.thinned,trees:trees.length,pools:volcV109.pools.length,cracks:volcV109.cracks,cells:volcV109.cells.size,big:volcV109.big?{x:Math.round(volcV109.big.x),z:Math.round(volcV109.big.z),base:+volcV109.big.base.toFixed(1)}:null,burns:volcV109.burns,tremors:volcV109.tremors,end:{seen:endV109.seen,open:endV109.open},errs:[...errOnceV109]})
+ };
+}
+/* /V109 */
 
 
 
