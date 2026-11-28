@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V109</title>
+<title>Wild Valley — Survival · V110</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V109</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V110</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V109</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V110</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V109'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V110'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V109 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V110 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33008,6 +33008,275 @@ if(flowV42.debug&&window.wildValleyTestV44){
  };
 }
 /* /V109 */
+
+/* ============================================================
+   V110 — VULKAN DİYARININ HEYVANI VƏ SON BOSS.
+   1) LAVA KƏRTƏNKƏLƏSİ: lava gölməçələrində yaşayır; oyunçu 13 m-ə yaxınlaşanda üzə çıxır,
+      boğazı közərir, bir od topu tüpürür və yenidən batır. Üzdə olanda vurmaq olur.
+   2) OD EJDAHASI (son boss): 60-cı gecə dağdan enir. Uzaqdan üç od topu püskürür, yaxında
+      nərə çəkib düz xətlə şığıyır, sonra bir neçə saniyə dayanır (vurmaq vaxtı). Lavadan
+      keçir. Öldürülməsə sübhdə dağa qayıdır və sərbəst oyunda hər 4-cü gecə yenə gəlir.
+      60-cı gecə V107 planında "sakit" idi — indi boss gecəsidir.
+   3) Final ekranına "Fire Drake" sətri.
+   ============================================================ */
+const errOnceV110=new Set();
+function safeV110(name,fn){try{return fn();}catch(e){if(!errOnceV110.has(name)){errOnceV110.add(name);console.warn('V110 '+name,e);try{logErrV98('V110 '+name,e);}catch(_){}}}}
+
+/* ---------- Ortaq: od topları ---------- */
+const fireV110={list:[],hits:0,shots:0};
+function shootFireV110(from,dmg,cause,speed){
+ const p=camHolder.position,target=new THREE.Vector3(p.x+playerVelV44.x*.4,p.y+.9,p.z+playerVelV44.z*.4),d=from.distanceTo(target),sp=(speed||14)+Math.min(6,d*.22);
+ const v=target.clone().sub(from).normalize().multiplyScalar(sp);v.y+=2*d/sp;
+ const s=new THREE.Sprite(alphaOstrichMatV84('fire'));s.position.copy(from);s.scale.set(1.1,1.1,1);scene.add(s);
+ fireV110.list.push({s,v,t:0,dmg,cause});fireV110.shots++;
+ try{sHissV44();}catch(e){}
+}
+function fireTickV110(dt){
+ const L=fireV110.list;if(!L.length)return;
+ const p=camHolder.position,cx=p.x,cy=p.y+.9,cz=p.z;
+ for(let i=L.length-1;i>=0;i--){
+  const f=L[i],q=f.s.position,ox=q.x,oy=q.y,oz=q.z;f.t+=dt;f.v.y-=4*dt;q.addScaledVector(f.v,dt);
+  f.s.scale.setScalar(.95+Math.sin(f.t*28)*.16);
+  const sx=q.x-ox,sy=q.y-oy,sz=q.z-oz,l2=sx*sx+sy*sy+sz*sz||1e-6,tt=THREE.MathUtils.clamp(((cx-ox)*sx+(cy-oy)*sy+(cz-oz)*sz)/l2,0,1);
+  const near=Math.hypot(cx-(ox+sx*tt),cy-(oy+sy*tt),cz-(oz+sz*tt));
+  let done=false;
+  if(!gameOver&&near<.95){
+   const shelter=protectedByShelter();hurtPlayer(shelter?Math.ceil(f.dmg*.3):f.dmg,f.cause);fireV110.hits++;shake=Math.max(shake,.4);
+   if(shelter)showEvent('🛖 Your shelter took most of the fire',1400);
+   safeV110('burst',()=>fireBurstV84(q.x,q.y-.4,q.z,4));done=true;
+  }else{
+   const g=terrainHeightAt(q.x,q.z);
+   if(q.y<=g+.15||f.t>3.6||(f.t>.15&&blocked(q.x,q.z)&&q.y<g+3)){safeV110('burstG',()=>fireBurstV84(q.x,Math.max(g,q.y-.2),q.z,LOW_POWER?3:5));done=true;}
+  }
+  if(done){scene.remove(f.s);L.splice(i,1);}
+ }
+}
+
+/* ---------- 1) Lava kərtənkələsi ---------- */
+const salV110={hint:false,spawnT:1,respawn:new Map(),risen:0,spits:0,bites:0,kills:0};
+const salMatsV110={eye:new THREE.MeshBasicMaterial({color:0xFFC83A}),glow:new THREE.MeshBasicMaterial({color:0xFF7A22})};
+salMatsV110.eye.userData.shared=true;salMatsV110.glow.userData.shared=true;
+function salGeosV110(){
+ const C=geoV103.cache;let G=C.get('salV110');if(G)return G;
+ const B=0x3A2A26,D=0x1E1614,O=0xFF7A22,body=[],head=[];
+ ptV103(body,geoV103.ico2,B,[.34,.2,.72],[0,.24,.1]);
+ ptV103(body,geoV103.ico,B,[.28,.17,.42],[0,.22,.66]);
+ ptV103(body,geoV103.taperUp,B,[.15,.95,.11],[0,.2,1.3],[1.5708,0,0]);
+ ptV103(body,geoV103.cone,D,[.085,.55,.065],[0,.2,2.02],[1.5708,0,0]);
+ for(const s of [-1,1])for(const z of [-.2,.58]){
+  ptV103(body,geoV103.ico,D,[.1,.075,.2],[s*.37,.13,z],[0,0,s*.5]);
+  ptV103(body,geoV103.ico,D,[.11,.04,.14],[s*.5,.04,z-.12]);
+ }
+ for(let k=0;k<7;k++)ptV103(body,geoV103.cone,O,[.045,.13+(k%2)*.05,.045],[0,.46-Math.abs(k-2.5)*.012,-.36+k*.2]);
+ const spots=[[.2,.36,-.2],[-.22,.35,.05],[.24,.33,.3],[-.2,.34,.5],[.14,.33,.78],[-.12,.3,.95],[.3,.26,-.05],[-.3,.27,.3]];
+ for(const p of spots)ptV103(body,geoV103.ico,O,[.085,.03,.1],p);
+ ptV103(body,geoV103.ico,O,[.2,.05,.5],[0,.1,.1]);
+ ptV103(head,geoV103.ico2,B,[.25,.15,.3],[0,0,-.16]);
+ ptV103(head,geoV103.ico,B,[.19,.1,.24],[0,-.01,-.42]);
+ ptV103(head,geoV103.ico,D,[.17,.05,.24],[0,-.11,-.36]);
+ for(const s of [-1,1]){ptV103(head,geoV103.ico,D,[.07,.035,.1],[s*.15,.12,-.26],[0,0,s*.3]);ptV103(head,geoV103.ico,O,[.035,.02,.05],[s*.1,.14,-.05]);}
+ G={body:bakeV103(body),head:bakeV103(head)};C.set('salV110',G);return G;
+}
+function makeSalamanderV110(pool,idx){
+ const G=salGeosV110(),root=new THREE.Group();root.userData.noOptV78=true;
+ meshV103(root,G.body,0x3A2A26);
+ const head=new THREE.Group();head.position.set(0,.27,-.6);root.add(head);meshV103(head,G.head,0x3A2A26);
+ for(const s of [-1,1]){const e=new THREE.Mesh(geoV103.ico,salMatsV110.eye);e.scale.set(.04,.04,.04);e.position.set(s*.16,.1,-.3);head.add(e);}
+ const glow=new THREE.Mesh(geoV103.ico,salMatsV110.glow);glow.scale.set(.13,.07,.16);glow.position.set(0,-.1,-.12);head.add(glow);
+ const s=THREE.MathUtils.clamp(pool.r*.42,1,1.5);root.scale.setScalar(s);root.position.set(pool.x,pool.y-.32*s,pool.z);root.rotation.y=Math.random()*6.283;scene.add(root);
+ const a={root,head,glowV110:glow,hp:4,maxHp:4,damage:8,meat:2,speed:0,attackCd:0,salamanderV110:true,poolV110:pool,poolIdxV110:idx,nightStay:true,ownYV63:true,optimizedV43:true,sizedV55:true,plumpedV66:true,
+  baseScale:s,phase:Math.random()*6.283,wander:0,stS:'hide',tS:1.5+Math.random()*3,upS:0,bitS:false};
+ animals.push(a);return a;
+}
+function updateSalamanderV110(a,dt){
+ if(dt<=0||a.hp<=0)return true;
+ const P=a.poolV110,p=camHolder.position,q=a.root.position,dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz)||.001;
+ const safe=protectedByShelter();a.tS-=dt;
+ let up=a.upS,glow=1;
+ if(a.stS==='hide'){up=Math.max(0,up-dt*2);if(a.tS<=0&&d<13&&d>1.2&&!safe&&!gameOver&&volcanoLandV109()){a.stS='rise';a.tS=.55;a.bitS=false;salV110.risen++;
+   if(!salV110.hint){salV110.hint=true;showEvent('🦎 LAVA SALAMANDER · it surfaces from the lava to spit fire — strike while it is up, or keep away from the pools',5200);}}}
+ else if(a.stS==='rise'){up=Math.min(1,up+dt/.55);turnCreatureToward(a.root,dx,dz,dt,7);if(a.tS<=0){a.stS='aim';a.tS=.6;}}
+ else if(a.stS==='aim'){up=1;turnCreatureToward(a.root,dx,dz,dt,9);glow=1+(1-Math.max(0,a.tS)/.6)*1.6;
+  if(a.tS<=0){a.stS='hold';a.tS=1.1+Math.random()*.5;if(d<24&&!gameOver){const from=new THREE.Vector3();a.head.getWorldPosition(from);from.y+=.15;shootFireV110(from,a.damage,'Lava salamander fire',13);salV110.spits++;}}}
+ else if(a.stS==='hold'){up=1;turnCreatureToward(a.root,dx,dz,dt,4);if(a.tS<=0){a.stS='sink';a.tS=.6;}}
+ else{up=Math.max(0,up-dt/.6);if(a.tS<=0){a.stS='hide';a.tS=4.2+Math.random()*2.8;}}
+ // çox yaxına gələni dişləyir
+ if(up>.7&&!a.bitS&&d<P.r+1.5&&!gameOver&&!safe){a.bitS=true;salV110.bites++;hurtPlayer(7,'Lava salamander');shake=Math.max(shake,.25);}
+ a.upS=up;const e=up*up*(3-2*up);
+ q.x=P.x;q.z=P.z;q.y=P.y-.32*a.baseScale+e*(.36*a.baseScale+.22)+Math.sin(elapsed*1.6+a.phase)*.012;
+ a.root.rotation.x=e*.34;a.head.rotation.x=-e*.3+Math.sin(elapsed*2.2+a.phase)*.03;
+ const g=a.glowV110;g.scale.set(.13*glow,.07*glow,.16*glow);
+ return true;
+}
+function salamanderTickV110(dt){
+ const S=salV110;S.spawnT-=dt;if(S.spawnT>0)return;S.spawnT=2;
+ if(!volcanoLandV109()||!volcV109.built||journeying||flowV42.restoring||calmV92())return;
+ const pools=volcV109.pools,n=Math.min(pools.length,LOW_POWER?3:4),p=camHolder.position;
+ for(let i=0;i<n;i++){
+  if(animals.some(a=>a.salamanderV110&&a.poolIdxV110===i))continue;
+  const P=pools[i],t=S.respawn.get(i);
+  if(t===undefined){makeSalamanderV110(P,i);S.respawn.set(i,-1);continue;}
+  if(t===-1){S.respawn.set(i,elapsed+120);continue;}       // öldürülüb və ya mərhələ təmizlənib
+  if(elapsed>=t&&Math.hypot(p.x-P.x,p.z-P.z)>30){makeSalamanderV110(P,i);S.respawn.set(i,-1);}
+ }
+}
+
+/* ---------- 2) Od Ejdahası ---------- */
+const drakeV110={defeated:false,hp:null,night:-1,cd:0,warned:false,alive:null,bar:null,barHp:-1,roarMsg:false,spawns:0,hits:0,mats:null,leftMsg:-1};
+const DRAKE_V110={hp:80,bite:24,fire:11,scale:1.85};
+function drakeNightV110(n){n=n||nightsSurvived+1;return n===60||(n>60&&n%4===0&&!drakeV110.defeated);}
+nightKindV107=(c=>function(n){if(!nightV107.force&&drakeNightV110(n||nightsSurvived+1))return 'boss';return c.apply(this,arguments);})(nightKindV107);
+// V107-nin boşluğu: Nəhəng Kirpi hər cüt gecədə (12-dən sonra) gəlirdi — yəni "sakit" gecələr 12-ci
+// gecədən sonra sakit deyildi. İndi yalnız kirpi gecələrində (klassik, N%8===5: 13, 21, 29…) gəlir.
+giantQuillNightV45=function(){return isNight()&&nightsSurvived>=11&&flowV42.step>=6&&nightKindV107()==='classic'&&(nightsSurvived+1)%8===5;};
+function drakeMatsV110(){
+ if(drakeV110.mats)return drakeV110.mats;
+ const M={body:new THREE.MeshLambertMaterial({color:0x4A3836,emissive:0x34100A}),dark:new THREE.MeshLambertMaterial({color:0x241A1A,emissive:0x1C0805}),
+  belly:new THREE.MeshLambertMaterial({color:0xFF8A3A,emissive:0xC2410C}),scale:new THREE.MeshLambertMaterial({color:0xFFA040,emissive:0xD9480F})};
+ for(const k in M)M[k].userData.shared=true;
+ M.hot=[reptileCoatV37(M.belly),reptileCoatV37(M.scale)];for(const m of [...M.hot,reptileCoatV37(M.body),reptileCoatV37(M.dark)])m.userData.shared=true;
+ return drakeV110.mats=M;
+}
+function spawnDrakeV110(force){
+ const D=drakeV110;if(D.alive&&animals.includes(D.alive))return false;
+ if(!force&&(calmV92()||gameOver||journeying))return false;
+ const p=camHolder.position,B=volcV109.big,toB=B?Math.atan2(B.z-p.z,B.x-p.x):Math.random()*6.283,probe={fireDrakeV110:true,wadeV44:true};let c=null;
+ for(let t=0;t<30&&!c;t++){const a=toB+(Math.random()-.5)*(t<12?1.2:6.283),d=44+Math.random()*8,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;
+  if(!onWaterAt(x,z)&&!wildlifeBlockedV39(probe,x,z)&&Math.abs(terrainHeightAt(x,z)-p.y)<14)c={x,z};}
+ if(!c)return false;
+ const M=drakeMatsV110(),root=new THREE.Group();root.position.set(c.x,terrainHeightAt(c.x,c.z),c.z);
+ const rig=buildDinosaurV37(root,true,M.body,M.dark,M.belly,M.scale);
+ root.scale.setScalar(DRAKE_V110.scale);root.rotation.y=Math.atan2(-(p.x-c.x),-(p.z-c.z));scene.add(root);
+ const hp=Number.isFinite(D.hp)&&D.hp>0?Math.min(DRAKE_V110.hp,D.hp):DRAKE_V110.hp;
+ const a={root,legs:rig.legs,tailJoints:rig.tailJoints,hp,maxHp:DRAKE_V110.hp,damage:DRAKE_V110.bite,speed:3.3,attackCd:0,meat:0,fireDrakeV110:true,wadeV44:true,nightStay:true,hunting:true,ownYV63:true,
+  baseScale:DRAKE_V110.scale,phase:Math.random()*6.283,wander:0,stD:'stalk',tD:1.2,cdBreath:2.5,cdCharge:5,gaitD:0,jawD:0,shotsD:0,cxD:0,czD:-1,leftD:0,hitD:false};
+ animals.push(a);D.alive=a;D.spawns++;D.roarMsg=false;
+ sGrowl();setTimeout(()=>{try{sGrowl();}catch(e){}},420);shake=Math.max(shake,.6);threatPingV44('FIRE DRAKE',c.x,c.z,8);
+ showEvent('🔥🦖 THE FIRE DRAKE comes down from the mountain · hide from its fire, sidestep its charge, strike when it stops!',6000);
+ return true;
+}
+function updateDrakeV110(a,dt){
+ if(dt<=0||a.hp<=0)return true;
+ const D=drakeV110,p=camHolder.position,q=a.root.position,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.001,rig=a.root.userData.valleyRigV37;
+ a.tD-=dt;a.cdBreath-=dt;a.cdCharge-=dt;a.cdBite=(a.cdBite||0)-dt;let moved=0,fast=false,jaw=0,lean=0;const reach=animalContactDistance(a)+1.3;
+ if(a.stD==='leave'){
+  const B=volcV109.big;let vx=-dx,vz=-dz;if(B){vx=B.x-q.x;vz=B.z-q.z;}
+  moved=wildlifeStepV39(a,vx,vz,5.2,dt);fast=true;if(d>85||a.tD<-40)a.removeV110=true;
+ }else if(a.stD==='stalk'){
+  if(d>7)moved=wildlifeStepV39(a,dx,dz,a.speed,dt);else turnCreatureToward(a.root,dx,dz,dt,4);
+  if(!gameOver&&a.tD<=0){
+   if(d<reach&&a.cdBite<=0){a.stD='bite';a.tD=.5;}
+   else if(d<34&&d>8&&a.cdBreath<=0){a.stD='breath';a.tD=1.5;a.shotsD=0;}
+   else if(d<22&&a.cdCharge<=0){a.stD='roar';a.tD=.95;sGrowl();if(!D.roarMsg){D.roarMsg=true;showEvent('🦖 It rears and roars — the CHARGE comes in a straight line. Step sideways!',3600);}}
+  }
+ }else if(a.stD==='bite'){
+  // yaxın məsafə: qısa xəbərdarlıqdan sonra dişləyir (geri çəkilən qaçır)
+  turnCreatureToward(a.root,dx,dz,dt,7);jaw=.6;lean=-.1;
+  if(a.tD<=0){a.stD='stalk';a.tD=.6;a.cdBite=2.6+Math.random()*.8;if(d<reach+.2&&!gameOver){D.hits++;hurtPlayer(protectedByShelter()?5:14,'Fire Drake bite');knockPlayerV44(dx/d,dz/d,.9);shake=Math.max(shake,.4);}}
+ }else if(a.stD==='breath'){
+  turnCreatureToward(a.root,dx,dz,dt,5);jaw=.55;lean=.08;
+  const due=a.tD<1.0?(a.tD<.7?(a.tD<.4?3:2):1):0;
+  if(a.shotsD<due){a.shotsD++;const from=new THREE.Vector3();(rig&&rig.head?rig.head:a.root).getWorldPosition(from);from.y-=.2;shootFireV110(from,DRAKE_V110.fire,'Fire Drake breath',15);}
+  if(a.tD<=0){a.stD='stalk';a.tD=.8;a.cdBreath=6+Math.random()*2.5;}
+ }else if(a.stD==='roar'){
+  turnCreatureToward(a.root,dx,dz,dt,6);jaw=.7;lean=.15;
+  if(a.tD<=0){const tx=p.x+playerVelV44.x*.3-q.x,tz=p.z+playerVelV44.z*.3-q.z,tl=Math.hypot(tx,tz)||1;a.cxD=tx/tl;a.czD=tz/tl;a.leftD=tl+9;a.stD='charge';a.tD=2.6;a.hitD=false;a.detourHoldV44=0;a.detourV44=0;
+   if(a.detV107){a.detV107.path=null;a.detV107.hold=0;a.detV107.t=0;a.detV107.prog=0;}}
+ }else if(a.stD==='charge'){
+  const ox=q.x,oz=q.z;fast=true;jaw=.35;lean=-.07;
+  moved=wildlifeStepV39(a,a.cxD,a.czD,8.4,dt);a.leftD-=moved;
+  const sx=q.x-ox,sz=q.z-oz,sl=sx*sx+sz*sz||1e-6,st=THREE.MathUtils.clamp(((p.x-ox)*sx+(p.z-oz)*sz)/sl,0,1),near=Math.hypot(p.x-(ox+sx*st),p.z-(oz+sz*st));
+  if(!a.hitD&&Math.min(near,Math.hypot(p.x-q.x,p.z-q.z))<animalContactDistance(a)+.8&&Math.abs(p.y-q.y)<4.5&&!gameOver){
+   a.hitD=true;D.hits++;hurtPlayer(protectedByShelter()?Math.ceil(a.damage*.3):a.damage,'Fire Drake');knockPlayerV44(a.cxD,a.czD,2.2);shake=Math.max(shake,.6);sGrowl();
+  }
+  if(moved===0||a.leftD<=0||a.tD<=0){a.stD='recover';a.tD=1.9;a.cdCharge=5.5+Math.random()*2.5;}
+ }else{ // recover: dayanır — vurmaq vaxtı
+  turnCreatureToward(a.root,dx,dz,dt,1.6);lean=-.05;if(a.tD<=0){a.stD='stalk';a.tD=.5;}
+ }
+ q.y=terrainHeightAt(q.x,q.z);
+ // animasiya: ayaqlar, quyruq, çənə, közərən qarın
+ const run=moved>0;a.gaitD+=dt*(run?(fast?9:4.6):1.2);
+ if(a.legs)for(let i=0;i<a.legs.length;i++)a.legs[i].rotation.x=Math.sin(a.gaitD+(i?Math.PI:0))*(run?(fast?.6:.36):.03);
+ if(a.tailJoints)for(let i=0;i<a.tailJoints.length;i++)a.tailJoints[i].rotation.y=Math.sin(elapsed*(fast?5:2.1)+a.phase-i*.55)*(.07+i*.022);
+ a.jawD+=(jaw-a.jawD)*Math.min(1,dt*9);
+ if(rig){if(rig.jaw)rig.jaw.rotation.x=a.jawD;if(rig.head)rig.head.rotation.x=-a.jawD*.35+Math.sin(elapsed*1.3+a.phase)*.03;}
+ a.root.rotation.x=THREE.MathUtils.lerp(a.root.rotation.x,lean,Math.min(1,dt*6));
+ return true;
+}
+function drakeBarV110(){
+ const D=drakeV110,a=D.alive&&animals.includes(D.alive)&&D.alive.hp>0?D.alive:null;
+ if(!a){if(D.bar&&!D.bar.hidden)D.bar.hidden=true;D.barHp=-1;return;}
+ if(!D.bar){
+  const st=document.createElement('style');
+  st.textContent='#drake110{position:fixed;left:50%;transform:translateX(-50%);top:136px;z-index:30;width:min(58vw,280px);padding:5px 9px 7px;border-radius:11px;background:rgba(20,10,8,.74);border:1px solid rgba(255,138,58,.55);color:#ffd9b0;font:800 11px/1.2 inherit;letter-spacing:.12em;text-align:center;pointer-events:none}#drake110[hidden]{display:none}#drake110 i{display:block;height:7px;margin-top:4px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}#drake110 u{display:block;height:100%;background:linear-gradient(90deg,#ff5a1e,#ffb347);border-radius:5px}@media (max-width:767px){#drake110{top:214px}}';
+  document.head.appendChild(st);D.bar=document.createElement('div');D.bar.id='drake110';D.bar.innerHTML='🔥 FIRE DRAKE<i><u></u></i>';document.body.appendChild(D.bar);
+ }
+ if(D.bar.hidden)D.bar.hidden=false;
+ const hp=Math.max(0,Math.ceil(a.hp));if(hp!==D.barHp){D.barHp=hp;D.bar.querySelector('u').style.width=Math.max(0,Math.min(100,a.hp/a.maxHp*100)).toFixed(0)+'%';}
+}
+function drakeTickV110(dt){
+ const D=drakeV110,N=nightsSurvived+1;
+ for(let i=animals.length-1;i>=0;i--)if(animals[i].removeV110)removeAnimal(animals[i]);
+ let a=D.alive;if(a&&(!animals.includes(a)||a.hp<=0)){a=D.alive=null;}
+ if(a){
+  D.hp=a.hp;
+  // közərən qarın
+  const M=D.mats;if(M)for(const m of M.hot)m.emissiveIntensity=.75+Math.sin(elapsed*3.1)*.2+(a.stD==='breath'||a.stD==='roar'?.5:0);
+  if(a.stD!=='leave'&&(!isNight()||!volcanoLandV109()||journeying)){a.stD='leave';a.tD=0;if(D.leftMsg!==N){D.leftMsg=N;showEvent('🌄 Dawn · the Fire Drake limps back to its mountain',3600);}}
+ }
+ safeV110('bar',drakeBarV110);
+ if(a||D.defeated&&N<=60)return;
+ if(!isNight()||!volcanoLandV109()||!volcV109.built||!drakeNightV110(N)||calmV92()||gameOver||journeying||!actionAllowedV42()||flowV42.step<6)return;
+ if(D.night!==N){D.night=N;D.cd=14+Math.random()*6;D.warned=false;D.done=false;}
+ if(D.done)return;
+ D.cd-=dt;
+ if(D.cd<7&&!D.warned){D.warned=true;shake=Math.max(shake,.35);safeV110('roll',()=>rollV99(0,.6,3.5));showEvent('🌋 The mountain roars · something huge is coming down the slope…',4200);}
+ if(D.cd<=0){if(spawnDrakeV110())D.done=true;else D.cd=3;}
+}
+/* ---------- Bağlantılar ---------- */
+updateWildOstrichV44=(c=>function(a,dt){
+ if(a&&a.salamanderV110){const r=safeV110('salAI',()=>updateSalamanderV110(a,dt));return r===undefined?true:r;}
+ if(a&&a.fireDrakeV110){const r=safeV110('drakeAI',()=>updateDrakeV110(a,dt));return r===undefined?true:r;}
+ return c.apply(this,arguments);
+})(updateWildOstrichV44);
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0){safeV110('fire',()=>fireTickV110(dt));safeV110('sal',()=>salamanderTickV110(dt));safeV110('drake',()=>drakeTickV110(dt));}
+ return r;
+})(updateAnimals);
+// Ejdaha lavadan keçir (V109 lava xanaları onun üçün maneə deyil), böyük vulkana isə girmir.
+wildlifeBlockedV39=(c=>function(a,x,z){
+ if(a&&a.fireDrakeV110&&volcV109.built){volcV109.built=false;try{return c.apply(this,arguments)||bigVolcanoBlockedV109(x,z);}finally{volcV109.built=true;}}
+ return c.apply(this,arguments);
+})(wildlifeBlockedV39);
+hitAnimal=(c=>function(animal){
+ const drake=animal&&animal.fireDrakeV110&&animal.hp>0,sal=animal&&animal.salamanderV110&&animal.hp>0;
+ let pos=null;if(drake)pos=animal.root.position.clone();
+ // batmış kərtənkələ zərbədən üzə çıxır
+ if(sal&&animal.stS==='hide'){animal.stS='rise';animal.tS=.4;}
+ const r=c.apply(this,arguments);
+ if(sal&&animal.hp<=0)safeV110('salDead',()=>{salV110.kills++;});
+ if(drake&&animal.hp<=0&&!drakeV110.defeated)safeV110('drakeDead',()=>{
+  drakeV110.defeated=true;drakeV110.hp=0;drakeV110.alive=null;addMeteor(3);addFang(2);flowV42.saveDue=1;shake=Math.max(shake,.7);
+  for(let i=0;i<3;i++)fireBurstV84(pos.x+(Math.random()-.5)*3,pos.y+1+i*1.2,pos.z+(Math.random()-.5)*3,LOW_POWER?4:6);
+  showEvent('🏆 THE FIRE DRAKE IS SLAIN · the mountain falls silent. +3 meteor shards, +2 fangs',6500);
+ });
+ return r;
+})(hitAnimal);
+animalNameV42=(c=>function(a){return a&&a.fireDrakeV110?'Fire Drake':a&&a.salamanderV110?'Lava salamander':c.apply(this,arguments);})(animalNameV42);
+animalIconV49=(c=>function(a){return a&&a.fireDrakeV110?'🔥':a&&a.salamanderV110?'🦎':c.apply(this,arguments);})(animalIconV49);
+animalRadius=(c=>function(a){return a&&a.fireDrakeV110?2.2:a&&a.salamanderV110?.8:c.apply(this,arguments);})(animalRadius);
+farRemovableV48=(c=>function(a){return a&&(a.fireDrakeV110||a.salamanderV110)?false:c.apply(this,arguments);})(farRemovableV48);
+endingStatsV109=(c=>function(){const rows=c.apply(this,arguments);if(!calmV92())rows.push(['Fire Drake',drakeV110.defeated?'Slain':'Escaped']);return rows;})(endingStatsV109);
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);if(d)d.drakeV110={defeated:!!drakeV110.defeated,hp:Number.isFinite(drakeV110.hp)?drakeV110.hp:null};return d;})(snapshotV42);
+restoreV42=(c=>async function(d){const r=await c.apply(this,arguments);safeV110('restore',()=>{const s=d&&d.drakeV110;drakeV110.defeated=!!(s&&s.defeated);drakeV110.hp=s&&Number.isFinite(s.hp)?s.hp:null;drakeV110.alive=null;drakeV110.night=-1;salV110.respawn.clear();});return r;})(restoreV42);
+if(flowV42.debug&&window.wildValleyTestV44){
+ window.wildValleyTestV44.v110={
+  drake:()=>spawnDrakeV110(true),
+  state:()=>({kind:nightKindV107(),drake:drakeV110.alive?{st:drakeV110.alive.stD,hp:drakeV110.alive.hp}:null,defeated:drakeV110.defeated,dHits:drakeV110.hits,sal:animals.filter(a=>a.salamanderV110).map(a=>a.stS),salStats:{risen:salV110.risen,spits:salV110.spits,bites:salV110.bites,kills:salV110.kills},fire:{shots:fireV110.shots,hits:fireV110.hits,live:fireV110.list.length},errs:[...errOnceV110]})
+ };
+}
+/* /V110 */
 
 
 
