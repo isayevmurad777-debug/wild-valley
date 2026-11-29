@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V112</title>
+<title>Wild Valley — Survival · V113</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V112</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V113</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V112</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V113</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V112'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V113'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V112 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V113 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33332,6 +33332,78 @@ function quietSweepV112(dt){
 updateAnimals=(c=>function(dt){const r=c.apply(this,arguments);if(dt>0)safeV112('sweep',()=>quietSweepV112(dt));return r;})(updateAnimals);
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v112={state:()=>({...quietV112,errs:[...errOnceV112]})};
 /* /V112 */
+
+/* ============================================================
+   V113 — AYI GÖZLƏRİ, DAHA GÜCLÜ AYILAR VƏ GECƏ PİŞİKLƏRİ.
+   1) Ayı gözü: studiya modelində göz kürəsi (r=.042) kəllənin içində (mərkəzdən .30,
+      səth .36) qalırdı və tükün altında görünmürdü. İndi göz səthdədir: açıq xəz halqası,
+      kəhrəba qüzehli qişa, qara bəbək, ağ parıltı və qaş çıxıntısı. Gecə ayılarının
+      (duman ayısı) parlayan gözü saxlanılır.
+   2) Güc: ayılar (qonur, boz, ağ, duman) can ×1.5, zərbə +4, sürət ×1.1 — ilk günlərdə
+      tədricən (3-cü gündən 12-ci günə qədər artır). Cavan ayılar: can ×1.5, zərbə +3,
+      sürət +0.4. Dağ leopardları: can ×1.5, zərbə ×1.25.
+   ============================================================ */
+const errOnceV113=new Set();
+function safeV113(name,fn){try{return fn();}catch(e){if(!errOnceV113.has(name)){errOnceV113.add(name);console.warn('V113 '+name,e);try{logErrV98('V113 '+name,e);}catch(_){}}}}
+
+/* ---------- 1) Ayı gözləri ---------- */
+const eyeV113={built:0,missed:0};
+function bearEyesV113(model,palette){
+ const u=model.userData||{};let head=u.headPivot||null;const old=[];
+ model.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters&&Math.abs(o.geometry.parameters.radius-.042)<.002)old.push(o);});
+ if(!old.length){eyeV113.missed++;return;}
+ if(!head)head=old[0].parent;
+ // Mövcud materiallar: burun (tünd), diş (ağ), burun-ağız (açıq), kəllə (xəz) — yeni çəkiliş çağırışı az olsun.
+ let dark=null,white=null,light=null,coat=null;
+ head.traverse(o=>{if(!o.isMesh||!o.geometry)return;const t=o.geometry.type,p=o.geometry.parameters||{};
+  if(t==='DodecahedronGeometry'&&Math.abs(p.radius-.085)<.003)dark=o.material;
+  else if(t==='DodecahedronGeometry'&&Math.abs(p.radius-.36)<.01)coat=o.material;
+  else if(t==='ConeGeometry'&&!white)white=o.material;
+  else if(t==='CylinderGeometry'&&!light)light=o.material;});
+ const glow=!!(palette&&palette.bearEye),irisMat=glow?old[0].material:LMV78(0x9C5F22,null,false,0x3A2006,.3);
+ dark=dark||LMV78(0x140d08);white=white||LMV78(0xfefce8);light=light||coat||dark;coat=coat||light;
+ const G=eyeV113.geo||(eyeV113.geo={ball:new THREE.SphereGeometry(1,10,8),flat:new THREE.SphereGeometry(1,8,6)});
+ G.ball.userData.shared=true;G.flat.userData.shared=true;
+ const zAxis=new THREE.Vector3(0,0,1);
+ for(const side of [-1,1]){
+  const n=new THREE.Vector3(side*.205,.1,.268),g=new THREE.Group();g.name='eyeV113';g.position.copy(n);g.quaternion.setFromUnitVectors(zAxis,n.clone().normalize());
+  const part=(geo,mat,sx,sy,sz,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=false;g.add(m);return m;};
+  part(G.flat,light,.092,.078,.03,0,-.004,-.012);                 // açıq xəz halqası
+  part(G.ball,irisMat,.042,.042,.022,0,0,.004);                       // qüzehli qişa
+  part(G.ball,dark,glow?.018:.025,glow?.018:.025,.012,0,0,.02);     // bəbək
+  part(G.ball,white,.009,.009,.006,-side*.012,.014,.03);          // parıltı
+  const brow=part(G.flat,coat,.082,.026,.05,0,.058,.026);brow.rotation.z=-side*.32;   // qaş çıxıntısı (sərt baxış)
+  head.add(g);
+ }
+ for(const o of old)if(o.parent)o.parent.remove(o);
+ eyeV113.built++;
+}
+createBearModelV78=(c=>function(palette){
+ const model=c.apply(this,arguments);
+ safeV113('eyes',()=>bearEyesV113(model,palette||PALETTE_V78.natural));
+ return model;
+})(createBearModelV78);
+
+/* ---------- 2) Güc ---------- */
+const boostV113={t:0,bears:0,young:0,leopards:0};
+function boostPassV113(dt){
+ const B=boostV113;B.t-=dt;if(B.t>0)return;B.t=.5;
+ // İlk günlərdə yeni oyunçu üçün tədricən: 3-cü gündən 12-ci günə qədər tam gücə çatır.
+ const k=THREE.MathUtils.clamp((campaignDay()-3)/9,0,1);
+ for(const a of animals){
+  if(a.boostV113||!a.root||!(a.hp>0))continue;
+  if(a.youngBearV108){a.boostV113=true;a.hp=Math.round(a.hp*1.5);a.maxHp=a.hp;a.damage=(a.damage||10)+3;a.speed=(a.speed||5.2)+.4;B.young++;}
+  else if(a.mountainV107){a.boostV113=true;a.hp=Math.round(a.hp*1.5);a.maxHp=a.hp;a.damage=Math.round((a.damage||10)*1.25);B.leopards++;}
+  else if(a.dayBear||a.fogBearV64){
+   a.boostV113=true;const full=a.maxHp&&a.hp<a.maxHp?a.hp/a.maxHp:1;
+   const hp=Math.round((a.maxHp||a.hp)*(1+.5*k));a.maxHp=hp;a.hp=Math.max(1,Math.round(hp*full));
+   a.damage=Math.round((a.damage||20)+4*k);a.speed=(a.speed||2.2)*(1+.1*k);B.bears++;
+  }
+ }
+}
+updateAnimals=(c=>function(dt){const r=c.apply(this,arguments);if(dt>0)safeV113('boost',()=>boostPassV113(dt));return r;})(updateAnimals);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v113={state:()=>({eyes:{built:eyeV113.built,missed:eyeV113.missed},boost:{bears:boostV113.bears,young:boostV113.young,leopards:boostV113.leopards},errs:[...errOnceV113]})};
+/* /V113 */
 
 
 
