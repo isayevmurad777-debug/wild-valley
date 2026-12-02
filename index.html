@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V115</title>
+<title>Wild Valley — Survival · V116</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V115</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V116</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V115</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V116</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V115'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V116'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V115 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V116 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33603,6 +33603,259 @@ if(flowV42.debug){
   nb.parentNode.insertBefore(b,nb.nextSibling);});
 }
 /* /V115 */
+
+/* ============================================================
+   V116 — İLK GÜNLƏRİN SİNEMATİK GÖRÜNÜŞÜ + EV YÜKSƏLİŞLƏRİ.
+   1) Hər günün öz çaları: dərənin palitrası gündən-günə dəyişir (əsas / qızılı / dumanlı
+      firuzəyi / gərgin bənövşəyi), birinci dərədə çalar güclüdür, sübh və qürubda isti
+      "qızıl saat" əlavə olunur. Hər sübh qısa gün başlığı görünür ("DAY 2 · …").
+   2) Ev yüksəlişləri (3 səviyyə, günlər keçdikcə açılır, 🏠 menyusundan):
+      Lv1 Cozy (3-cü gün, 25 odun): fənər, odun yığını, skamya, çiçəklər, baca tüstüsü; ev canı +25%.
+      Lv2 Homestead (8-ci gün, 40 odun + 25 daş): fənərli hasar, daş cığır; can +60%, evin
+          içində yavaş sağalma.
+      Lv3 Stronghold (16-cı gün, 60 odun + 60 daş): gözətçi qülləsi və bayraq, bostan;
+          can ×2, evə dəyən zərər −30%.
+      Evin öz quruluşu (divar, toqquşma, yaddaş) dəyişmir — bəzəklər ətrafına qurulur.
+      Ev uçsa səviyyə sıfırlanır, yeni ev tikiləndə səviyyə qalır.
+   ============================================================ */
+const errOnceV116=new Set();
+function safeV116(name,fn){try{return fn();}catch(e){if(!errOnceV116.has(name)){errOnceV116.add(name);console.warn('V116 '+name,e);try{logErrV98('V116 '+name,e);}catch(_){}}}}
+
+/* ---------- 1) Gündən-günə çalar, qızıl saat, gün başlığı ---------- */
+const DAY_TINTS_V116=[null,
+ {name:'Golden light',c:0xFFC46E,a:.3,k:.06},
+ {name:'Misty day',   c:0x7FD3DA,a:.3,k:.04},
+ {name:'Storm light', c:0x5A4E86,a:.34,k:.1}];
+const dayV116={card:null,shown:-1,cardT:0,golden:0,tmp:new THREE.Color(),gold:new THREE.Color(0xFFB45A),force:null};
+function dayVariantV116(){return dayV116.force!==null?dayV116.force:(campaignDay()-1)%4;}
+// V114 palitrasını oxuyan yer: hədəf rənglər günün variantına görə sürüşdürülür.
+moodTickV114=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ safeV116('dayTint',()=>{
+  const M=moodV114,i=moodStageV114(),T=MOODS_V114[i];if(!T||M.k<=0)return;
+  const V=DAY_TINTS_V116[dayVariantV116()];
+  if(V){const t=dayV116.tmp.setHex(V.c),rr=Math.min(1,dt*.6)*V.a;M.top.lerp(t,rr*.55);M.bot.lerp(t,rr);M.fog.lerp(t,rr);}
+  // birinci dərə: ilk günlərdə çalar güclü olsun
+  const boost=(i===0?.14:0)+(V?V.k:0),want=T.k+boost;
+  if(moodV114.on&&flowV42.started&&!journeying)M.k+=(want-M.k)*Math.min(1,dt*.7);
+ });
+ return r;
+})(moodTickV114);
+// Qızıl saat: sübh (06–08) və qürub (18–20:30) vaxtı isti çalar.
+function goldenHourV116(){
+ const h=gameHourFloat();let g=0;
+ if(h>=5.6&&h<8.4)g=1-Math.abs(h-7)/1.4;else if(h>=17.6&&h<20.6)g=1-Math.abs(h-19.1)/1.5;
+ return Math.max(0,g);
+}
+updateWeather=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0)safeV116('golden',()=>{
+  if(typeof volcanoLandV109==='function'&&volcanoLandV109())return;
+  const storm=typeof skyStormBlend==='number'?skyStormBlend:0,g=goldenHourV116()*(1-storm*.7)*(moodV114.on?1:0);
+  dayV116.golden+=(g-dayV116.golden)*Math.min(1,dt*.8);const a=dayV116.golden;if(a<.01)return;
+  scene.fog.color.lerp(dayV116.gold,a*.3);hemi.color.lerp(dayV116.gold,a*.28);sun.color.lerp(dayV116.gold,a*.35);
+  const u=skyMat.uniforms;u.bot.value.lerp(dayV116.gold,a*.3);
+ });
+ return r;
+})(updateWeather);
+function dayCardV116(){
+ const D=dayV116,day=campaignDay();
+ if(D.shown===-1){D.shown=day;return;}            // oyun açılanda göstərmə
+ if(day===D.shown||!flowV42.started||journeying||gameOver||flowV42.step<4)return;
+ if(isNight()||dayT<.052||dayT>.2){if(dayT>.2)D.shown=day;return;}
+ D.shown=day;
+ if(!D.card){
+  const st=document.createElement('style');
+  st.textContent='#day116{position:fixed;left:0;right:0;top:27%;z-index:26;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s ease;color:#fff3d6;text-shadow:0 3px 18px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}#day116.on{opacity:1}#day116 b{display:block;font:900 clamp(30px,8vw,54px)/1 inherit;letter-spacing:.22em;margin-left:.22em}#day116 span{display:block;margin-top:8px;font:800 clamp(11px,3vw,15px)/1.2 inherit;letter-spacing:.3em;margin-left:.3em;color:#ffd99a}#day116 i{display:block;width:min(46vw,220px);height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#ffd99a,transparent)}';
+  document.head.appendChild(st);D.card=document.createElement('div');D.card.id='day116';D.card.innerHTML='<b></b><i></i><span></span>';document.body.appendChild(D.card);
+ }
+ const V=DAY_TINTS_V116[dayVariantV116()],stage=CAMPAIGN_STAGES[campaignStageIndex()];
+ D.card.querySelector('b').textContent='DAY '+day;
+ D.card.querySelector('span').textContent=(stage?stage.valley:'')+(V?' · '+V.name:'');
+ D.card.classList.add('on');D.cardT=3.4;
+}
+function dayCardTickV116(dt){
+ const D=dayV116;safeV116('card',dayCardV116);
+ if(D.cardT>0){D.cardT-=dt;if(D.cardT<=0&&D.card)D.card.classList.remove('on');}
+}
+
+/* ---------- 2) Ev yüksəlişləri ---------- */
+const HOME_UP_V116=[null,
+ {name:'Cozy home', day:3, wood:25,stone:0, hp:1.25,info:'Lantern, woodpile, bench and chimney smoke · house health +25%'},
+ {name:'Homestead', day:8, wood:40,stone:25,hp:1.6, info:'Lantern fence and stone path · health +60% · you slowly heal indoors'},
+ {name:'Stronghold',day:16,wood:60,stone:60,hp:2,   info:'Watchtower, flag and garden · health ×2 · the house takes 30% less damage'}];
+const homeUpV116={level:0,gate:0,root:null,key:'',home:null,smoke:[],glow:null,glass:null,flag:null,t:0,healT:0,hint:0,btn:null,chk:0,built:0};
+function homeV116(){return typeof playerHomeV36!=='undefined'?playerHomeV36:null;}
+function homeNextV116(){return HOME_UP_V116[homeUpV116.level+1]||null;}
+function homeUpgradeStateV116(){
+ const U=homeUpV116,h=homeV116(),n=homeNextV116();
+ if(!h)return {ok:false,why:'Build a wooden, stone or ice house first'};
+ if(!n)return {ok:false,why:'Fully upgraded',max:true};
+ if(campaignDay()<n.day)return {ok:false,why:'Unlocks on day '+n.day,n};
+ if(inv.wood<n.wood||inv.stone<n.stone)return {ok:false,why:'Needs '+n.wood+' wood'+(n.stone?' + '+n.stone+' stone':''),n};
+ return {ok:true,n};
+}
+function upgradeHomeV116(free){
+ const U=homeUpV116,S=homeUpgradeStateV116(),h=homeV116();
+ if(!h){showEvent('🏠 '+S.why,2200);return false;}
+ const n=homeNextV116();if(!n){showEvent('🏠 Your home is fully upgraded',1800);return false;}
+ if(!free&&!S.ok){showEvent('🏠 '+n.name+' · '+S.why,2400);shake=Math.max(shake,.06);return false;}
+ const c=houseCenterV45(h),p=camHolder.position;if(!c)return false;
+ if(!free&&Math.hypot(p.x-c.x,p.z-c.z)>c.r+9){showEvent('🏠 Walk to your house to upgrade it',2000);return false;}
+ if(!free){addWood(-n.wood);if(n.stone)addStone(-n.stone);}
+ if(U.level===0)U.gate=Math.atan2(p.z-c.z,p.x-c.x);     // qapı tərəfi: yüksəldəndə dayandığın tərəf
+ U.level++;U.key='';flowV42.saveDue=1;closeHouseMenu();sPlace(true);shake=Math.max(shake,.2);
+ safeV116('hp',()=>houseStateV45(h));
+ showEvent('🏠⬆ HOME LEVEL '+U.level+' · '+n.name.toUpperCase()+' · '+n.info,5200);
+ return true;
+}
+// Can çoxaldıcısı: houseStateV45 növ dəyişəndə max-ı sıfırlayır, ondan sonra tətbiq olunur.
+houseStateV45=(c=>function(h){
+ const r=c.apply(this,arguments);
+ if(h&&h===homeV116()&&h.kindV45&&HOUSE_MAX_V45[h.kindV45]){
+  const up=HOME_UP_V116[homeUpV116.level],want=Math.round(HOUSE_MAX_V45[h.kindV45]*(up?up.hp:1));
+  if(h.maxV45!==want&&h.maxV45>0){const ratio=Math.min(1,h.hpV45/h.maxV45);h.maxV45=want;h.hpV45=Math.max(h.hpV45>0?1:0,Math.round(want*ratio));}
+ }
+ return r;
+})(houseStateV45);
+damageHouseAtV45=(c=>function(pos,amount,cause){
+ if(homeUpV116.level>=3&&homeV116()){const k=houseCenterV45(homeV116());if(k&&Math.hypot(pos.x-k.x,pos.z-k.z)<=k.r+2.8)amount=Math.max(1,amount*.7);}
+ return c.call(this,pos,amount,cause);
+})(damageHouseAtV45);
+function disposeHomeDecorV116(){
+ const U=homeUpV116;
+ if(U.root){U.root.traverse(o=>{if(o.isSprite)return;if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();if(o.material&&o.material.userData&&o.material.userData.ownV116)o.material.dispose();});scene.remove(U.root);}
+ U.root=null;U.smoke.length=0;U.glow=null;U.glass=null;U.flag=null;U.key='';U.home=null;
+}
+function buildHomeDecorV116(h){
+ const U=homeUpV116,c=houseCenterV45(h);if(!c)return false;
+ disposeHomeDecorV116();
+ const L=U.level,r=THREE.MathUtils.clamp(c.r,2.2,4.6),g=U.gate,root=new THREE.Group();root.name='homeDecorV116';root.position.set(c.x,0,c.z);
+ const G=geoV103,list=[],glass=[],lamps=[];
+ const gy=(dx,dz)=>Math.max(0,terrainHeightAt(c.x+dx,c.z+dz));
+ const at=(ang,rad)=>({x:Math.cos(ang)*rad,z:Math.sin(ang)*rad});
+ const WOOD=0x8A5A32,DARK=0x4A3220,POST=0x6B4526,STONE=0x8B8F92,STONE2=0x6F7376,LEAF=0x5E9A46,RED=0xC8473A,YEL=0xE8C24A,SOIL=0x4A3524,IRON=0x2B2A2A,THATCH=0xB89A52;
+ const lantern=(ang,rad,h)=>{const q=at(ang,rad),y=gy(q.x,q.z);
+  ptV103(list,G.cyl,POST,[.06,h,.06],[q.x,y+h/2,q.z]);ptV103(list,G.box,POST,[.42,.06,.06],[q.x+Math.cos(ang+1.57)*.18,y+h-.04,q.z+Math.sin(ang+1.57)*.18],[0,-ang-1.57,0]);
+  const lx=q.x+Math.cos(ang+1.57)*.36,lz=q.z+Math.sin(ang+1.57)*.36,ly=y+h-.3;
+  ptV103(list,G.box,IRON,[.2,.05,.2],[lx,ly+.15,lz]);ptV103(list,G.box,IRON,[.2,.04,.2],[lx,ly-.13,lz]);
+  ptV103(glass,G.box,0xFFFFFF,[.15,.24,.15],[lx,ly,lz]);lamps.push(lx,ly,lz);};
+ // --- Lv1: fənər, odun yığını, skamya, çiçək qutuları ---
+ lantern(g+.55,r+1.05,2.1);
+ {const q=at(g+2.25,r+.95),y=gy(q.x,q.z);for(let i=0;i<7;i++){const row=i<4?0:1,k=row?i-4:i;ptV103(list,G.cyl,i%2?WOOD:DARK,[.13,1.05,.13],[q.x+Math.cos(g+2.25+1.57)*((k-(row?1:1.5))*.28),y+.14+row*.24,q.z+Math.sin(g+2.25+1.57)*((k-(row?1:1.5))*.28)],[1.5708,0,-(g+2.25)]);}}
+ {const q=at(g-1.35,r+.85),y=gy(q.x,q.z),ry=-(g-1.35)+1.57;ptV103(list,G.box,WOOD,[1.3,.07,.36],[q.x,y+.45,q.z],[0,ry,0]);ptV103(list,G.box,WOOD,[1.3,.34,.06],[q.x-Math.cos(g-1.35)*.17,y+.72,q.z-Math.sin(g-1.35)*.17],[0,ry,0]);
+  for(const s of [-.5,.5])ptV103(list,G.box,DARK,[.08,.45,.32],[q.x+Math.cos(g-1.35+1.57)*s,y+.22,q.z+Math.sin(g-1.35+1.57)*s],[0,ry,0]);}
+ for(const s of [-.34,.34]){const q=at(g+s,r+.55),y=gy(q.x,q.z);ptV103(list,G.box,DARK,[.62,.26,.32],[q.x,y+.13,q.z],[0,-(g+s)+1.57,0]);
+  for(let k=0;k<4;k++)ptV103(list,G.ico,[RED,YEL,0xE98BC0,0xFFFFFF][k],[.08,.08,.08],[q.x+Math.cos(g+s+1.57)*((k-1.5)*.14),y+.36+(k%2)*.05,q.z+Math.sin(g+s+1.57)*((k-1.5)*.14)]);
+  for(let k=0;k<3;k++)ptV103(list,G.ico,LEAF,[.11,.07,.11],[q.x+Math.cos(g+s+1.57)*((k-1)*.18),y+.29,q.z+Math.sin(g+s+1.57)*((k-1)*.18)]);}
+ // --- Lv2: fənərli hasar və daş cığır ---
+ if(L>=2){
+  const R=r+3.3,n=Math.max(10,Math.round(2*Math.PI*R/1.7)),gap=.5;
+  for(let i=0;i<n;i++){
+   const a=i/n*6.283,da=Math.atan2(Math.sin(a-g),Math.cos(a-g));if(Math.abs(da)<gap)continue;
+   const q=at(a,R),y=gy(q.x,q.z);ptV103(list,G.box,POST,[.13,1.05,.13],[q.x,y+.52,q.z],[0,-a,0]);ptV103(list,G.cone,POST,[.11,.16,.11],[q.x,y+1.13,q.z]);
+   const a2=(i+1)/n*6.283,d2=Math.atan2(Math.sin(a2-g),Math.cos(a2-g));
+   if(Math.abs(d2)>=gap){const q2=at(a2,R),y2=gy(q2.x,q2.z),mx=(q.x+q2.x)/2,mz=(q.z+q2.z)/2,len=Math.hypot(q2.x-q.x,q2.z-q.z),ry=-Math.atan2(q2.z-q.z,q2.x-q.x),sl=Math.atan2(y2-y,len);
+    for(const hh of [.42,.82])ptV103(list,G.box,WOOD,[len,.07,.05],[mx,(y+y2)/2+hh,mz],[0,ry,sl]);}
+   if(i%4===1)lantern(a,R,1.75);
+  }
+  for(const s of [-1,1]){const q=at(g+s*gap,R),y=gy(q.x,q.z);ptV103(list,G.box,DARK,[.2,1.9,.2],[q.x,y+.95,q.z]);}
+  {const q1=at(g-gap,R),q2=at(g+gap,R),y=Math.max(gy(q1.x,q1.z),gy(q2.x,q2.z));ptV103(list,G.box,DARK,[Math.hypot(q2.x-q1.x,q2.z-q1.z)+.3,.16,.2],[(q1.x+q2.x)/2,y+1.9,(q1.z+q2.z)/2],[0,-Math.atan2(q2.z-q1.z,q2.x-q1.x),0]);}
+  for(let i=0;i<7;i++){const rad=r+.6+i*(R-r-.4)/6,q=at(g+Math.sin(i*1.7)*.05,rad),y=gy(q.x,q.z);ptV103(list,G.cyl,i%2?STONE:STONE2,[.42+(i%3)*.06,.07,.36],[q.x,y+.035,q.z],[0,i*.9,0]);}
+ }
+ // --- Lv3: gözətçi qülləsi, bayraq, bostan ---
+ let flagPos=null;
+ if(L>=3){
+  const q=at(g+2.5,r+3.3),y=gy(q.x,q.z),H=4.1;
+  for(const sx of [-1,1])for(const sz of [-1,1])ptV103(list,G.cyl,POST,[.1,H,.1],[q.x+sx*.85,y+H/2,q.z+sz*.85]);
+  for(const hh of [1.3,2.6]){ptV103(list,G.box,WOOD,[1.8,.07,.07],[q.x,y+hh,q.z-.85]);ptV103(list,G.box,WOOD,[1.8,.07,.07],[q.x,y+hh,q.z+.85]);ptV103(list,G.box,WOOD,[.07,.07,1.8],[q.x-.85,y+hh,q.z]);ptV103(list,G.box,WOOD,[.07,.07,1.8],[q.x+.85,y+hh,q.z]);}
+  ptV103(list,G.box,WOOD,[2.2,.12,2.2],[q.x,y+H,q.z]);
+  for(const sx of [-1,1]){ptV103(list,G.box,DARK,[.07,.6,2.2],[q.x+sx*1.06,y+H+.36,q.z]);ptV103(list,G.box,DARK,[2.2,.6,.07],[q.x,y+H+.36,q.z+sx*1.06]);}
+  for(const sx of [-1,1])for(const sz of [-1,1])ptV103(list,G.cyl,POST,[.07,1.5,.07],[q.x+sx*.98,y+H+.8,q.z+sz*.98]);
+  ptV103(list,G.cone,THATCH,[1.75,1.05,1.75],[q.x,y+H+2.05,q.z],[0,.785,0]);
+  for(let k=0;k<8;k++)ptV103(list,G.box,WOOD,[.5,.05,.07],[q.x+1.12,y+.35+k*.48,q.z]);
+  for(const s of [-.25,.25])ptV103(list,G.box,POST,[.06,H,.06],[q.x+1.12,y+H/2,q.z+s]);
+  ptV103(list,G.cyl,DARK,[.04,2.2,.04],[q.x,y+H+3.5,q.z]);flagPos={x:q.x,y:y+H+4.2,z:q.z};
+  lantern(g+2.5+.25,r+3.3-1.6,2);
+  for(const s of [0,1]){const b=at(g+1.25+s*.55,r+1.9),by=gy(b.x,b.z),ry=-(g+1.25+s*.55);
+   ptV103(list,G.box,SOIL,[1.5,.16,.8],[b.x,by+.08,b.z],[0,ry,0]);for(let k=0;k<5;k++)ptV103(list,G.ico,k%2?LEAF:0x7DB45A,[.13,.16,.13],[b.x+Math.cos(g+1.25+s*.55+1.57)*((k-2)*.27),by+.26,b.z+Math.sin(g+1.25+s*.55+1.57)*((k-2)*.27)]);}
+ }
+ const geo=mergeBakedV91(list);geo.computeBoundingSphere();
+ const mesh=new THREE.Mesh(geo,blockyV85.on?solidV103(WOOD):bakeV91.mat);mesh.castShadow=!LOW_POWER;mesh.receiveShadow=true;root.add(mesh);
+ if(glass.length){const gg=mergeBakedV91(glass);const gm=new THREE.MeshBasicMaterial({color:0xFFC66B});gm.userData.ownV116=true;U.glass=new THREE.Mesh(gg,gm);root.add(U.glass);
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(lamps,3));
+  const pm=new THREE.PointsMaterial({map:glowTexV109,color:0xFFB45A,size:1.5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:false});pm.userData.ownV116=true;
+  U.glow=new THREE.Points(pg,pm);U.glow.frustumCulled=false;U.glow.renderOrder=3;root.add(U.glow);}
+ // baca tüstüsü
+ const top=(c.y||gy(0,0))+ (h.kindV45==='ice'?3.9:5.2);
+ for(let i=0;i<(LOW_POWER?2:3);i++){const sm=new THREE.SpriteMaterial({map:campPuffTexV35,color:0xD8D4CE,transparent:true,opacity:0,depthWrite:false});sm.userData.ownV116=true;const s=new THREE.Sprite(sm);s.userData={ph:i/3,x:.9,y:top,z:-.6};root.add(s);U.smoke.push(s);}
+ if(flagPos){const fg=new THREE.PlaneGeometry(1.1,.62,4,1);fg.translate(.55,0,0);const fm=new THREE.MeshBasicMaterial({color:0xC8473A,side:THREE.DoubleSide});fm.userData.ownV116=true;U.flag=new THREE.Mesh(fg,fm);U.flag.position.set(flagPos.x,flagPos.y,flagPos.z);root.add(U.flag);}
+ scene.add(root);U.root=root;U.home=h;U.key=L+'|'+Math.round(c.x)+'|'+Math.round(c.z)+'|'+(blockyV85.on?1:0);U.built++;
+ return true;
+}
+function homeTickV116(dt){
+ const U=homeUpV116,h=homeV116();U.t+=dt;
+ U.chk-=dt;
+ if(U.chk<=0){
+  U.chk=.5;
+  if(!h){if(U.root)disposeHomeDecorV116();if(U.level>0&&!flowV42.restoring&&flowV42.started&&!journeying){U.level=0;U.gate=0;}}
+  else if(U.level>0&&!journeying&&!flowV42.restoring){
+   const c=houseCenterV45(h),key=c?U.level+'|'+Math.round(c.x)+'|'+Math.round(c.z)+'|'+(blockyV85.on?1:0):'';
+   if(c&&(key!==U.key||U.home!==h||!U.root))safeV116('decor',()=>buildHomeDecorV116(h));
+  }else if(U.level===0&&U.root)disposeHomeDecorV116();
+  // yüksəliş açılanda bir dəfə xəbər
+  if(h&&flowV42.step>=6){const S=homeUpgradeStateV116();if(S.n&&campaignDay()>=S.n.day&&U.hint<U.level+1){U.hint=U.level+1;showEvent('🏠⬆ Home upgrade available: '+S.n.name+' · open the 🏠 menu',3600);}}
+  safeV116('btn',updateHomeButtonV116);
+ }
+ if(!U.root)return;
+ const night=typeof skyNightBlend==='number'?skyNightBlend:0;
+ if(U.glass)U.glass.material.color.setRGB(.55+night*.45,.42+night*.36,.22+night*.2);
+ if(U.glow)U.glow.material.opacity=night*.75*(.9+Math.sin(U.t*7)*.06);
+ for(const s of U.smoke){const u=s.userData,ph=(U.t*.12+u.ph)%1;s.position.set(u.x+Math.sin(ph*4+u.ph*6)*.5+ph*1.4,u.y+ph*4.6,u.z+ph*.8);s.scale.setScalar(.7+ph*2.4);s.material.opacity=Math.sin(ph*Math.PI)*.34;}
+ if(U.flag){const p=U.flag.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(U.t*5-x*4)*.09*x);}p.needsUpdate=true;U.flag.rotation.y=Math.sin(U.t*.4)*.5;}
+ // Lv2+: evin içində yavaş sağalma
+ if(U.level>=2&&!gameOver&&playerHealth>0&&playerHealth<100&&(flowV42.sinceDamage||0)>6){
+  const c=houseCenterV45(h),p=camHolder.position;
+  if(c&&Math.hypot(p.x-c.x,p.z-c.z)<c.r){U.healT+=dt;if(U.healT>=2.5){U.healT=0;playerHealth=Math.min(100,playerHealth+1);updateHealth();}}
+ }
+}
+function updateHomeButtonV116(){
+ const U=homeUpV116,menu=document.getElementById('housemenu');if(!menu)return;
+ if(!U.btn){
+  const st=document.createElement('style');st.textContent='.housechoice.up116{border-color:rgba(255,200,110,.6)}.housechoice.up116.locked{opacity:.62}';document.head.appendChild(st);
+  const b=document.createElement('button');b.className='housechoice up116';b.innerHTML='<span class="houseicon">⬆️</span><span><b></b><small></small></span>';
+  const head=document.getElementById('housemenuhead');if(head&&head.nextSibling)menu.insertBefore(b,head.nextSibling);else menu.appendChild(b);
+  b.addEventListener('click',e=>{e.stopPropagation();safeV116('upgrade',()=>upgradeHomeV116(false));safeV116('btn2',updateHomeButtonV116);});U.btn=b;
+ }
+ const S=homeUpgradeStateV116(),n=homeNextV116(),b=U.btn,title=b.querySelector('b'),small=b.querySelector('small');
+ const t=n?'Upgrade home · Lv '+(U.level+1)+' '+n.name:'Home · Lv '+U.level+' (max)',s=n?(S.ok?n.wood+' wood'+(n.stone?' + '+n.stone+' stone':'')+' · '+n.info:S.why+' · '+n.info):(homeV116()?'Fully upgraded':'Build a house first');
+ if(title.textContent!==t)title.textContent=t;if(small.textContent!==s)small.textContent=s;b.classList.toggle('locked',!S.ok);
+}
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);if(d)d.homeUpV116={level:homeUpV116.level|0,gate:+homeUpV116.gate||0};return d;})(snapshotV42);
+restoreV42=(c=>async function(d){const r=await c.apply(this,arguments);safeV116('restore',()=>{const s=d&&d.homeUpV116;disposeHomeDecorV116();homeUpV116.level=s&&Number.isInteger(s.level)?Math.max(0,Math.min(3,s.level)):0;homeUpV116.gate=s&&Number.isFinite(s.gate)?s.gate:0;homeUpV116.hint=homeUpV116.level+1;dayV116.shown=-1;});return r;})(restoreV42);
+
+/* ---------- Bağlantılar ---------- */
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0){safeV116('home',()=>homeTickV116(dt));safeV116('dayCard',()=>dayCardTickV116(dt));}
+ return r;
+})(updateAnimals);
+// Sınaq paneli (V115): pulsuz ev yüksəlişi və günün çaları
+if(flowV42.debug){
+ cheatActV115=(c=>function(a){
+  if(a==='pHome'){cheatV115.used++;if(homeUpV116.level>=3){homeUpV116.level=0;disposeHomeDecorV116();showEvent('🧪 Home level reset to 0',1500);}else upgradeHomeV116(true);return;}
+  if(a==='wDay'){cheatV115.used++;dayV116.force=dayV116.force===null?1:dayV116.force>=3?null:dayV116.force+1;const V=dayV116.force===null?null:DAY_TINTS_V116[dayV116.force];showEvent('🧪 Day look: '+(dayV116.force===null?'automatic':V?V.name:'base'),1600);return;}
+  if(a==='wCard'){cheatV115.used++;dayV116.shown=campaignDay()-1;dayT=.06;return;}
+  return c.apply(this,arguments);
+ })(cheatActV115);
+ const addV116=()=>{const P=testV74.panel;if(!P||!cheatV115.extended){setTimeout(addV116,800);return;}
+  const pl=P.querySelector('button[data-c="pEnd"]'),we=P.querySelector('button[data-c="wMood"]');
+  if(pl&&!P.querySelector('button[data-c="pHome"]')){const b=document.createElement('button');b.dataset.c='pHome';b.textContent='🏠 Home Lv+';pl.parentNode.insertBefore(b,pl);}
+  if(we&&!P.querySelector('button[data-c="wDay"]')){const b=document.createElement('button');b.dataset.c='wDay';b.textContent='🌅 Day look';we.parentNode.appendChild(b);const b2=document.createElement('button');b2.dataset.c='wCard';b2.textContent='🎬 Day card';we.parentNode.appendChild(b2);}};
+ setTimeout(addV116,900);
+ if(window.wildValleyTestV44)window.wildValleyTestV44.v116={state:()=>({level:homeUpV116.level,decor:!!homeUpV116.root,built:homeUpV116.built,home:!!homeV116(),hp:homeV116()?[homeV116().hpV45,homeV116().maxV45]:null,variant:dayVariantV116(),golden:+dayV116.golden.toFixed(2),card:dayV116.card?dayV116.card.classList.contains('on'):false,k:+moodV114.k.toFixed(2),errs:[...errOnceV116]})};
+}
+/* /V116 */
 
 
 
