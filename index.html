@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V113</title>
+<title>Wild Valley — Survival · V114</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V113</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V114</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V113</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V114</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V113'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V114'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V113 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V114 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33404,6 +33404,95 @@ function boostPassV113(dt){
 updateAnimals=(c=>function(dt){const r=c.apply(this,arguments);if(dt>0)safeV113('boost',()=>boostPassV113(dt));return r;})(updateAnimals);
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v113={state:()=>({eyes:{built:eyeV113.built,missed:eyeV113.missed},boost:{bears:boostV113.bears,young:boostV113.young,leopards:boostV113.leopards},errs:[...errOnceV113]})};
 /* /V113 */
+
+/* ============================================================
+   V114 — HƏR DƏRƏNİN ÖZ RƏNG ÇALARI ("sinematik" görünüş).
+   Vulkan diyarındakı kimi (V109) hər kampaniya dərəsinə öz atmosferi verilir: səmanın üst və
+   üfüq rəngi, dumanın rəngi, işığın çaları və havada süzən zərrəciklər. Duman ən çox 150 m-ə
+   qədər yaxınlaşır (vulkan diyarındakı kimi), gecə və fırtınada çalar zəifləyir, dərə dəyişəndə rənglər
+   yumşaq keçir. Vulkan diyarı (15-ci mərhələ) öz V109 görünüşünü saxlayır.
+   ============================================================ */
+const errOnceV114=new Set();
+function safeV114(name,fn){try{return fn();}catch(e){if(!errOnceV114.has(name)){errOnceV114.add(name);console.warn('V114 '+name,e);try{logErrV98('V114 '+name,e);}catch(_){}}}}
+// top: səmanın üstü, bot: üfüq, fog: duman, k: güc, mote: zərrəcik rəngi (null = yoxdur), vy: zərrəciyin şaquli sürəti
+const MOODS_V114=[
+ {name:'Starting Forest', top:0x5E9CC4,bot:0xE9E3A8,fog:0xC4D9A6,k:.34,mote:0xFFF3B0,vy:.12},   // yumşaq yaşıl-qızılı səhər
+ {name:'Lake Valley',     top:0x3F8FBE,bot:0xBDE6E8,fog:0xA6D6DA,k:.42,mote:0xFFFFFF,vy:.08},   // sərin firuzəyi duman
+ {name:'Storm Valley',    top:0x374559,bot:0x8C9AAB,fog:0x7A8696,k:.46,mote:null,vy:0},        // polad-mavi, gərgin
+ {name:'Ice Valley',      top:0x78B4DA,bot:0xE6F5FB,fog:0xD6EAF3,k:.46,mote:0xE8F8FF,vy:-.22}, // buz mavisi
+ {name:'Green Savanna',   top:0x7FB6C6,bot:0xF4E09A,fog:0xDCCB88,k:.46,mote:0xFFE08A,vy:.1},   // isti qızılı-yaşıl
+ {name:'Blood Moon Forest',top:0x3A1C2C,bot:0xB8463C,fog:0x7C3838,k:.52,mote:0xFF6A4A,vy:.3},  // qırmızı alaqaranlıq
+ {name:'Fishing Rivers',  top:0x379EC2,bot:0xBDEFE0,fog:0xA3DDCE,k:.42,mote:0xFFFFFF,vy:.1},   // təravətli firuzəyi
+ {name:'Alpine Mountains',top:0x5568B6,bot:0xDCD8F4,fog:0xBEC2E8,k:.44,mote:0xF2F4FF,vy:-.18}, // bənövşəyi-mavi dağ havası
+ {name:'Mammoth Valley',  top:0x6B6770,bot:0xDDBA86,fog:0xBAA586,k:.46,mote:0xE8D2A0,vy:.06},  // soyuq kəhrəba / sepiya
+ {name:'Eagle Cliffs',    top:0x3A7BD2,bot:0xF8CFA6,fog:0xDAC8B0,k:.42,mote:null,vy:0},        // parlaq göy və şaftalı üfüq
+ {name:'Dinosaur Valley', top:0x2C6A58,bot:0xB8DB88,fog:0x84B078,k:.52,mote:0xB6F27A,vy:.16},  // zümrüd cəngəllik
+ {name:'Golden Savanna',  top:0x8E76A6,bot:0xFFB456,fog:0xE2A85C,k:.52,mote:0xFFD070,vy:.1},   // narıncı qürub qızılı
+ {name:'Frozen Tundra',   top:0x2A5C7A,bot:0xA6E8DA,fog:0x9DD4CF,k:.46,mote:0xD8FFF6,vy:-.2},  // solğun qütb firuzəsi
+ {name:'Giant Bird Valley',top:0x765AB8,bot:0xF8B6CE,fog:0xE4B4D0,k:.46,mote:0xFFC2DC,vy:-.12} // çəhrayı-yasəmən
+];
+const moodV114={stage:-1,k:0,top:new THREE.Color(),bot:new THREE.Color(),fog:new THREE.Color(),mote:new THREE.Color(1,1,1),moteK:0,vy:0,force:null,pts:null,t:0,on:true,tmp:new THREE.Color(),tmp2:new THREE.Color(),init:false};
+function moodStageV114(){if(moodV114.force!==null)return moodV114.force;return campaignStageIndex();}
+function moodTickV114(dt){
+ const M=moodV114,i=moodStageV114(),T=MOODS_V114[i]||null;M.t+=dt;
+ const volc=typeof volcanoLandV109==='function'&&volcanoLandV109();
+ const want=M.on&&T&&!volc&&flowV42.started&&!journeying?T.k:0;
+ M.k+=(want-M.k)*Math.min(1,dt*.7);if(M.k<.003)M.k=0;
+ if(T){
+  if(!M.init){M.init=true;M.top.setHex(T.top);M.bot.setHex(T.bot);M.fog.setHex(T.fog);if(T.mote!==null)M.mote.setHex(T.mote);M.vy=T.vy;}
+  const r=Math.min(1,dt*.6);
+  M.top.lerp(M.tmp.setHex(T.top),r);M.bot.lerp(M.tmp.setHex(T.bot),r);M.fog.lerp(M.tmp.setHex(T.fog),r);
+  if(T.mote!==null){M.mote.lerp(M.tmp.setHex(T.mote),r);M.vy+=(T.vy-M.vy)*r;}
+  M.moteK+=((T.mote!==null&&want>0?1:0)-M.moteK)*Math.min(1,dt*.6);
+ }else M.moteK+=(0-M.moteK)*Math.min(1,dt*.6);
+ M.stage=i;
+}
+function moodAmountV114(){
+ const night=typeof skyNightBlend==='number'?skyNightBlend:0,storm=typeof skyStormBlend==='number'?skyStormBlend:0;
+ return moodV114.k*(1-night*.62)*(1-storm*.6);
+}
+updateAtmosphereVisuals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ safeV114('sky',()=>{const a=moodAmountV114();if(a<=0)return;const u=skyMat.uniforms,M=moodV114;u.top.value.lerp(M.top,Math.min(.9,a*1.5));u.bot.value.lerp(M.bot,Math.min(.92,a*1.6));});
+ return r;
+})(updateAtmosphereVisuals);
+function buildMotesV114(){
+ const n=LOW_POWER?70:150,pos=new Float32Array(n*3);
+ for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*16-4;pos[i*3+2]=(Math.random()-.5)*30;}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const m=new THREE.PointsMaterial({map:glowTexV109,color:0xFFFFFF,size:.085,transparent:true,opacity:0,depthWrite:false,fog:false,sizeAttenuation:true,blending:THREE.AdditiveBlending});
+ const P=new THREE.Points(g,m);P.frustumCulled=false;P.renderOrder=4;P.visible=false;scene.add(P);moodV114.pts=P;
+}
+updateWeather=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0)safeV114('mood',()=>{
+  const M=moodV114;moodTickV114(dt);
+  const a=moodAmountV114(),night=typeof skyNightBlend==='number'?skyNightBlend:0;
+  if(a>0){
+   // duman: rəng + yüngül yaxınlaşma (vulkan diyarındakı kimi 150 m-ə qədər); işıq: bütün mənzərəyə çalar
+   const F=scene.fog,k=Math.min(1,a*2);
+   M.tmp2.copy(M.fog).multiplyScalar(1-night*.55);F.color.lerp(M.tmp2,Math.min(.85,a*1.25));
+   F.far=THREE.MathUtils.lerp(F.far,Math.min(F.far,150),k);F.near=THREE.MathUtils.lerp(F.near,Math.min(F.near,14),k);
+   hemi.color.lerp(M.fog,Math.min(.75,a*1.15));sun.color.lerp(M.bot,Math.min(.6,a*.8));
+  }
+  // havada süzən zərrəciklər
+  const mk=M.moteK*M.k;
+  if(mk>.01){
+   if(!M.pts)buildMotesV114();const P=M.pts;P.visible=true;
+   P.material.color.copy(M.mote);P.material.opacity=Math.min(.75,mk*1.5)*(1-night*.35);
+   movePointsV109(P,camHolder.position,dt,M.vy,.55,M.t);
+  }else if(M.pts&&M.pts.visible)M.pts.visible=false;
+ });
+ return r;
+})(updateWeather);
+if(flowV42.debug&&window.wildValleyTestV44){
+ window.wildValleyTestV44.v114={
+  set:i=>{moodV114.force=(i===undefined||i===null)?null:i;return MOODS_V114[moodStageV114()]?MOODS_V114[moodStageV114()].name:'none';},
+  on:v=>{moodV114.on=v!==false;return moodV114.on;},
+  state:()=>({stage:moodV114.stage,name:(MOODS_V114[moodV114.stage]||{}).name||null,k:+moodV114.k.toFixed(2),amount:+moodAmountV114().toFixed(2),moteK:+moodV114.moteK.toFixed(2),fog:moodV114.fog.getHexString(),errs:[...errOnceV114]})
+ };
+}
+/* /V114 */
 
 
 
