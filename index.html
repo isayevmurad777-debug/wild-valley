@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V114</title>
+<title>Wild Valley — Survival · V115</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V114</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V115</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V114</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V115</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V114'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V115'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V114 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V115 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33493,6 +33493,116 @@ if(flowV42.debug&&window.wildValleyTestV44){
  };
 }
 /* /V114 */
+
+/* ============================================================
+   V115 — SINAQ ÜÇÜN KODLAR (cheat menyusu).
+   Yalnız test rejimində (?test=1) görünən 🧪 panelinə yeni bölmələr: dərəyə keçid (1–15),
+   gecə növü, heyvan çağırmaq, hava/səma, ışınlanma, ölməzlik, resurs, final ekranı.
+   Adi oyunçuda (ünvanda ?test=1 yoxdursa) bunların heç biri yoxdur. Beta ünvanında
+   başlanğıc ekranında "TEST MODE" düyməsi test rejimini açır.
+   ============================================================ */
+const errOnceV115=new Set();
+function safeV115(name,fn){try{return fn();}catch(e){if(!errOnceV115.has(name)){errOnceV115.add(name);console.warn('V115 '+name,e);try{logErrV98('V115 '+name,e);}catch(_){}}}}
+const cheatV115={god:false,extended:false,mood:-1,used:0,blocked:0};
+// Ölməzlik yalnız panel düyməsi ilə açılır (panel yalnız test rejimində var).
+hurtPlayer=(c=>function(){if(cheatV115.god){cheatV115.blocked++;return;}return c.apply(this,arguments);})(hurtPlayer);
+function cheatGoV115(x,z){
+ const E=WORLD_V48.edge-20;x=THREE.MathUtils.clamp(x,-E,E);z=THREE.MathUtils.clamp(z,-E,E);
+ if(window.wildValleyTestV44&&typeof window.wildValleyTestV44.go==='function')window.wildValleyTestV44.go(x,z);
+ else{const p=camHolder.position;p.x=x;p.z=z;p.y=terrainHeightAt(x,z)+1.7;}
+}
+function cheatStageV115(i){
+ i=Math.max(0,Math.min(CAMPAIGN_STAGES.length-1,i|0));
+ if(journeying){showEvent('🧪 Wait · the valley is still loading',1500);return;}
+ flowV42.step=Math.max(flowV42.step,9);flowV42.strongHome=true;flowV42.eventsSurvived=Math.max(1,flowV42.eventsSurvived||0);flowV42.seconds=Math.max(flowV42.seconds||0,400);
+ nightsSurvived=i*4;dayT=.3;
+ safeV115('stage',()=>{updateObjective();updateCampaignProgress();updateSeasonHud();});flowV42.saveDue=1;
+ showEvent('🧪 Valley '+(i+1)+' · '+CAMPAIGN_STAGES[i].valley+' · Day '+campaignDay(),2200);
+}
+function cheatNearV115(d){const p=camHolder.position;camera.getWorldDirection(fwd);const l=Math.hypot(fwd.x,fwd.z)||1;return {x:p.x+fwd.x/l*d,z:p.z+fwd.z/l*d};}
+function cheatClearV115(){
+ let n=0;for(const a of [...animals]){if(a.salamanderV110)continue;removeAnimal(a);n++;}
+ for(const e of [...enemies]){safeV115('enemy',()=>removeEnemy(e));n++;}
+ safeV115('bears',()=>{ybV108.active=false;ybV108.force=false;});
+ showEvent('🧪 Cleared '+n+' animals',1400);
+}
+function cheatActV115(a){
+ cheatV115.used++;const p=camHolder.position;
+ if(a[0]==='v'&&/^v\d+$/.test(a)){cheatStageV115(+a.slice(1));return;}
+ switch(a){
+  case 'nAuto':nightV107.force=null;showEvent('🧪 Night type: automatic ('+nightKindV107()+')',1500);break;
+  case 'nClassic':case 'nQuiet':case 'nLeopard':nightV107.force=a.slice(1).toLowerCase();nightV107.was=false;nightV107.announced=-1;mleoV107.night=-1;showEvent('🧪 Night type forced: '+nightV107.force,1500);break;
+  case 'nStart':dayT=.725;break;
+  case 'nDawn':dayT=.035;break;
+  case 'sBear':safeV115('bear',()=>{const n0=animals.length;spawnDayBear(false,true);const b=animals[animals.length-1];if(animals.length>n0&&b&&b.dayBear){const q=cheatNearV115(11);b.root.position.set(q.x,terrainHeightAt(q.x,q.z),q.z);b.homeV38={x:q.x,z:q.z,r:70};b.zoneCheckedV46=true;}else showEvent('🧪 Bear could not spawn here (night or animal limit)',1800);});break;
+  case 'sYoung':safeV115('young',()=>{ybV108.force=true;if(!spawnYoungBearsV108(true))showEvent('🧪 No room for the young bears here',1600);});break;
+  case 'sLeo':safeV115('leo',()=>{if(!spawnMountainLeopardsV107(true))showEvent('🧪 No room for the leopards here',1600);});break;
+  case 'sDrake':safeV115('drake',()=>{if(!spawnDrakeV110(true))showEvent('🧪 The Fire Drake is already here or has no room',1800);});break;
+  case 'sClear':cheatClearV115();break;
+  case 'wClear':setWeatherV41('clear',300,true);nightV107.plain=false;break;
+  case 'wStorm':megaV102.armed=false;setWeatherV41('storm',45,true);break;
+  case 'wMega':setWeatherV41('megaLightning',40,true);break;
+  case 'wMist':skyV107.force.mist=skyV107.force.mist===null?1:null;showEvent('🧪 Mist '+(skyV107.force.mist===null?'automatic':'forced on'),1400);break;
+  case 'wErupt':safeV115('erupt',()=>startWorldEventV41('volcano'));break;
+  case 'wMood':cheatV115.mood=cheatV115.mood>=MOODS_V114.length-1?-1:cheatV115.mood+1;moodV114.force=cheatV115.mood<0?null:cheatV115.mood;showEvent('🧪 Colour mood: '+(cheatV115.mood<0?'automatic':(cheatV115.mood+1)+' · '+MOODS_V114[cheatV115.mood].name),1800);break;
+  case 'tTop':cheatGoV115(ALPINE_MOUNTAIN.x,ALPINE_MOUNTAIN.z-5);break;
+  case 'tCloud':cheatGoV115(250,44);break;
+  case 'tVolc':{const B=volcV109.big;if(B){const dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz)||1;cheatGoV115(B.x+dx/d*(B.R+14),B.z+dz/d*(B.R+14));}else showEvent('🧪 The big volcano exists only in valley 15',1800);break;}
+  case 'tLava':{const P=volcV109.pools.slice().sort((u,v)=>Math.hypot(u.x-p.x,u.z-p.z)-Math.hypot(v.x-p.x,v.z-p.z))[0];if(P)cheatGoV115(P.x+P.r+6,P.z);else showEvent('🧪 Lava pools exist only in valley 15',1800);break;}
+  case 'tHome':{const A=flowV42.stageAnchor||{x:0,z:6};cheatGoV115(A.x,A.z);break;}
+  case 'tPlain':cheatGoV115(-73,314);break;
+  case 'pGod':cheatV115.god=!cheatV115.god;showEvent('🧪 God mode '+(cheatV115.god?'ON · you take no damage':'off'),1600);break;
+  case 'pRes':safeV115('res',()=>{addWood(300);addStone(200);addReed(40);addMeteor(5);addFang(5);inv.meat=(inv.meat|0)+10;inv.cooked=(inv.cooked|0)+10;playerHealth=100;updateHealth();syncHudV42();});showEvent('🧪 +300 wood, +200 stone, +40 reed, +10 meat, +10 cooked, +5 meteor, +5 fang',2200);break;
+  case 'pEnd':safeV115('end',()=>showEndingV109(true));break;
+ }
+}
+function extendPanelV115(){
+ if(cheatV115.extended||!testV74.panel)return;cheatV115.extended=true;
+ const P=testV74.panel,st=document.createElement('style');
+ st.textContent='#test74p{max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#test74p .v115 button{min-width:34px;padding:7px 4px}#test74p .c115{border-bottom:1px solid rgba(255,196,110,.25);margin-bottom:8px;padding-bottom:8px}#test74p .i115{color:#BFD3D9;font-size:10px;margin-top:6px}';
+ document.head.appendChild(st);
+ const box=document.createElement('div');box.className='c115';
+ let valleys='';for(let i=0;i<CAMPAIGN_STAGES.length;i++)valleys+='<button data-c="v'+i+'" title="'+CAMPAIGN_STAGES[i].valley+'">'+(i+1)+'</button>';
+ box.innerHTML='<b>🧪 CHEATS · JUMP TO VALLEY</b><div class="r v115">'+valleys+'</div>'+
+  '<b>NIGHT</b><div class="r"><button data-c="nStart">🌙 Start night</button><button data-c="nDawn">🌅 Dawn</button></div><div class="r" style="margin-top:5px"><button data-c="nAuto">Auto</button><button data-c="nClassic">Attack</button><button data-c="nQuiet">Quiet</button><button data-c="nLeopard">Leopards</button></div>'+
+  '<b>SPAWN NEAR ME</b><div class="r"><button data-c="sBear">🐻 Bear</button><button data-c="sYoung">🐻×3 Young</button><button data-c="sLeo">🐆 Leopards</button><button data-c="sDrake">🔥 Drake</button><button data-c="sClear">🧹 Clear all</button></div>'+
+  '<b>WEATHER · SKY</b><div class="r"><button data-c="wClear">☀️ Clear</button><button data-c="wStorm">⛈ Storm</button><button data-c="wMega">⚡ Mega</button><button data-c="wMist">🌫 Mist</button><button data-c="wErupt">🌋 Erupt</button><button data-c="wMood">🎨 Mood</button></div>'+
+  '<b>TELEPORT</b><div class="r"><button data-c="tHome">🏠 Camp</button><button data-c="tPlain">🌾 Plains</button><button data-c="tCloud">☁️ Clouds</button><button data-c="tTop">🏔 Summit</button><button data-c="tLava">🦎 Lava</button><button data-c="tVolc">🌋 Volcano</button></div>'+
+  '<b>PLAYER</b><div class="r"><button data-c="pGod">🛡 God mode</button><button data-c="pRes">🎁 Resources</button><button data-c="pEnd">🏁 Ending</button></div><div class="i115"></div>';
+ P.insertBefore(box,P.firstChild);cheatV115.info=box.querySelector('.i115');
+ P.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('button[data-c]'):null;if(!t)return;e.stopPropagation();safeV115('act',()=>cheatActV115(t.dataset.c));updateCheatPanelV115();});
+}
+function updateCheatPanelV115(){
+ const P=testV74.panel;if(!P||P.hidden||!cheatV115.extended)return;
+ const now=campaignStageIndex();
+ for(const b of P.querySelectorAll('button[data-c]')){
+  const c=b.dataset.c;let on=false;
+  if(/^v\d+$/.test(c))on=+c.slice(1)===now;
+  else if(c==='pGod')on=cheatV115.god;
+  else if(c==='wMist')on=skyV107.force.mist!==null;
+  else if(c==='wMood')on=moodV114.force!==null;
+  else if(c==='nAuto')on=!nightV107.force;
+  else if(c==='nClassic')on=nightV107.force==='classic';
+  else if(c==='nQuiet')on=nightV107.force==='quiet';
+  else if(c==='nLeopard')on=nightV107.force==='leopard';
+  b.classList.toggle('on',on);
+ }
+ if(cheatV115.info)cheatV115.info.textContent='Night '+(nightsSurvived+1)+': '+nightKindV107()+' · weather '+weather.kind+' · animals '+animals.length+(cheatV115.god?' · GOD':'');
+}
+if(flowV42.debug){
+ // Panel V74 tərəfindən bir az sonra qurula bilər: qurulana qədər yoxlanılır.
+ const tryV115=()=>{safeV115('extend',extendPanelV115);if(!cheatV115.extended)setTimeout(tryV115,700);};
+ setTimeout(tryV115,300);
+ updateTestPanelV74=(c=>function(){const r=c.apply(this,arguments);safeV115('panel',updateCheatPanelV115);return r;})(updateTestPanelV74);
+ if(window.wildValleyTestV44)window.wildValleyTestV44.v115={act:a=>cheatActV115(a),state:()=>({extended:cheatV115.extended,god:cheatV115.god,used:cheatV115.used,blocked:cheatV115.blocked,buttons:testV74.panel?testV74.panel.querySelectorAll('button[data-c]').length:0,errs:[...errOnceV115]})};
+}else if(/^beta--/.test(location.hostname)){
+ // Beta ünvanı: başlanğıc ekranından test rejiminə keçid.
+ safeV115('betaLink',()=>{const start=document.getElementById('start'),nb=document.getElementById('new42');if(!start||!nb)return;
+  const b=document.createElement('button');b.type='button';b.id='beta115';b.textContent='🧪 TEST MODE (beta)';b.style.cssText='margin-top:10px;opacity:.85';
+  b.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('test','1');location.href=u.toString();});
+  nb.parentNode.insertBefore(b,nb.nextSibling);});
+}
+/* /V115 */
 
 
 
