@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V116</title>
+<title>Wild Valley — Survival · V117</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V116</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V117</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V116</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V117</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V116'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V117'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V116 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V117 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33856,6 +33856,451 @@ if(flowV42.debug){
  if(window.wildValleyTestV44)window.wildValleyTestV44.v116={state:()=>({level:homeUpV116.level,decor:!!homeUpV116.root,built:homeUpV116.built,home:!!homeV116(),hp:homeV116()?[homeV116().hpV45,homeV116().maxV45]:null,variant:dayVariantV116(),golden:+dayV116.golden.toFixed(2),card:dayV116.card?dayV116.card.classList.contains('on'):false,k:+moodV114.k.toFixed(2),errs:[...errOnceV116]})};
 }
 /* /V116 */
+
+/* ============================================================
+   V117 — QALA QÜLLƏLƏRİ (10 gözətçi qülləsi).
+   Düşərgənin yanındakı köhnə sadə daş qüllə yeni dizaynla əvəz olunur və dünyaya 10 ədəd
+   yerləşdirilir (4-ü ev dərəsinin ətrafında, 6-sı uzaq bölgələrdə):
+     • daş hörgülü gövdə, daş terras, kəmər qapı, mazğal pəncərələr, işıqlı pəncərələr,
+       konsollu qalereya, dişli sədd (merlon), taxta sütunlu konus dam, bayraq və mayak odu;
+     • gövdəni dolanan 28 pilləli daş pilləkən (kənarında sədd var — yuxarıdan yıxılmaq olmur);
+     • qüllənin altındakı yer hamarlanır, ağac/ot/qamış oradan kənarlaşdırılır;
+     • zirvəyə ilk dəfə çıxanda ətrafdakı xəritə açılır, xəritədə 🏰 nişanı görünür;
+     • gecə mayak odu uzaqdan görünür.
+   ============================================================ */
+const errOnceV117=new Set();
+function safeV117(name,fn){try{return fn();}catch(e){if(!errOnceV117.has(name)){errOnceV117.add(name);console.warn('V117 '+name,e);try{logErrV98('V117 '+name,e);}catch(_){}}}}
+
+const TAU_V117=Math.PI*2;
+const TW_V117={r:4,h:12,steps:28,turn:Math.PI*1.8,rout:6.2,deck:.3,terrace:8.2,zone:11.5,far:LOW_POWER?230:320,gate:.62,solid:3.2};
+TW_V117.stepH=TW_V117.h/TW_V117.steps;TW_V117.dA=TW_V117.turn/TW_V117.steps;
+const TOWER_SITES_V117=[
+ {x:24,  z:-28, name:'Valley Keep',       hue:0xC8473A},
+ {x:30,  z:-210,name:'Riverwatch Tower',  hue:0x3F7FC4},
+ {x:70,  z:-105,name:'Eastgate Tower',    hue:0xE0A93A},
+ {x:-160,z:35,  name:'Westwood Tower',    hue:0x4C9A55},
+ {x:-70, z:205, name:'Meadow Tower',      hue:0xD9D4C6},
+ {x:-370,z:20,  name:'Prairie Tower',     hue:0xE07B2E},
+ {x:-140,z:445, name:'Windy Hills Tower', hue:0x45B5B0},
+ {x:405, z:385, name:'Mammoth Tower',     hue:0x8A5BB8},
+ {x:440, z:-435,name:'Pinecrest Tower',   hue:0x2F6B4A},
+ {x:-200,z:-555,name:'Northwood Tower',   hue:0x9FB6C9}];
+const towersV117={list:[],visited:new Set(),t:0,chk:0,sweep:1,deepSig:'',guard:false,res:null,built:0,cheatI:-1,oldRemoved:0};
+safeV117('sites',()=>{
+ const g=terrainGridInitV44(),span=(axis,v)=>{let i=0;while(i<axis.length-2&&axis[i+1]<=v)i++;return axis[i+1]-axis[i];};
+ TOWER_SITES_V117.forEach((s,i)=>{
+  const pad=Math.min(16,Math.hypot(span(g.axis,s.x),span(g.axisZ,s.z))),aD=Math.atan2(6-s.z,-s.x);   // qapı ev dərəsinə baxır
+  towersV117.list.push({i,x:s.x,z:s.z,name:s.name,hue:s.hue,aD,a0:aD+(TAU_V117-TW_V117.turn)/2,
+   R1:TW_V117.terrace+1+pad,R2:TW_V117.terrace+9+pad*2,level:.12,base:.12,lr:NaN,le:-1,lb:undefined,lc:-1,
+   off:false,dist:1e9,root:null,detail:null,flag:null,fire:null,fireMat:null,hinted:false});
+ });
+});
+
+/* ---------- 1) Yer: qüllənin altı hamar meydançadır ---------- */
+terrainHeightRawV44=(c=>function(x,z){
+ let h=c(x,z);const L=towersV117.list;
+ for(let i=0;i<L.length;i++){
+  const t=L[i],dx=x-t.x,dz=z-t.z,R2=t.R2;
+  if(dx>R2||dx<-R2||dz>R2||dz<-R2)continue;
+  const d=Math.hypot(dx,dz);if(d>=R2)continue;
+  const caves=campCavesV35?campCavesV35.length:0;
+  if(t.lr!==terrainRelief||t.le!==terrainEpochV44||t.lb!==birdValleyV39||t.lc!==caves){t.lr=terrainRelief;t.le=terrainEpochV44;t.lb=birdValleyV39;t.lc=caves;t.level=Math.max(.12,c(t.x,t.z));}
+  h+=(t.level-h)*(1-THREE.MathUtils.smoothstep(d,t.R1,R2));
+ }
+ return h;
+})(terrainHeightRawV44);
+safeV117('grid',()=>{terrainGridV44.gen++;});
+function patchGroundV117(){
+ if(!groundMesh)return 0;const pos=groundMesh.geometry.attributes.position,L=towersV117.list;let n=0;
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);
+  for(const t of L)if(Math.abs(x-t.x)<t.R2&&Math.abs(z-t.z)<t.R2){pos.setY(i,terrainHeightAt(x,z));n++;break;}}
+ if(n){pos.needsUpdate=true;groundMesh.geometry.computeVertexNormals();}
+ return n;
+}
+
+/* ---------- 2) Fizika: gövdə, pilləkən, zirvə, terras ---------- */
+function towerNearV117(x,z,rad){
+ const L=towersV117.list;
+ for(let i=0;i<L.length;i++){const t=L[i];if(t.off)continue;const dx=x-t.x,dz=z-t.z;if(dx<rad&&dx>-rad&&dz<rad&&dz>-rad&&dx*dx+dz*dz<rad*rad)return t;}
+ return null;
+}
+function towerArcV117(t,ang){let d=ang-t.a0;d-=Math.floor(d/TAU_V117)*TAU_V117;return d;}
+// Pillənin üst səviyyəsi (qüllənin öz koordinatında) və ya 0.
+function towerStepV117(t,rad,ang){
+ const W=TW_V117;if(rad<W.r||rad>W.rout)return 0;
+ const d=towerArcV117(t,ang);if(d>=W.turn)return 0;
+ return (Math.min(W.steps-1,Math.floor(d/W.dA))+1)*W.stepH;
+}
+// y hündürlüyündəki oyunçunun dayana biləcəyi səth (mütləq hündürlük).
+function towerSurfV117(t,x,z,y){
+ const W=TW_V117,dx=x-t.x,dz=z-t.z,rad=Math.hypot(dx,dz),top=t.base+W.h;
+ if(rad<W.r&&y>=top-1.3)return top;
+ const s=towerStepV117(t,rad,Math.atan2(dz,dx));
+ if(s>0&&y>=t.base+s-1.35)return t.base+s;
+ return t.base+W.deck;
+}
+towerSurfaceHeightAt=function(x,z,currentY){
+ const t=towerNearV117(x,z,TW_V117.terrace);if(!t)return 0;
+ return towerSurfV117(t,x,z,currentY);
+};
+towerBodyBlocks=function(x,z,currentY){
+ const W=TW_V117,t=towerNearV117(x,z,W.terrace+.4);if(!t)return false;
+ const dx=x-t.x,dz=z-t.z,rad=Math.hypot(dx,dz),top=t.base+W.h,ang=Math.atan2(dz,dx);
+ if(rad<W.r){
+  if(currentY<top-1.3)return true;                         // daş gövdə
+  if(rad<.8)return true;                                   // mayak ocağı
+  if(rad>W.r-.55){const d=towerArcV117(t,ang);return !(d>W.turn-W.gate&&d<W.turn);}   // dişli sədd; yalnız pilləkən ağzı açıqdır
+  return false;
+ }
+ const s=towerStepV117(t,rad,ang);
+ if(s>0){
+  if(currentY>=t.base+s-1.35)return false;                 // pilləyə çıxmaq olur
+  return s<W.solid||currentY>t.base+W.deck+1.5;            // alçaq pillələr bütöv daşdır; hündürlərin altından keçmək olur
+ }
+ return currentY>t.base+W.deck+1.5;                        // yuxarıdan kənara addım atmaq olmur (sədd)
+};
+hazardSurfaceHeightAt=(c=>function(x,z){
+ const W=TW_V117,t=towerNearV117(x,z,W.rout);
+ if(t){const dx=x-t.x,dz=z-t.z,rad=Math.hypot(dx,dz);if(rad<W.r)return t.base+W.h;const s=towerStepV117(t,rad,Math.atan2(dz,dx));if(s>0)return t.base+s;}
+ return c.apply(this,arguments);
+})(hazardSurfaceHeightAt);
+wildlifeBlockedV39=(c=>function(a,x,z){
+ if(towerNearV117(x,z,TW_V117.terrace+.2))return true;
+ return c.apply(this,arguments);
+})(wildlifeBlockedV39);
+inLandmarkZone=(c=>function(x,z){return !!towerNearV117(x,z,TW_V117.zone)||c.apply(this,arguments);})(inLandmarkZone);
+deepAllowedV46=(c=>function(q,realGrid){if(q&&towerNearV117(q.x,q.z,TW_V117.zone+1))return false;return c.apply(this,arguments);})(deepAllowedV46);
+grassAtV48=(c=>function(x,z){if(towerNearV117(x,z,TW_V117.terrace+.7))return null;return c.apply(this,arguments);})(grassAtV48);
+onWaterAt=(c=>function(x,z){
+ const L=towersV117.list;for(let i=0;i<L.length;i++){const t=L[i],dx=x-t.x,dz=z-t.z,R=t.R1;if(dx<R&&dx>-R&&dz<R&&dz>-R&&dx*dx+dz*dz<R*R)return false;}
+ return c.apply(this,arguments);
+})(onWaterAt);
+// Vulkan diyarı qurulanda lava gölməçələri qüllələrin yanına düşməsin.
+blocked=(c=>function(x,z){if(towersV117.guard&&towerNearV117(x,z,TW_V117.zone+7))return true;return c.apply(this,arguments);})(blocked);
+buildVolcanoLandV109=(c=>function(){towersV117.guard=true;try{return c.apply(this,arguments);}finally{towersV117.guard=false;}})(buildVolcanoLandV109);
+
+/* ---------- 3) Görünüş ---------- */
+function masonryTexV117(){
+ const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');
+ let seed=11717;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed%100000)/100000;};
+ g.fillStyle='#6b665e';g.fillRect(0,0,S,S);                 // məhlul
+ const rows=8,rh=S/rows;
+ for(let r=0;r<rows;r++){
+  const ws=[];let tot=0;while(tot<S){let w=40+rnd()*50;if(S-tot-w<34)w=S-tot;ws.push(w);tot+=w;}
+  const off=(r%2?rh*.85:0)+rnd()*24;let px=0;
+  for(const w of ws){
+   const l=178+rnd()*62,warm=rnd(),R=Math.min(255,l*(1+.035*warm)),G=l*.985,B=l*(.955-.06*warm);
+   for(const wrap of [0,-S,S]){
+    const x=((px+off)%S)+wrap+1.5,y=r*rh+1.5,ww=w-3,hh=rh-3;if(x>S||x+ww<0)continue;
+    g.fillStyle='rgb('+(R|0)+','+(G|0)+','+(B|0)+')';g.fillRect(x,y,ww,hh);
+    g.fillStyle='rgba(255,255,255,.10)';g.fillRect(x,y,ww,2);g.fillRect(x,y,2,hh);        // işıq düşən kənar
+    g.fillStyle='rgba(0,0,0,.16)';g.fillRect(x,y+hh-2.5,ww,2.5);g.fillRect(x+ww-2,y,2,hh); // kölgə kənarı
+   }
+   px+=w;
+  }
+ }
+ for(let k=0;k<26;k++){const x=rnd()*S,y=rnd()*S,rr=6+rnd()*16,gr=g.createRadialGradient(x,y,1,x,y,rr);gr.addColorStop(0,k%3?'rgba(40,38,34,.20)':'rgba(92,110,70,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-rr,y-rr,rr*2,rr*2);}
+ const id=g.getImageData(0,0,S,S),d=id.data;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*20;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.userData={shared:true};return t;
+}
+function towerResV117(){
+ const V=towersV117;if(V.res)return V.res;
+ const tex=masonryTexV117(),R={tex};
+ R.stone=new THREE.MeshLambertMaterial({map:tex,vertexColors:true,emissive:0x1B1915});R.stone.name='towerStoneV117';
+ R.glass=new THREE.MeshBasicMaterial({color:0xC89A52});
+ R.glow=new THREE.PointsMaterial({map:glowTexV109,color:0xFFB45A,size:1.7,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:false});
+ R.flag=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+ R.c16=new THREE.CylinderGeometry(1,1,1,16,1);R.cone16=new THREE.ConeGeometry(1,1,16,1);
+ V.res=R;return R;
+}
+/* Hörgü qurucusu: dünya miqyaslı UV (1 toxuma = 4 m) və təpə rəngi ilə dördbucaqlar. */
+function bqV117(B,P,N,U,C){
+ const nArr=N.length===4,cArr=C.length===4;
+ for(let k=0;k<4;k++){const q=P[k],nn=nArr?N[k]:N,cc=cArr?C[k]:C;B.p.push(q[0],q[1],q[2]);B.n.push(nn[0],nn[1],nn[2]);B.u.push(U[k][0],U[k][1]);B.c.push(cc[0],cc[1],cc[2]);}
+ B.i.push(B.v,B.v+1,B.v+2,B.v,B.v+2,B.v+3);B.v+=4;
+}
+function bWallV117(B,r0,y0,r1,y1,A0,A1,segs,c0,c1,out,K){
+ const S=.25,ku=(K||Math.max(1,Math.round(TAU_V117*Math.max(r0,r1)*S)))/TAU_V117;
+ for(let s=0;s<segs;s++){
+  const a=A0+(A1-A0)*s/segs,b=A0+(A1-A0)*(s+1)/segs,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  const aB=[r0*ca,y0,r0*sa],bB=[r0*cb,y0,r0*sb],aT=[r1*ca,y1,r1*sa],bT=[r1*cb,y1,r1*sb];
+  const na=[ca*out,0,sa*out],nb=[cb*out,0,sb*out],ua=a*ku,ub=b*ku,v0=y0*S,v1=y1*S;
+  if(out>0)bqV117(B,[bB,aB,aT,bT],[nb,na,na,nb],[[ub,v0],[ua,v0],[ua,v1],[ub,v1]],[c0,c0,c1,c1]);
+  else bqV117(B,[aB,bB,bT,aT],[na,nb,nb,na],[[ua,v0],[ub,v0],[ub,v1],[ua,v1]],[c0,c0,c1,c1]);
+ }
+}
+function bRingV117(B,ri,ro,y,A0,A1,segs,col,up){
+ const S=.25,n=[0,up?1:-1,0],uv=q=>[q[0]*S,q[2]*S];
+ for(let s=0;s<segs;s++){
+  const a=A0+(A1-A0)*s/segs,b=A0+(A1-A0)*(s+1)/segs,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  const ia=[ri*ca,y,ri*sa],ib=[ri*cb,y,ri*sb],oa=[ro*ca,y,ro*sa],ob=[ro*cb,y,ro*sb];
+  if(up)bqV117(B,[ia,ib,ob,oa],n,[uv(ia),uv(ib),uv(ob),uv(oa)],col);
+  else bqV117(B,[ia,oa,ob,ib],n,[uv(ia),uv(oa),uv(ob),uv(ib)],col);
+ }
+}
+function bEndV117(B,ri,ro,y0,y1,a,col,plus){
+ const ca=Math.cos(a),sa=Math.sin(a),S=.25,A=[ri*ca,y0,ri*sa],Q=[ro*ca,y0,ro*sa],C=[ro*ca,y1,ro*sa],D=[ri*ca,y1,ri*sa];
+ const uA=[ri*S,y0*S],uQ=[ro*S,y0*S],uC=[ro*S,y1*S],uD=[ri*S,y1*S];
+ if(plus)bqV117(B,[A,Q,C,D],[-sa,0,ca],[uA,uQ,uC,uD],col);else bqV117(B,[Q,A,D,C],[sa,0,-ca],[uQ,uA,uD,uC],col);
+}
+function bBlockV117(B,ri,ro,y0,y1,A0,A1,segs,col,o){
+ o=o||{};const lo=o.low||col;
+ bWallV117(B,ro,y0,ro,y1,A0,A1,segs,lo,col,1,o.K);
+ if(!o.noInner)bWallV117(B,ri,y0,ri,y1,A0,A1,segs,lo,col,-1,o.K);
+ if(!o.noTop)bRingV117(B,ri,ro,y1,A0,A1,segs,o.top||col,true);
+ if(o.bottom)bRingV117(B,ri,ro,y0,A0,A1,segs,lo,false);
+ if(!o.noEnds){bEndV117(B,ri,ro,y0,y1,A0,col,false);bEndV117(B,ri,ro,y0,y1,A1,col,true);}
+}
+function towerBodyRadiusV117(y){const D=TW_V117.deck;return 3.75-.25*Math.min(1,Math.max(0,(y-D)/(10.75-D)));}
+function towerMasonryV117(t){
+ const W=TW_V117,B={p:[],n:[],u:[],c:[],i:[],v:0},a0=t.a0,H=W.h,D=W.deck,T=TAU_V117,rb=towerBodyRadiusV117;
+ const STONE=[.93,.9,.85],SOFT=[.86,.84,.79],LOW=[.6,.62,.55],MID=[.78,.77,.72],LIGHT=[1,.98,.93],DARK=[.5,.48,.45],PAVE=[.8,.78,.72];
+ // terras
+ bRingV117(B,3.2,W.terrace,D,0,T,28,PAVE,true);
+ bWallV117(B,W.terrace,-1.6,W.terrace,D,0,T,28,DARK,MID,1,13);
+ bBlockV117(B,W.terrace,W.terrace+.65,-1.6,D-.15,0,T,28,MID,{noInner:true,noEnds:true,top:PAVE,low:DARK,K:14});
+ // gövdə
+ for(const b of [[D,1.5,LOW,MID],[1.5,4,MID,STONE],[4.3,8,STONE,STONE],[8.3,11.22,STONE,SOFT]])bWallV117(B,rb(b[0]),b[0],rb(b[1]),b[1],0,T,20,b[2],b[3],1,6);
+ for(const y of [4,8])bBlockV117(B,rb(y)-.06,rb(y)+.13,y,y+.3,0,T,20,LIGHT,{noInner:true,noEnds:true,bottom:true,K:6});
+ // konsollar və qalereya
+ const nc=20;for(let k=0;k<nc;k++){const a=k/nc*T;bBlockV117(B,3.45,3.95,10.7,11.22,a+T/nc*.27,a+T/nc*.73,1,MID,{noInner:true,noTop:true,bottom:true,low:DARK});}
+ bRingV117(B,3.45,4,11.22,0,T,20,DARK,false);
+ bWallV117(B,4,11.22,4,H,0,T,20,MID,STONE,1,6);
+ bRingV117(B,0,4,H,0,T,20,PAVE,true);
+ // dişli sədd (pilləkən ağzı açıq qalır)
+ const pA=a0+W.turn,pL=T-W.gate;
+ bBlockV117(B,3.6,4,H,H+.95,pA,pA+pL,26,STONE,{top:LIGHT,K:6});
+ const nm=11,ms=pL/nm;for(let k=0;k<nm;k++)bBlockV117(B,3.6,4,H+.95,H+1.65,pA+ms*(k+.2),pA+ms*(k+.8),2,STONE,{top:LIGHT,K:6});
+ // pilləkən
+ for(let i=0;i<W.steps;i++){
+  const A0=a0+i*W.dA,A1=A0+W.dA,y=(i+1)*W.stepH,col=i%2?STONE:SOFT;
+  if(y<W.solid)bBlockV117(B,3.4,6.5,D,y,A0,A1,2,col,{top:LIGHT,noInner:true,low:MID,K:10});
+  else{
+   bBlockV117(B,3.4,6.5,y-.46,y,A0,A1,2,col,{top:LIGHT,noInner:true,bottom:true,low:MID,K:10});
+   bBlockV117(B,3.4,5.3,y-.82,y-.46,A0+.02,A1-.02,1,MID,{noInner:true,noTop:true,bottom:true,low:DARK});
+   bBlockV117(B,3.4,4.5,y-1.2,y-.82,A0+.04,A1-.04,1,MID,{noInner:true,noTop:true,bottom:true,low:DARK});
+  }
+  bBlockV117(B,6.2,6.5,y,y+.8,A0,A1,2,STONE,{top:LIGHT,K:10});
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));
+ g.setIndex(B.i);g.computeBoundingSphere();g.userData.shared=true;
+ return g;
+}
+function towerDetailsV117(t){
+ const W=TW_V117,G=geoV103,R=towerResV117(),list=[],glass=[],lamps=[],H=W.h,D=W.deck,T=TAU_V117,rb=towerBodyRadiusV117,aD=t.aD;
+ const WOOD=0x5A3A22,WOOD2=0x4C301D,IRON=0x24211F,TRIM=0xB5AE9E,DARKV=0x15110E,ROOF=0x8E3F2C,ROOF2=0x70301E,CREAM=0xF2E6C4;
+ // a bucağındakı yerli çərçivə: p(radius, yan sürüşmə, hündürlük); qutunun x oxu yana, z oxu çölə baxır.
+ const fr=a=>{const c=Math.cos(a),s=Math.sin(a);return {p:(rad,off,y)=>[c*rad+s*off,y,s*rad-c*off],yaw:Math.PI/2-a};};
+ // --- qapı ---
+ {const F=fr(aD),r=rb(1.4);
+  ptV103(list,G.box,DARKV,[1.34,2.1,.34],F.p(r-.08,0,D+1.05),[0,F.yaw,0]);
+  ptV103(list,R.c16,DARKV,[.67,.34,.67],F.p(r-.08,0,D+2.1),[0,-aD,Math.PI/2]);
+  ptV103(list,R.c16,WOOD,[.6,.08,.6],F.p(r+.1,0,D+2.08),[0,-aD,Math.PI/2]);
+  for(let k=0;k<5;k++)ptV103(list,G.box,k%2?WOOD:WOOD2,[.235,2.06,.08],F.p(r+.1,(k-2)*.24,D+1.05),[0,F.yaw,0]);
+  for(const y of [.55,1.6])ptV103(list,G.box,IRON,[1.22,.09,.1],F.p(r+.14,0,D+y),[0,F.yaw,0]);
+  ptV103(list,G.box,IRON,[.1,.18,.12],F.p(r+.18,.38,D+1.1),[0,F.yaw,0]);
+  for(const s of [-1,1])ptV103(list,G.box,TRIM,[.3,2.1,.46],F.p(r+.02,s*.82,D+1.05),[0,F.yaw,0]);
+  for(let k=0;k<=6;k++){const f=Math.PI*k/6;ptV103(list,G.box,k===3?0xD6CFBC:TRIM,[k===3?.42:.38,k===3?.46:.38,.5],F.p(r+.02,Math.cos(f)*.84,D+2.1+Math.sin(f)*.84),[0,F.yaw,f-Math.PI/2]);}
+  ptV103(list,G.box,0x9C968A,[1.9,.14,.7],F.p(r+.35,0,D+.07),[0,F.yaw,0]);
+  for(const s of [-1,1]){const q=F.p(r+.34,s*1.32,D+2.3);
+   ptV103(list,G.box,IRON,[.07,.07,.42],F.p(r+.16,s*1.32,D+2.56),[0,F.yaw,0]);
+   ptV103(list,G.box,IRON,[.24,.05,.24],[q[0],q[1]+.18,q[2]],[0,F.yaw,0]);ptV103(list,G.box,IRON,[.24,.05,.24],[q[0],q[1]-.18,q[2]],[0,F.yaw,0]);
+   ptV103(glass,G.box,0xFFFFFF,[.17,.3,.17],q,[0,F.yaw,0]);lamps.push(q[0],q[1],q[2]);}
+  // bayraq-pərdə
+  const rB=rb(5.5);
+  ptV103(list,G.box,WOOD2,[1.3,.08,.08],F.p(rB+.32,0,D+6.55),[0,F.yaw,0]);
+  for(const s of [-1,1])ptV103(list,G.box,WOOD2,[.08,.08,.36],F.p(rB+.15,s*.6,D+6.55),[0,F.yaw,0]);
+  ptV103(list,G.box,t.hue,[1,2.3,.05],F.p(rB+.32,0,D+5.36),[0,F.yaw,0]);
+  ptV103(list,G.box,CREAM,[.46,.46,.06],F.p(rB+.33,0,D+5.6),[0,F.yaw,Math.PI/4]);
+  ptV103(list,G.box,CREAM,[1,.1,.06],F.p(rB+.33,0,D+4.45),[0,F.yaw,0]);
+  for(const s of [-1,1])ptV103(list,G.box,t.hue,[.34,.42,.05],F.p(rB+.32,s*.33,D+4.02),[0,F.yaw,0]);
+  // qapıya gedən daş cığır
+  for(let k=0;k<6;k++)ptV103(list,G.box,k%2?0x8E897D:0x9C968A,[1.3-(k%3)*.12,.1,.82],F.p(W.terrace+1.25+k*1.05,Math.sin(k*1.9)*.22,.03),[0,F.yaw+Math.sin(k*2.3)*.12,0]);
+ }
+ // --- pəncərələr ---
+ const win=(a,y,lit)=>{const F=fr(a),r=rb(y);
+  if(lit){
+   ptV103(glass,G.box,0xFFFFFF,[.5,.82,.12],F.p(r,0,y),[0,F.yaw,0]);const q=F.p(r+.35,0,y);lamps.push(q[0],q[1],q[2]);
+   ptV103(list,G.box,0x2A2622,[.07,.86,.2],F.p(r+.03,0,y),[0,F.yaw,0]);ptV103(list,G.box,0x2A2622,[.54,.07,.2],F.p(r+.03,0,y+.08),[0,F.yaw,0]);
+   for(const s of [-1,1])ptV103(list,G.box,TRIM,[.16,1,.3],F.p(r+.02,s*.33,y),[0,F.yaw,0]);
+   ptV103(list,G.box,TRIM,[.86,.16,.34],F.p(r+.03,0,y+.57),[0,F.yaw,0]);ptV103(list,G.box,TRIM,[.9,.13,.4],F.p(r+.05,0,y-.56),[0,F.yaw,0]);
+  }else{
+   ptV103(list,G.box,DARKV,[.2,1.15,.3],F.p(r-.06,0,y),[0,F.yaw,0]);
+   ptV103(list,G.box,TRIM,[.52,.14,.3],F.p(r+.02,0,y+.65),[0,F.yaw,0]);ptV103(list,G.box,TRIM,[.52,.12,.34],F.p(r+.03,0,y-.64),[0,F.yaw,0]);
+  }};
+ win(aD,9.2,true);win(t.a0+.28*W.turn,9.3,true);
+ win(t.a0+.08*W.turn,5.9,false);win(t.a0+.5*W.turn,9.4,false);win(t.a0+.62*W.turn,2.6,false);win(t.a0+.85*W.turn,5.6,false);
+ // --- sarmaşıq ---
+ if(!LOW_POWER)for(let k=0;k<14;k++){const col=k%2,a=t.a0+(col?.56:.83)*W.turn+Math.sin(k*2.7)*.09,y=D+.25+(k>>1)*.42+Math.sin(k*1.9)*.1,F=fr(a),r=rb(y),w=.36-(k>>1)*.025;
+  ptV103(list,G.ico,[0x4E7A3A,0x3F6A33,0x5E8C42][k%3],[w,w*.9,.08],F.p(r+.02,Math.sin(k*4.3)*.16,y),[0,F.yaw,k*1.3]);}
+ // --- dam ---
+ const gA=t.a0+W.turn-W.gate/2;
+ for(let k=0;k<6;k++){const a=gA+Math.PI/6+k*Math.PI/3;ptV103(list,G.box,WOOD2,[.22,2.95,.22],[Math.cos(a)*3.3,H+1.47,Math.sin(a)*3.3],[0,-a,0]);}
+ ptV103(list,R.c16,WOOD2,[3.55,.22,3.55],[0,H+2.9,0]);
+ ptV103(list,R.c16,0x3B2718,[4.3,.1,4.3],[0,H+3,0]);
+ ptV103(list,R.cone16,ROOF2,[4.6,1.3,4.6],[0,H+3.05+.65,0]);
+ ptV103(list,R.cone16,ROOF,[3.95,5.4,3.95],[0,H+3.3+2.7,0]);
+ ptV103(list,R.c16,ROOF2,[2.86,.16,2.86],[0,H+4.95,0]);ptV103(list,R.c16,ROOF2,[1.58,.16,1.58],[0,H+6.7,0]);   // kirəmit zolaqları
+ ptV103(list,G.cyl,IRON,[.12,.5,.12],[0,H+8.8,0]);ptV103(list,G.ico,0xC9A441,[.22,.22,.22],[0,H+9.15,0]);
+ ptV103(list,G.box,IRON,[.06,1.9,.06],[0,H+10.1,0]);
+ // --- mayak ocağı ---
+ ptV103(list,G.cyl,0x8E897D,[.5,.75,.5],[0,H+.37,0]);ptV103(list,G.cyl,IRON,[.72,.2,.72],[0,H+.85,0]);ptV103(list,G.ico,0x6A210C,[.5,.16,.5],[0,H+.98,0]);
+ // --- ətrafdakı qayalar və kollar ---
+ for(let k=0;k<6;k++){const a=t.a0+1.1+k*.86+Math.sin(k*5.1)*.2,rr=W.terrace+1+((k*29)%7)*.12,s=.5+((k*17)%6)*.13;
+  ptV103(list,G.ico,k%2?0x7C7A72:0x8E8B80,[s*1.25,s*.75,s],[Math.cos(a)*rr,s*.25-.1,Math.sin(a)*rr],[k*.7,k*1.9,k*.4]);}
+ if(!LOW_POWER)for(let k=0;k<3;k++){const a=t.a0+1.55+k*1.7,rr=W.terrace+1.3;
+  for(let j=0;j<2;j++)ptV103(list,G.ico,j%2?0x4E7A3A:0x5E8C42,[.6,.48,.6],[Math.cos(a+j*.08)*(rr+j*.3),.3+j*.14,Math.sin(a+j*.08)*(rr+j*.3)]);}
+ return {list,glass,lamps};
+}
+function buildTowerV117(t){
+ if(t.root)return t.root;
+ const W=TW_V117,R=towerResV117(),root=new THREE.Group();root.name='towerV117_'+t.i;root.position.set(t.x,t.base,t.z);
+ const stone=new THREE.Mesh(towerMasonryV117(t),R.stone);stone.castShadow=!LOW_POWER;stone.receiveShadow=true;root.add(stone);
+ const Dt=towerDetailsV117(t),dg=mergeBakedV91(Dt.list);dg.computeBoundingSphere();dg.userData.shared=true;
+ const detail=new THREE.Mesh(dg,bakeV91.mat);detail.castShadow=!LOW_POWER;detail.receiveShadow=true;root.add(detail);
+ const gg=mergeBakedV91(Dt.glass);gg.computeBoundingSphere();gg.userData.shared=true;const glass=new THREE.Mesh(gg,R.glass);root.add(glass);
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(Dt.lamps,3));pg.computeBoundingSphere();
+ const glow=new THREE.Points(pg,R.glow);glow.renderOrder=3;root.add(glow);
+ // dalğalanan bayraq
+ const fg=new THREE.PlaneGeometry(1.7,.95,6,1);fg.translate(.85,0,0);
+ {const c=new THREE.Color(t.hue),n=fg.attributes.position.count,col=new Float32Array(n*3);for(let i=0;i<n;i++){const y=fg.attributes.position.getY(i),k=y>0?1:.78;col[i*3]=c.r*k;col[i*3+1]=c.g*k;col[i*3+2]=c.b*k;}fg.setAttribute('color',new THREE.BufferAttribute(col,3));}
+ const flag=new THREE.Mesh(fg,R.flag);flag.position.set(0,W.h+10.5,0);root.add(flag);
+ // mayak odu (dumandan təsirlənmir, gecə uzaqdan görünür)
+ const fm=new THREE.SpriteMaterial({map:glowTexV109,color:0xFF9A3C,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+ const fire=new THREE.Sprite(fm);fire.position.set(t.x,t.base+W.h+2,t.z);fire.scale.set(3,3,1);fire.renderOrder=4;fire.visible=false;scene.add(fire);
+ scene.add(root);
+ t.root=root;t.detail=detail;t.glass=glass;t.glow=glow;t.flag=flag;t.fire=fire;t.fireMat=fm;towersV117.built++;
+ return root;
+}
+function removeOldTowerV117(){
+ let n=0;
+ for(const o of scene.children.slice()){
+  if(o.type!=='Group'||o.children.length<20)continue;
+  if(!o.children.every(c=>c.isMesh&&(c.material===landmarkStoneMat||c.material===landmarkStoneDarkMat)))continue;
+  const isRoot=o.position.x===TOWER.x&&o.position.z===TOWER.z;
+  const q=o.children[0].position,isStairs=o.position.x===0&&o.position.z===0&&o.children.length<=40&&Math.hypot(q.x-TOWER.x,q.z-TOWER.z)<9;
+  if(isRoot||isStairs){scene.remove(o);n++;}
+ }
+ TOWER.x=TOWER.z=1e6;     // köhnə qüllənin yoxlamaları sönür; yeni sistem eyni yeri əhatə edir
+ return n;
+}
+
+/* ---------- 4) Kadr məntiqi ---------- */
+function towerVisitV117(t){
+ const V=towersV117;if(V.visited.has(t.i))return;V.visited.add(t.i);flowV42.saveDue=1;
+ const M=MAP_V49,R=250;
+ for(let i=0;i<M.n;i++)for(let j=0;j<M.n;j++){const cx=M.min+(i+.5)*M.cell,cz=M.min+(j+.5)*M.cell;if(Math.hypot(cx-t.x,cz-t.z)<R)mapV49.explored[i+j*M.n]=1;}
+ const n=V.visited.size,N=V.list.length;
+ safeV117('snd',()=>sPlace(false));
+ showEvent(n>=N?'🏰 '+t.name.toUpperCase()+' · ALL '+N+' WATCHTOWERS CLIMBED · the whole land is on your map':'🏰 '+t.name.toUpperCase()+' · watchtower '+n+'/'+N+' · the map around it is revealed',5200);
+}
+function sweepTowerSitesV117(){
+ const W=TW_V117;let n=0;
+ for(let i=trees.length-1;i>=0;i--){const tr=trees[i];if(tr.falling||!towerNearV117(tr.x,tr.z,W.zone-1.2))continue;
+  safeV117('fruit',()=>clearAttachedTreeFruits(tr.root));disposeDynamicRoot(tr.root);scene.remove(tr.root);trees.splice(i,1);n++;}
+ if(n)perfV43.treeDirty=true;
+ if(typeof reeds!=='undefined')for(let i=reeds.length-1;i>=0;i--){const r=reeds[i];if(!r.bundling&&towerNearV117(r.x,r.z,W.terrace+.6)){scene.remove(r.root);reeds.splice(i,1);}}
+ if(typeof resourceNodes!=='undefined')for(let i=resourceNodes.length-1;i>=0;i--){const q=resourceNodes[i];if(towerNearV117(q.x,q.z,W.terrace+.4)){scene.remove(q.root);resourceNodes.splice(i,1);}}
+ const F=deepForestV46;
+ if(F.ready){const sig=F.trees.length+'|'+(F.trees.length?F.trees[0].x+','+F.trees[F.trees.length-1].z:'');
+  if(sig!==towersV117.deepSig){towersV117.deepSig=sig;for(const d of F.trees)if(!d.hidden&&towerNearV117(d.x,d.z,W.zone))hideDeepTreeV46(d);}}
+ return n;
+}
+function towerUnstuckV117(){
+ const W=TW_V117,p=camHolder.position,t=towerNearV117(p.x,p.z,W.rout);if(!t)return;
+ const dx=p.x-t.x,dz=p.z-t.z,rad=Math.hypot(dx,dz),top=t.base+W.h;
+ let stuck=rad<W.r-.25&&playerGroundY<top-1.3;
+ if(!stuck){const s=towerStepV117(t,rad,Math.atan2(dz,dx));stuck=s>0&&s<W.solid&&playerGroundY<t.base+s-1.4;}
+ if(!stuck)return;
+ p.x=t.x+Math.cos(t.aD)*(W.terrace-1);p.z=t.z+Math.sin(t.aD)*(W.terrace-1);playerGroundY=t.base+W.deck;playerFallV=0;p.y=playerGroundY;
+}
+function towersTickV117(dt){
+ const V=towersV117,W=TW_V117,p=camHolder.position,night=typeof skyNightBlend==='number'?skyNightBlend:0;V.t+=dt;V.chk-=dt;
+ if(V.chk<=0){
+  V.chk=.5;
+  const big=typeof volcV109!=='undefined'&&volcV109.big?volcV109.big:null;
+  let hc=null;if(typeof playerHomeV36!=='undefined'&&playerHomeV36)hc=safeV117('hc',()=>houseCenterV45(playerHomeV36))||null;
+  let built=false;
+  for(const t of V.list){
+   t.dist=Math.hypot(p.x-t.x,p.z-t.z);
+   let off=false;
+   if(big&&Math.hypot(t.x-big.x,t.z-big.z)<big.R+10)off=true;                          // böyük vulkanın altında qalan qüllə gizlənir
+   if(t.i>0&&hc&&Math.hypot(hc.x-t.x,hc.z-t.z)<W.zone+(hc.r||3)+2)off=true;            // oyunçunun evi artıq oradadırsa, ev toxunulmaz qalır
+   t.off=off;
+   if(!journeying){const b=Math.max(.12,terrainHeightAt(t.x,t.z));if(Math.abs(b-t.base)>.01){t.base=b;if(t.root)t.root.position.y=b;if(t.fire)t.fire.position.y=b+W.h+2;}}
+   const vis=!off&&t.dist<W.far;
+   if(vis&&!t.root&&!built&&!journeying){safeV117('build',()=>buildTowerV117(t));built=true;}
+   if(t.root){t.root.visible=vis;if(vis){const nearD=t.dist<(LOW_POWER?130:190);t.detail.visible=nearD;t.glass.visible=nearD;t.glow.visible=nearD&&night>.03;t.flag.visible=nearD;}}
+   if(t.fire){const far=t.dist>70,o=off?0:Math.max(night*.95,t.dist<70?.4:0);t.fire.visible=o>.02&&t.dist<(LOW_POWER?520:760);t.fireMat.userData.o=o;
+    const s=THREE.MathUtils.clamp(t.dist*.02,2.8,far?9:3.2);t.fire.scale.set(s,s,1);}
+   if(!off&&!t.hinted&&t.dist<26&&flowV42.started&&!V.visited.has(t.i)){t.hinted=true;showEvent('🏰 '+t.name+' · climb the stairs to scout the land',3200);}
+  }
+  const R=V.res;if(R){R.glass.color.setRGB(.5+night*.5,.38+night*.42,.2+night*.24);R.glow.opacity=night*.8;}
+ }
+ V.sweep-=dt;if(V.sweep<=0&&!journeying){V.sweep=2;safeV117('sweep',sweepTowerSitesV117);}
+ for(const t of V.list){
+  if(!t.root||!t.root.visible)continue;
+  if(t.fire&&t.fire.visible)t.fireMat.opacity=(t.fireMat.userData.o||0)*(.82+Math.sin(V.t*9+t.i*1.7)*.1+Math.sin(V.t*23+t.i)*.06);
+  if(t.dist<120&&t.flag.visible){const a=t.flag.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i);a.setZ(i,Math.sin(V.t*5-x*3.2+t.i)*.12*x);}a.needsUpdate=true;t.flag.rotation.y=.6+Math.sin(V.t*.35+t.i)*.5;}
+  if(t.dist<W.r&&!t.off&&playerGroundY>=t.base+W.h-.25&&!gameOver)towerVisitV117(t);
+ }
+ safeV117('unstuck',towerUnstuckV117);
+}
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0)safeV117('tick',()=>towersTickV117(dt));
+ return r;
+})(updateAnimals);
+
+/* ---------- 5) Xəritə nişanı, yaddaş ---------- */
+drawMapV49=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV117('map',()=>{
+  const cv=document.getElementById('map49cv');if(!cv)return;
+  const g=cv.getContext('2d'),Wd=cv.width,M=MAP_V49,z=mapV49.zoom,view=M.size/z,p=camHolder.position,dpr=Math.min(2,devicePixelRatio||1);
+  let vx=M.min,vz=M.min;if(z>1){vx=Math.max(M.min,Math.min(M.min+M.size-view,p.x-view/2));vz=Math.max(M.min,Math.min(M.min+M.size-view,p.z-view/2));}
+  const sc=Wd/view;g.textAlign='center';g.textBaseline='middle';
+  for(const t of towersV117.list){
+   if(t.off)continue;
+   const i=Math.floor((t.x-M.min)/M.cell),j=Math.floor((t.z-M.min)/M.cell),known=i>=0&&j>=0&&i<M.n&&j<M.n&&mapV49.explored[i+j*M.n],seen=towersV117.visited.has(t.i);
+   if(!known&&!seen)continue;
+   const X=(t.x-vx)*sc,Z=(t.z-vz)*sc;if(X<-20||Z<-20||X>Wd+20||Z>Wd+20)continue;
+   g.globalAlpha=seen?1:.7;g.font=Math.round((seen?15:12)*dpr)+'px system-ui,"Apple Color Emoji","Noto Color Emoji",sans-serif';g.fillText('🏰',X,Z);
+  }
+  g.globalAlpha=1;
+ });
+ return r;
+})(drawMapV49);
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);if(d)d.towersV117=[...towersV117.visited];return d;})(snapshotV42);
+restoreV42=(c=>async function(d){
+ const r=await c.apply(this,arguments);
+ safeV117('restore',()=>{const V=towersV117;V.visited.clear();const s=d&&d.towersV117;if(Array.isArray(s))for(const i of s)if(Number.isInteger(i)&&i>=0&&i<V.list.length)V.visited.add(i);for(const t of V.list)t.hinted=false;V.chk=0;V.sweep=.5;V.deepSig='';});
+ return r;
+})(restoreV42);
+
+/* ---------- 6) Başlanğıc ---------- */
+safeV117('old',()=>{towersV117.oldRemoved=removeOldTowerV117();});
+safeV117('ground',()=>{patchGroundV117();regroundStaticV44();});
+safeV117('first',()=>{const t=towersV117.list[0];t.base=Math.max(.12,terrainHeightAt(t.x,t.z));buildTowerV117(t);sweepTowerSitesV117();});
+
+// Sınaq paneli (V115): qüllədən-qülləyə keçid
+if(flowV42.debug){
+ cheatActV115=(c=>function(a){
+  if(a==='tTower'){const V=towersV117,W=TW_V117;cheatV115.used++;V.cheatI=(V.cheatI+1)%V.list.length;const t=V.list[V.cheatI];
+   cheatGoV115(t.x+Math.cos(t.aD)*(W.terrace+4),t.z+Math.sin(t.aD)*(W.terrace+4));showEvent('🧪 '+(V.cheatI+1)+'/'+V.list.length+' · '+t.name+(t.off?' (hidden here)':''),1800);return;}
+  return c.apply(this,arguments);
+ })(cheatActV115);
+ const addV117=()=>{const P=testV74.panel;if(!P||!cheatV115.extended){setTimeout(addV117,800);return;}
+  const tp=P.querySelector('button[data-c="tPlain"]');if(tp&&!P.querySelector('button[data-c="tTower"]')){const b=document.createElement('button');b.dataset.c='tTower';b.textContent='🏰 Next tower';tp.parentNode.appendChild(b);}};
+ setTimeout(addV117,1000);
+ if(window.wildValleyTestV44)window.wildValleyTestV44.v117={
+  state:()=>({built:towersV117.built,old:towersV117.oldRemoved,visited:[...towersV117.visited],errs:[...errOnceV117],
+   list:towersV117.list.map(t=>({i:t.i,name:t.name,x:t.x,z:t.z,base:+t.base.toFixed(2),level:+t.level.toFixed(2),off:t.off,dist:Math.round(t.dist),root:!!t.root,vis:!!(t.root&&t.root.visible)}))}),
+  tower:i=>towersV117.list[i],W:TW_V117};
+}
+/* /V117 */
 
 
 
