@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V117</title>
+<title>Wild Valley — Survival · V118</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V117</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V118</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V117</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V118</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V117'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V118'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V117 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V118 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -34301,6 +34301,109 @@ if(flowV42.debug){
   tower:i=>towersV117.list[i],W:TW_V117};
 }
 /* /V117 */
+
+/* ============================================================
+   V118 — OVÇUNUN ƏLLƏRİ.
+   Əvvəl silah (balta, yay, nizə, arbalet, sapand, məşəl, qarmaq) ekranda tək, sahibsiz üzürdü.
+   İndi hər silahı tutan əl və qol var:
+     • yumruq silahın özünə bərkidilir (zərbə və atış hərəkətində silahla birlikdə tərpənir);
+     • qol (bilək, dəri qolçaq, yaşıl qol) yumruqdan ekranın kənarına uzanır və hər kadrda yenidən tuşlanır;
+     • yay çəkiləndə ikinci əl kirişi dartır, sapand dartılanda ikinci əl kisəni tutur.
+   Yük: görünən silah üçün 2–4 əlavə çəkiliş, cəmi bir neçə yüz üçbucaq.
+   ============================================================ */
+const errOnceV118=new Set();
+function safeV118(name,fn){try{return fn();}catch(e){if(!errOnceV118.has(name)){errOnceV118.add(name);console.warn('V118 '+name,e);try{logErrV98('V118 '+name,e);}catch(_){}}}}
+
+const HANDS_V118={rigs:[],keys:new Set(),mat:null,fist:{},on:true,chk:0,v:new THREE.Vector3(),d:new THREE.Vector3(),z:new THREE.Vector3(0,0,1)};
+const HAND_COL_V118={skin:0xD8A27C,skin2:0xC48D68,line:0xA06F4C,leather:0x5B3A22,strap:0x2E2018,cuff:0x6E7F49,sleeve:0x56653A};
+
+function handMatV118(){return HANDS_V118.mat||(HANDS_V118.mat=new THREE.MeshLambertMaterial({vertexColors:true}));}
+
+/* Yumruq: Y oxu dəstək boyunca, -Z tərəfdə bükülmüş barmaqlar. Ölçülər metrlədir (real əl). side: 1 sağ, -1 sol. */
+function fistGeoV118(side){
+ const H=HANDS_V118;if(H.fist[side])return H.fist[side];
+ const L=[],B=geoV103.box,C=HAND_COL_V118;
+ ptV103(L,B,C.skin,[.074,.088,.078],[0,0,.004]);
+ ptV103(L,B,C.skin2,[.08,.084,.03],[0,0,-.046]);
+ for(let k=0;k<3;k++)ptV103(L,B,C.line,[.083,.005,.034],[0,-.021+k*.021,-.047]);
+ ptV103(L,B,C.skin,[.028,.032,.072],[-side*.05,.03,-.012],[0,-side*.3,0]);
+ return H.fist[side]=bakeV103(L);
+}
+/* Qol: +Z boyunca biləkdən (0) dirsəyə (len). Bilək dərisi, dəri qolçaq, iki kəmər, manjet və yaşıl qol. */
+function armGeoV118(len){
+ const L=[],tmp=[],C=HAND_COL_V118;
+ const seg=(r0,r1,z0,z1,hex)=>{const g=new THREE.CylinderGeometry(r1,r0,z1-z0,7,1);tmp.push(g);ptV103(L,g,hex,[1,1,1],[0,0,(z0+z1)/2],[Math.PI/2,0,0]);};
+ seg(.027,.031,-.02,.075,C.skin);
+ seg(.039,.045,.07,.2,C.leather);
+ seg(.047,.048,.092,.106,C.strap);
+ seg(.05,.051,.162,.176,C.strap);
+ seg(.05,.053,.2,.23,C.cuff);
+ seg(.048,.072,.226,Math.max(.4,len),C.sleeve);
+ const g=bakeV103(L);for(const t of tmp)t.dispose();return g;
+}
+/* o: {grip:[x,y,z] silahın öz koordinatında, rot:[x,y,z], S:[x,y,z] kamera koordinatında qolun getdiyi nöqtə,
+       side, cond(r) → göstərilsinmi, follow(r) → yumruğun yerini hər kadr yenilə} */
+function addRigV118(key,obj,o){
+ const H=HANDS_V118;if(!obj||H.keys.has(key))return false;
+ const ws=obj.scale.x||1,side=o.side||1;
+ const fist=new THREE.Mesh(fistGeoV118(side),handMatV118());fist.name='fistV118';
+ fist.position.set(o.grip[0],o.grip[1],o.grip[2]);if(o.rot)fist.rotation.set(o.rot[0],o.rot[1],o.rot[2]);fist.scale.setScalar((o.k||1)/ws);
+ obj.add(fist);
+ const S=new THREE.Vector3(o.S[0],o.S[1],o.S[2]);obj.updateMatrix();
+ const p=fist.position.clone().applyMatrix4(obj.matrix);
+ const arm=new THREE.Mesh(armGeoV118(p.distanceTo(S)+.35),handMatV118());arm.name='armV118';arm.visible=false;arm.frustumCulled=false;
+ camera.add(arm);
+ H.rigs.push({key,obj,fist,arm,S,cond:o.cond||null,follow:o.follow||null});H.keys.add(key);return true;
+}
+function buildHandsV118(){
+ const HP=Math.PI/2;
+ addRigV118('axe',axe,{grip:[0,-.27,0],S:[.8,-.98,-.32]});
+ addRigV118('bow',bow,{grip:[0,0,0],S:[.27,-1.12,-.5],side:-1});
+ addRigV118('bowDraw',bow,{grip:[0,0,.05],S:[.98,-.56,-.3],
+  cond:()=>drawT>=0,
+  follow:r=>{const s=r.str||(r.str=bow.getObjectByName('string'));if(s)r.fist.position.z=s.position.z+.03;}});
+ addRigV118('spear',spear,{grip:[0,0,.42],rot:[HP,0,0],S:[.74,-.95,-.26]});
+ addRigV118('xbow',xbowV53,{grip:[0,-.05,-.08],rot:[0,0,HP],S:[-.2,-.95,-.3],side:-1});
+ addRigV118('xbowGrip',xbowV53,{grip:[0,-.095,.2],rot:[.38,0,0],S:[.62,-.9,-.12]});
+ addRigV118('sling',slingV53m,{grip:[0,-.14,0],S:[.3,-1.02,-.3],side:-1});
+ addRigV118('slingPull',slingV53m,{grip:[0,.1,.05],S:[.8,-.42,-.18],k:.78,
+  cond:r=>{const p=r.p||(r.p=slingV53m.getObjectByName('pouch'));return !!p&&p.position.z>.035;},
+  follow:r=>{const p=r.p;if(p)r.fist.position.set(p.position.x,p.position.y-.02,p.position.z+.03);}});
+ lateRigsV118();
+}
+/* Məşəl və qarmaq modelləri gec yaranır — hazır olanda əl onlara da bərkidilir. */
+function lateRigsV118(){
+ if(typeof torchV75!=='undefined'&&torchV75.mesh)addRigV118('torch',torchV75.mesh,{grip:[0,-.07,0],S:[-.62,-.95,-.2],side:-1});
+ if(typeof grappleV75!=='undefined'&&grappleV75.handMesh)addRigV118('grapple',grappleV75.handMesh,{grip:[0,0,.13],rot:[Math.PI/2,0,0],S:[.72,-.9,-.18]});
+}
+function handsTickV118(dt){
+ const H=HANDS_V118,v=H.v,d=H.d;
+ H.chk-=dt;if(H.chk<=0){H.chk=1.5;lateRigsV118();}
+ for(const r of H.rigs){
+  const o=r.obj,c=H.on&&(r.cond?!!r.cond(r):true);
+  if(r.fist.visible!==c)r.fist.visible=c;
+  const vis=c&&o.visible&&o.parent===camera;
+  if(r.arm.visible!==vis)r.arm.visible=vis;
+  if(!vis)continue;
+  if(r.follow)r.follow(r);
+  o.updateMatrix();v.copy(r.fist.position).applyMatrix4(o.matrix);
+  r.arm.position.copy(v);d.copy(r.S).sub(v).normalize();r.arm.quaternion.setFromUnitVectors(H.z,d);
+ }
+}
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ safeV118('tick',()=>handsTickV118(dt||0));
+ return r;
+})(updateAnimals);
+
+safeV118('build',buildHandsV118);
+safeV118('first',()=>handsTickV118(0));
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v118={
+ state:()=>({errs:[...errOnceV118],on:HANDS_V118.on,rigs:HANDS_V118.rigs.map(r=>({key:r.key,weapon:r.obj.visible,fist:r.fist.visible,arm:r.arm.visible,pos:r.arm.position.toArray().map(n=>+n.toFixed(2))}))}),
+ toggle:()=>{HANDS_V118.on=!HANDS_V118.on;return HANDS_V118.on;},
+ rig:k=>HANDS_V118.rigs.find(r=>r.key===k)};
+/* /V118 */
 
 
 
