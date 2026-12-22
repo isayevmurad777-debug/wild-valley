@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V122</title>
+<title>Wild Valley — Survival · V123</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V122</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V123</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V122</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V123</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V122'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V123'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V122 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V123 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -35198,6 +35198,150 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v122={
  show:()=>{showCardV122();return true;},
  reset:()=>{PUSH_V122.st={asked:0,last:0};pushSaveV122();PUSH_V122.session=0;PUSH_V122.log.length=0;hideCardV122();pushUiV122();return true;}};
 /* /V122 */
+
+/* ============================================================
+   V123 — BLOCKY HEYVANLARIN YENİ DİZAYNI.
+   · İnək çıxarıldı.
+   · Qoyun, tülkü, toyuq, ördək və pinqvin yenidən quruldu: gözlər, qulaqlar, dimdik, quyruq, rəng növləri.
+   · Hər sürünün öz "lideri" var: buynuzlu qoç, uzun quyruqlu xoruz, yaşılbaş erkək ördək.
+   · Balalar: quzular, sarı cücələr, ördək balaları, boz pinqvin balası (ət vermir).
+   · Yeni hərəkətlər: toyuq qaçanda qanad çalır, pinqvin üzgəclərini yelləyir, tülkü ətrafa baxır,
+     quzu atılıb-düşür. Qışda tülkü ağ olur.
+   V121-in AI-si olduğu kimi qalır; burada yalnız BUILD_V121 modelləri və makeCritV121 əvəz olunur.
+   ============================================================ */
+const errOnceV123=new Set();
+function safeV123(name,fn){try{return fn();}catch(e){if(!errOnceV123.has(name)){errOnceV123.add(name);console.warn('V123 '+name,e);try{logErrV98('V123 '+name,e);}catch(_){}}}}
+
+delete SPEC_V121.cow;delete BUILD_V121.cow;
+Object.assign(SPEC_V121.fox,{scale:1.1,r:.5});
+Object.assign(SPEC_V121.hen,{scale:1.2,leg:.045,r:.36});
+Object.assign(SPEC_V121.duck,{scale:1.2,r:.38});
+Object.assign(SPEC_V121.penguin,{scale:1.15,r:.38});
+const BABIES_V123={sheep:2,hen:3,duck:3,penguin:1},INK_V123=0x15120F,EYE_V123=0xF6F3EC;
+
+BUILD_V121.sheep=function(root,v){
+ // 0 ağ · 1 krem · 2 qara · 3 qoç (buynuzlu) · 4 quzu
+ const wool=[0xF1ECDF,0xDFD5BF,0x3D3632,0xEDE7D8,0xF7F3EA][v],wool2=[0xE0D9C8,0xCCC1A9,0x2C2724,0xDAD3C1,0xE9E3D6][v],
+  face=[0x3A322C,0x8C7157,0x1F1B19,0x3A322C,0xEFE3D6][v],leg=[0x3A322C,0x6E5843,0x1F1B19,0x3A322C,0xD9CCBC][v],muz=v===4?0xE8B0AA:v===1?0x6B5646:0x8A7A72;
+ const body=partV121(root,'nSheepB'+v,[
+  [.66,.5,.94,0,.66,0,wool],[.5,.1,.7,0,.96,0,wool],[.74,.26,.34,0,.68,-.2,wool2],[.74,.26,.3,0,.68,.24,wool2],
+  [.46,.36,.1,0,.66,.51,wool2],[.5,.34,.1,0,.62,-.5,wool],[.12,.14,.1,0,.76,.59,wool]]);
+ const h=[[.3,.3,.34,0,0,-.16,face],[.34,.12,.24,0,.18,-.06,wool],[.13,.07,.09,-.2,.06,-.04,face],[.13,.07,.09,.2,.06,-.04,face],
+  [.312,.075,.085,0,.05,-.24,EYE_V123],[.322,.048,.048,0,.045,-.25,INK_V123],[.2,.12,.04,0,-.08,-.335,muz]];
+ if(v===3){const horn=0xC9B48A;for(const s of [-1,1])h.push([.1,.12,.2,s*.2,.17,-.02,horn],[.1,.11,.1,s*.23,.07,.1,horn],[.08,.08,.09,s*.23,-.02,.02,horn]);}
+ const head=partV121(root,'nSheepH'+v,h,0,.78,-.5);if(v===4)head.scale.setScalar(1.22);
+ return {body,head,legs:legsV121(root,'nSheepL'+v,.13,.4,.2,.3,leg,v===1||v===4?0x4A3C30:0)};
+};
+BUILD_V121.fox=function(root,v){
+ // 0 qırmızı · 1 tünd · 2 qış tülküsü (ağ)
+ const o=[0xDB742B,0xB95B22,0xF3F1EC][v],o2=[0xC4631F,0xA24E1C,0xE2DFD8][v],w=v===2?0xFFFFFF:0xF6F1E6,d=[0x2E1E16,0x241812,0xCFCAC2][v],tip=v===2?0x8F8A84:0x1C1410;
+ const body=partV121(root,'nFoxB'+v,[[.32,.3,.72,0,.43,0,o],[.26,.08,.62,0,.3,0,w],[.26,.24,.1,0,.41,-.37,w],[.26,.06,.5,0,.585,.02,o2]]);
+ const head=partV121(root,'nFoxH'+v,[
+  [.3,.26,.28,0,0,-.12,o],[.36,.12,.14,0,-.07,-.14,w],[.14,.11,.18,0,-.06,-.33,w],[.12,.05,.16,0,.015,-.32,o],[.06,.05,.04,0,-.03,-.43,INK_V123],
+  [.1,.15,.06,-.1,.2,-.06,o],[.1,.15,.06,.1,.2,-.06,o],[.08,.07,.062,-.1,.31,-.06,tip],[.08,.07,.062,.1,.31,-.06,tip],
+  [.05,.08,.012,-.1,.19,-.092,w],[.05,.08,.012,.1,.19,-.092,w],[.055,.06,.02,-.085,.035,-.262,INK_V123],[.055,.06,.02,.085,.035,-.262,INK_V123]],0,.62,-.4);
+ const tail=partV121(root,'nFoxT'+v,[[.15,.15,.2,0,0,.1,o],[.21,.21,.26,0,.01,.3,o],[.17,.17,.14,0,.01,.48,w]],0,.47,.34);
+ return {body,head,tail,legs:legsV121(root,'nFoxL'+v,.09,.28,.11,.25,d)};
+};
+BUILD_V121.hen=function(root,v){
+ // 0 ağ · 1 qəhvəyi · 2 qara · 3 xoruz · 4 cücə
+ const red=0xC8362B,yel=0xE0A22C;
+ if(v===4){
+  const c=0xF2D24B,body=partV121(root,'nChick',[[.2,.18,.22,0,.21,0,c],[.15,.14,.14,0,.36,-.08,c],[.05,.04,.05,0,.34,-.17,0xE08A2B],[.16,.036,.036,0,.38,-.1,INK_V123],
+   [.03,.08,.12,-.11,.21,.01,0xE0BD3A],[.03,.08,.12,.11,.21,.01,0xE0BD3A],[.03,.12,.03,-.05,.06,0,0xE08A2B],[.03,.12,.03,.05,.06,0,0xE08A2B]]);
+  return {body};
+ }
+ const b=[0xF4F0E6,0xB87A3E,0x33302E,0x9A3F1F][v],wing=[0xDBD5C6,0x8E5828,0x1F1D1C,0x6E2A14][v],tailC=v===3?0x1E3B2E:wing,neck=v===3?0xDB9A2D:b;
+ const list=[[.28,.26,.38,0,.35,0,b],[.22,.2,.08,0,.33,-.2,b],[.13,.14,.13,0,.5,-.17,neck],[.16,.16,.16,0,.62,-.2,v===3?neck:b],
+  [.06,.05,.08,0,.6,-.31,yel],[.05,.07,.03,0,.53,-.285,red],[.172,.04,.04,0,.645,-.23,INK_V123]];
+ if(v===3)list.push([.05,.12,.16,0,.76,-.2,red],[.16,.36,.12,0,.6,.22,tailC],[.12,.2,.14,0,.78,.3,tailC],[.1,.12,.1,0,.66,.38,0x2C5A44],[.06,.1,.03,0,.5,-.29,red]);
+ else list.push([.04,.07,.12,0,.735,-.2,red],[.18,.22,.1,0,.5,.2,tailC],[.12,.12,.08,0,.64,.24,tailC]);
+ const body=partV121(root,'nHenB'+v,list);
+ const wings=partV121(root,'nHenW'+v,[[.05,.16,.26,-.155,.36,.02,wing],[.05,.16,.26,.155,.36,.02,wing],[.052,.06,.1,-.155,.33,.13,tailC],[.052,.06,.1,.155,.33,.13,tailC]]);
+ const leg=x=>[[.04,.2,.04,x,.1,0,yel],[.09,.02,.11,x,.01,-.03,yel]];
+ return {body,wings,legs:[partV121(root,'nHenLa',leg(-.07)),partV121(root,'nHenLb',leg(.07))]};
+};
+BUILD_V121.duck=function(root,v){
+ // 0 erkək (yaşılbaş) · 1 dişi · 2 bala
+ const w=0xF4F1EA;
+ if(v===2){
+  const c=0xF0D255,br=0x8A6B3A;
+  return {body:partV121(root,'nDuckling',[[.2,.14,.26,0,.07,0,c],[.14,.04,.18,0,.155,.02,br],[.14,.13,.14,0,.24,-.1,c],[.1,.03,.1,0,.315,-.09,br],[.07,.035,.07,0,.22,-.2,0xD98B2B],[.15,.036,.036,0,.265,-.12,INK_V123]])};
+ }
+ const m=v===0,bodyC=m?0xBCB6A9:0x9C7D57,back=m?0x6E5A44:0x7B6041,breast=m?0x7C4027:0x8D6E4A,tailC=m?0x1F1D1C:0x6B5236,wingC=m?0x908878:0x82653F,hd=m?0x1F6B3C:0xAA8A62;
+ const list=[[.32,.2,.5,0,.1,0,bodyC],[.26,.07,.4,0,.225,.02,back],[.3,.19,.1,0,.11,-.24,breast],[.18,.1,.12,0,.22,.28,tailC],
+  [.03,.11,.28,-.165,.14,.03,wingC],[.03,.11,.28,.165,.14,.03,wingC],[.034,.05,.09,-.165,.14,.12,0x2F5FB3],[.034,.05,.09,.165,.14,.12,0x2F5FB3],
+  [.12,.14,.12,0,.27,-.2,hd],[.16,.15,.18,0,.4,-.22,hd],[.1,.045,.13,0,.37,-.36,m?0xE3B62E:0xC98A2B],[.172,.04,.04,0,.43,-.25,INK_V123]];
+ if(m)list.push([.135,.035,.135,0,.235,-.2,w],[.07,.07,.06,0,.3,.31,tailC],[.2,.06,.06,0,.14,.27,w]);
+ else list.push([.165,.03,.12,0,.43,-.21,0x5A4430],[.12,.03,.16,0,.485,-.22,0x5A4430]);
+ return {body:partV121(root,'nDuckB'+v,list)};
+};
+BUILD_V121.penguin=function(root,v){
+ // 0 böyük · 1 bala (boz, tüklü)
+ const k=0x1E2228,w=0xF4F1EA,o=0xE8902A;
+ if(v===1){
+  const g=0x9BA1A8,body=partV121(root,'nPengC',[[.28,.34,.26,0,.25,0,g],[.22,.2,.03,0,.24,-.132,0xC4C8CC],[.22,.18,.22,0,.5,0,0x2A2D32],[.18,.12,.02,0,.49,-.112,w],
+   [.036,.036,.022,-.05,.5,-.114,INK_V123],[.036,.036,.022,.05,.5,-.114,INK_V123],[.06,.04,.07,0,.45,-.13,0x3A3A3A],[.09,.04,.14,-.07,.02,-.04,0x3A3A3A],[.09,.04,.14,.07,.02,-.04,0x3A3A3A]]);
+  const f=[[.04,.2,.12,0,-.1,0,g]];
+  return {body,flip:[partV121(root,'nPengFc',f,-.16,.38,0),partV121(root,'nPengFc',f,.16,.38,0)]};
+ }
+ const body=partV121(root,'nPengB',[[.34,.5,.3,0,.33,0,k],[.26,.44,.03,0,.31,-.152,w],[.22,.07,.032,0,.51,-.153,0xF2C744],[.27,.22,.27,0,.69,0,k],
+  [.08,.1,.02,-.075,.69,-.136,w],[.08,.1,.02,.075,.69,-.136,w],[.04,.045,.022,-.075,.7,-.137,INK_V123],[.04,.045,.022,.075,.7,-.137,INK_V123],
+  [.08,.05,.12,0,.64,-.18,o],[.14,.06,.08,0,.11,.17,k],[.11,.05,.17,-.09,.025,-.05,o],[.11,.05,.17,.09,.025,-.05,o]]);
+ const f=[[.05,.3,.15,0,-.15,0,k],[.052,.06,.1,0,-.28,0,0x2C3138]];
+ return {body,flip:[partV121(root,'nPengF',f,-.195,.54,0),partV121(root,'nPengF',f,.195,.54,0)]};
+};
+
+/* ---------- heyvanın yaradılması: növ, lider və bala seçimi ---------- */
+makeCritV121=function(G,x,z,ox,oz,baby){
+ const S=G.spec,k=G.kind,root=new THREE.Group();root.userData.noOptV78=true;root.userData.blockyV85=true;
+ const i=G.madeV123|0;if(!baby)G.madeV123=i+1;
+ let v=0;
+ if(k==='sheep')v=baby?4:i===0?3:Math.random()<.12?2:Math.random()<.4?1:0;
+ else if(k==='hen')v=baby?4:i===0?3:(Math.random()*3|0);
+ else if(k==='duck')v=baby?2:i%2;
+ else if(k==='fox')v=season==='winter'?2:Math.random()<.25?1:0;
+ else v=baby?1:0;
+ const P=BUILD_V121[k](root,v);root.userData.meshCountV85=meshCountV121(root);
+ const s=S.scale*(baby?(k==='sheep'?.58:1):(v===3?1.1:1))*(.94+Math.random()*.12);
+ root.scale.setScalar(s);root.position.set(x,G.water?waterSurfaceYAtV67(x,z):terrainHeightAt(x,z),z);root.rotation.y=Math.random()*6.283;scene.add(root);
+ const a={root,hp:baby?1:S.hp,maxHp:baby?1:S.hp,damage:0,meat:baby?0:S.meat,speed:S.walk,attackCd:0,critV121:k,grpV121:G,partsV121:P,nightStay:true,ownYV63:true,optimizedV43:true,sizedV55:true,plumpedV66:true,
+  baseScale:s,phase:Math.random()*6.283,wander:0,oxV121:ox,ozV121:oz,walkV121:0,idleV121:Math.random()*4,actV121:0,hopV121:0,spooked:false,grazing:true,babyV123:!!baby,varV123:v};
+ if(G.water)a.wadeV44=true;
+ animals.push(a);CRIT_V121.spawned++;return a;
+};
+spawnGroupV121=(c=>function(kind){
+ const G=c.apply(this,arguments);
+ if(G)safeV123('babies',()=>{
+  const nb=BABIES_V123[kind]|0,n=LOW_POWER?Math.min(1,nb):nb,adults=G.members.slice();
+  for(let i=0;i<n&&adults.length;i++){
+   const m=adults[(1+i)%adults.length],ox=m.oxV121+(Math.random()-.5)*1.1,oz=m.ozV121+.55+Math.random()*.6,ok=okSpotV121(G,G.cx+ox,G.cz+oz);
+   makeCritV121(G,ok?G.cx+ox:m.root.position.x,ok?G.cz+oz:m.root.position.z,ok?ox:m.oxV121,ok?oz:m.ozV121,true);
+  }
+  G.members=animals.filter(a=>a.grpV121===G);
+ });
+ return G;
+})(spawnGroupV121);
+/* ---------- yeni hissələrin hərəkəti ---------- */
+updateCritV121=(c=>function(a,dt){
+ const r=c.apply(this,arguments);
+ if(dt>0&&a.hp>0&&a.root.visible)safeV123('anim',()=>{
+  const P=a.partsV121,G=a.grpV121,k=a.critV121,flee=G.state==='flee',moving=a.speed>0,t=elapsed+a.phase,e=Math.min(1,dt*8);
+  if(P.wings){const f=flee&&moving?Math.abs(Math.sin(t*21)):0;P.wings.scale.x+=(1+f*.95-P.wings.scale.x)*Math.min(1,dt*30);P.wings.position.y=f*.07;}
+  if(P.flip){const amp=flee&&moving?.95+Math.sin(t*15)*.4:moving?.22+Math.abs(Math.sin(a.walkV121))*.22:.07+Math.sin(t*1.4)*.03;
+   P.flip[0].rotation.z+=(-amp-P.flip[0].rotation.z)*e;P.flip[1].rotation.z+=(amp-P.flip[1].rotation.z)*e;}
+  if(k==='fox'&&P.head){const look=!moving&&!flee?Math.sin(t*.8)*Math.sin(t*.23)*.75:0;P.head.rotation.y+=(look-P.head.rotation.y)*Math.min(1,dt*4);P.head.rotation.x+=((flee?.12:0)-P.head.rotation.x)*e;}
+  if(a.babyV123&&k==='sheep'&&moving&&!flee)a.root.position.y+=Math.abs(Math.sin(a.walkV121*.5))*.11;       // quzu atılıb-düşür
+  if(a.babyV123&&k==='hen'){a.root.rotation.z=moving?Math.sin(a.walkV121*1.4)*.16:0;}                         // cücə yırğalanır
+ });
+ return r;
+})(updateCritV121);
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v123={
+ state:()=>({errs:[...errOnceV123],kinds:Object.keys(SPEC_V121),geos:CRIT_V121.geo.size,
+  groups:CRIT_V121.groups.map(G=>({kind:G.kind,n:G.members.length,babies:G.members.filter(a=>a.babyV123).length,vars:G.members.map(a=>a.varV123).join('')})),
+  meshes:animals.filter(a=>a.critV121).reduce((n,a)=>n+a.root.userData.meshCountV85,0)})};
+/* /V123 */
 
 
 
