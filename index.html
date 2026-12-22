@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V118</title>
+<title>Wild Valley — Survival · V119</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V118</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V119</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V118</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V119</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V118'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V119'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V118 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V119 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -34404,6 +34404,218 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v118={
  toggle:()=>{HANDS_V118.on=!HANDS_V118.on;return HANDS_V118.on;},
  rig:k=>HANDS_V118.rigs.find(r=>r.key===k)};
 /* /V118 */
+
+/* ============================================================
+   V119 — SÖZSÜZ BƏLƏDÇİ.
+   Play statistikası: yükləyənlərin çoxu ingiliscə oxumayan ölkələrdəndir, köhnə təlim isə yazıya söykənirdi
+   ("MOVE", "SWIPE TO LOOK", "CHOP") və işarələr 8–10 saniyədən sonra 50 saniyəlik itirdi.
+   İndi ilk 9 dərs boyu, dərs bitənə qədər:
+   1) hədəfin üstündə şəkilli nişan (balta, ev, ocaq, qamış, yay, ət) və məsafə; hədəf kadrdan kənardadırsa
+      nişan ekranın içində qalır və ox istiqaməti göstərir;
+   2) lazım olan düymənin üstündə canlı barmaq: sürüklə (hərəkət çubuğu), sağa-sola sürüşdür (baxış),
+      toxun (balta, ev, ocaq, ət), basıb saxla və burax (yay);
+   3) tapşırıq zolağında dərsin şəkli və sayğac; dərs bitəndə ✓ və növbəti dərsin şəkli.
+   Köhnə yazılı işarələr (controlCue42, swipeCue42, worldPin42) gizlədilir; mətnli zolaq qalır.
+   ============================================================ */
+const errOnceV119=new Set();
+function safeV119(name,fn){try{return fn();}catch(e){if(!errOnceV119.has(name)){errOnceV119.add(name);console.warn('V119 '+name,e);try{logErrV98('V119 '+name,e);}catch(_){}}}}
+
+const COACH_V119={on:true,ready:false,pin:null,hand:null,done:null,ico:null,els:{},
+ last:-1,chk:0,q:null,mode:'',cool:0,look:0,yaw0:null,dist0:0,moveT:9,step:-1,pinIcon:'',pinOn:false,pops:0,v:new THREE.Vector3()};
+const STEP_ICON_V119=['task','axe','home','fire','moon','moon','reed','bow','meat'];
+const LABEL_ICON_V119={'PICK UP WOOD':'wood','CHOP TREE':'axe','YOUR SHELTER':'home','HARVEST REEDS':'reed','HUNT':'bow','PICK UP MEAT':'meat','COOK HERE':'fire'};
+ICONS_V42.wood='<path d="M6 8h11v8H6a2.6 4 0 010-8z"/><ellipse cx="17" cy="12" rx="2.6" ry="4"/><path d="M9 11h4M8 14h5"/>';
+
+function initV119(){
+ const C=COACH_V119;C.ready=true;
+ const st=document.createElement('style');st.id='style119';st.textContent=
+  '#controlCue42,#swipeCue42,#worldPin42{display:none!important}'+
+  '#pin119,#hand119{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}'+
+  '#pin119[hidden],#hand119[hidden],#done119[hidden]{display:none!important}'+
+  '#pin119{z-index:29}'+
+  '#pin119 .b119{position:absolute;left:-21px;top:-21px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;background:#16271fe6;border:2px solid #f1cc85;color:#ffdf8c;display:grid;place-items:center;box-shadow:0 2px 8px #000a}'+
+  '#pin119 .b119 svg{width:23px;height:23px}'+
+  '#pin119 .a119{position:absolute;left:-9px;top:-7px;width:18px;height:14px}'+
+  '#pin119 .a119 i{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:13px solid #f1cc85;filter:drop-shadow(0 1px 2px #000);animation:pinNudge119 1s ease-in-out infinite}'+
+  '@keyframes pinNudge119{50%{transform:translateY(-5px)}}'+
+  '#pin119 .d119{position:absolute;left:-40px;width:80px;top:-39px;text-align:center;font:800 11px system-ui,sans-serif;color:#fff1c6;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap}'+
+  '#hand119{z-index:35;--s119:1}'+
+  '#hand119.dn119{--s119:-1}'+
+  '#hand119 .w119{position:absolute;left:0;top:0;width:0;height:0}'+
+  '#hand119 .r119{position:absolute;left:-19px;top:-19px;width:38px;height:38px;box-sizing:border-box;border-radius:50%;border:3px solid #fff;opacity:.85;box-shadow:0 0 8px #0009}'+
+  '#hand119 .h119{position:absolute;left:-17px;top:-3px;font-size:34px;line-height:1;filter:drop-shadow(0 2px 3px #000b);transform-origin:50% 0}'+
+  '#hand119.dn119 .h119{top:auto;bottom:-3px;transform-origin:50% 100%}'+
+  '#hand119.tap119 .r119{animation:tapRing119 1.15s ease-out infinite}'+
+  '#hand119.tap119 .h119{animation:tapHand119 1.15s ease-in-out infinite}'+
+  '@keyframes tapRing119{0%,24%{transform:scale(.45);opacity:0}34%{transform:scale(.55);opacity:.95}100%{transform:scale(1.55);opacity:0}}'+
+  '@keyframes tapHand119{0%,100%{transform:translateY(calc(13px*var(--s119)))}28%,44%{transform:translateY(0) scale(.93)}}'+
+  '#hand119.drag119 .w119{animation:drag119 1.7s ease-in-out infinite}'+
+  '@keyframes drag119{0%,12%{transform:translateY(6px)}55%,72%{transform:translateY(-30px)}100%{transform:translateY(6px)}}'+
+  '#hand119.swipe119 .w119{animation:swipe119 2.1s ease-in-out infinite}'+
+  '@keyframes swipe119{0%,100%{transform:translateX(-58px)}50%{transform:translateX(58px)}}'+
+  '#hand119.drag119 .r119,#hand119.swipe119 .r119{opacity:.6;background:#ffffff33}'+
+  '#hand119.hold119 .h119{animation:holdHand119 2.6s ease-in-out infinite}'+
+  '#hand119.hold119 .r119{animation:holdRing119 2.6s linear infinite}'+
+  '@keyframes holdHand119{0%,6%{transform:translateY(calc(13px*var(--s119)))}12%,62%{transform:translateY(0) scale(.93)}72%,100%{transform:translateY(calc(15px*var(--s119)))}}'+
+  '@keyframes holdRing119{0%,10%{transform:scale(.5);opacity:0;border-color:#fff;background:#fff0}14%{transform:scale(.6);opacity:.9;border-color:#fff;background:#fff0}62%{transform:scale(1.3);opacity:1;border-color:#F2C35A;background:#F2C35A55}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}'+
+  '#done119{position:fixed;left:50%;top:24%;z-index:35;pointer-events:none;display:flex;align-items:center;gap:9px;padding:8px 15px;border-radius:28px;background:#16271feb;border:2px solid #8fd18a;color:#d8f7c8;box-shadow:0 4px 14px #0009;transform:translate(-50%,-50%)}'+
+  '#done119 svg{width:28px;height:28px;display:block}'+
+  '#done119 .s119{font:800 18px/1 system-ui,sans-serif;opacity:.75}'+
+  '#done119 .n119{color:#ffdf8c}'+
+  '#done119.go119{animation:done119 2s ease both}'+
+  '@keyframes done119{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}20%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}'+
+  '#guideIco119{display:none}#guide42.mini95 #guideIco119{display:block;flex:0 0 auto;width:15px;height:15px;color:#F2C35A}#guide42.mini95 #guideIco119:empty{display:none}#guideIco119 svg{width:15px;height:15px;display:block}'+
+  '@media(prefers-reduced-motion:reduce){#pin119 .a119 i,#hand119 .w119,#hand119 .r119,#hand119 .h119{animation:none!important}}';
+ document.head.appendChild(st);
+ const pin=document.createElement('div');pin.id='pin119';pin.hidden=true;pin.setAttribute('aria-hidden','true');
+ pin.innerHTML='<div class="d119"></div><div class="a119"><i></i></div><div class="b119"></div>';
+ const hand=document.createElement('div');hand.id='hand119';hand.hidden=true;hand.setAttribute('aria-hidden','true');
+ hand.innerHTML='<div class="w119"><div class="r119"></div><div class="h119">\u{1F446}</div></div>';
+ const done=document.createElement('div');done.id='done119';done.hidden=true;done.setAttribute('aria-hidden','true');
+ done.addEventListener('animationend',()=>{done.hidden=true;done.classList.remove('go119');});
+ document.body.append(pin,hand,done);
+ C.pin=pin;C.hand=hand;C.done=done;
+ // Pauzada oyun dövrü dayanır və coachTick çağırılmır: işarələri ayrıca gizlədirik.
+ setInterval(()=>safeV119('watch',()=>{if(!actionAllowedV42()||flowV42.step>=9)hideV119();}),300);
+ C.els={b:pin.querySelector('.b119'),a:pin.querySelector('.a119'),d:pin.querySelector('.d119'),h:hand.querySelector('.h119'),
+  house:document.getElementById('housemenu'),settings:document.getElementById('settingsmenu')};
+}
+function hideV119(){
+ const C=COACH_V119;if(!C.ready)return;
+ if(!C.pin.hidden)C.pin.hidden=true;if(!C.hand.hidden)C.hand.hidden=true;C.mode='';C.pinOn=false;C.yaw0=null;
+}
+function popV119(prev,next){
+ const C=COACH_V119,d=C.done;if(!d)return;
+ d.innerHTML=iconV42('check')+(next<9?'<span class="s119">›</span><span class="n119">'+iconV42(STEP_ICON_V119[next])+'</span>':'');
+ d.hidden=false;d.classList.remove('go119');void d.offsetWidth;d.classList.add('go119');C.pops++;
+}
+function setHandV119(mode,x,y){
+ const C=COACH_V119,h=C.hand;
+ if(!mode){if(!h.hidden)h.hidden=true;C.mode='';return;}
+ const dn=y>innerHeight*.58,cls=mode+'119'+(dn?' dn119':'');
+ if(h.className!==cls){h.className=cls;C.els.h.textContent=dn?'\u{1F447}':'\u{1F446}';}
+ h.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+ if(h.hidden)h.hidden=false;C.mode=mode;
+}
+function targetV119(){
+ let q=guideTargetV42();
+ // 9-cu dərsdə ət yoxdursa köhnə bələdçi heç nə göstərmir: ov heyvanına yönəldirik.
+ if(!q&&flowV42.step===8&&inv.meat<1&&!cooking){
+  const p=camHolder.position;let bd=1e9;
+  for(const a of animals){
+   if(!(a.rabbit||a.deer&&!a.alphaDeer))continue;
+   const v=(a.mesh||a.root).position,d=Math.hypot(v.x-p.x,v.z-p.z);
+   if(d<bd){bd=d;q={x:v.x,z:v.z,y:v.y,label:'HUNT',height:.5};}
+  }
+ }
+ return q;
+}
+function pickV119(){
+ const C=COACH_V119,i=flowV42.step;let mode='',el=null;
+ if(isTouch){
+  if(i===0){
+   if(flowV42.distance<1.5||(C.look>=.6&&C.moveT>4)){mode='drag';el=document.getElementById('stick');}
+   else if(C.look<.6)mode='swipe';
+  }else{
+   const q=C.q,p=camHolder.position,d=q?Math.hypot(q.x-p.x,q.z-p.z):1e9,lab=q?q.label:'';
+   let off=9;if(q){off=Math.abs(Math.atan2(-(q.x-p.x),-(q.z-p.z))-yaw)%(2*Math.PI);if(off>Math.PI)off=2*Math.PI-off;}
+   const swing=document.getElementById('swing'),swap=document.getElementById('bowbtn');
+   if(lab==='HUNT'){
+    // Ov: əvvəl yayı götür, sonra heyvana baxıb düyməni basıb saxla və burax.
+    if(d<60){if(weaponMode!=='bow'){mode='tap';el=swap;}else if(C.cool<=0&&off<.7){mode='hold';el=swing;}}
+   }else if(lab==='CHOP TREE'||lab==='HARVEST REEDS'){
+    // Balta yalnız hədəfə yaxın və üzü ona tərəf olanda işləyir: barmaq da yalnız onda görünür.
+    if(C.cool<=0&&off<.6&&d<(lab==='CHOP TREE'?4.6:3.6)){mode='tap';el=weaponMode==='axe'?swing:swap;}
+   }else{
+    const c=coachControlV42();
+    if(c&&c[0]!=='swing'&&!(i===8&&(inv.meat<1||cooking))){mode='tap';el=document.getElementById(c[0]);}
+   }
+  }
+ }
+ if(!mode)return setHandV119('');
+ let x=innerWidth*.64,y=innerHeight*.5;
+ if(mode!=='swipe'){
+  if(!el||el.classList.contains('learn-hidden42'))return setHandV119('');
+  const r=el.getBoundingClientRect();
+  if(!r.width||!r.height)return setHandV119('');
+  x=r.left+r.width/2;y=r.top+r.height/2;
+ }
+ // Düymənin (və ya baxış sahəsinin) üstünü panel örtübsə barmaq göstərilmir.
+ const hit=document.elementFromPoint(x,y);
+ if(!hit||(mode==='swipe'?!(hit.id==='touch'||hit.tagName==='CANVAS'):!(hit===el||el.contains(hit))))return setHandV119('');
+ setHandV119(mode,x,y);
+}
+function pinV119(){
+ const C=COACH_V119,q=C.q,pin=C.pin,E=C.els;
+ const hide=()=>{if(!pin.hidden)pin.hidden=true;C.pinOn=false;};
+ if(!q)return hide();
+ const p=camHolder.position,dx=q.x-p.x,dz=q.z-p.z,dist=Math.hypot(dx,dz),i=flowV42.step;
+ if(dist<1.6||((i===4||i===5)&&dist<3.2))return hide();
+ const W=innerWidth,H=innerHeight;
+ camera.updateWorldMatrix(true,false);
+ const v=C.v.set(q.x,(q.y??terrainHeightAt(q.x,q.z))+(q.height||1.4),q.z).project(camera);
+ const on=v.z>-1&&v.z<1&&Math.abs(v.x)<.84&&Math.abs(v.y)<.72;
+ let x,y,th;
+ if(on){x=(v.x+1)*W/2;y=Math.max(66,(1-v.y)*H/2-50);th=Math.PI;
+  // Nişan tapşırıq zolağının üstünə düşürsə onun altına sürüşdürülür.
+  const b=C.bar;if(b&&x>b.left-28&&x<b.right+28&&y>b.top-30&&y<b.bottom+68)y=b.bottom+68;}
+ else{th=-(Math.atan2(-dx,-dz)-yaw);x=W/2+Math.sin(th)*W*.3;y=H*.5-Math.cos(th)*H*.27;}
+ const icon=LABEL_ICON_V119[q.label]||'task';
+ if(C.pinIcon!==icon){C.pinIcon=icon;E.b.innerHTML=iconV42(icon);}
+ pin.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+ E.a.style.transform='rotate('+th.toFixed(3)+'rad) translateY(-35px)';
+ E.d.style.top=Math.cos(th)>.2?'25px':'-39px';
+ const txt=Math.round(dist)+' m';if(E.d.textContent!==txt)E.d.textContent=txt;
+ if(pin.hidden)pin.hidden=false;C.pinOn=on;
+}
+function coachTickV119(){
+ const C=COACH_V119;if(!C.ready)initV119();
+ const now=flowV42.seconds;if(now<C.last){C.look=0;C.step=-1;C.yaw0=null;}
+ const dt=C.last<0?0:Math.max(0,Math.min(.2,now-C.last));C.last=now;
+ const i=flowV42.step;
+ if(C.step!==i){if(C.step>=0&&i===C.step+1&&now>2&&!flowV42.restoring)popV119(C.step,i);C.step=i;C.cool=0;C.chk=0;}
+ const active=C.on&&i<9&&actionAllowedV42()&&!C.els.house.classList.contains('on')&&!C.els.settings.classList.contains('on');
+ if(!active){hideV119();return;}
+ if(C.yaw0!==null){let d=Math.abs(yaw-C.yaw0);if(d>Math.PI)d=Math.abs(d-2*Math.PI);C.look+=Math.min(d,.5);}C.yaw0=yaw;
+ const moved=flowV42.distance-C.dist0;C.dist0=flowV42.distance;C.moveT=moved>.004?0:C.moveT+dt;
+ if(swingT>=0||drawT>=0)C.cool=2.4;else C.cool=Math.max(0,C.cool-dt);
+ C.chk-=dt;if(C.chk<=0){C.chk=.2;C.q=targetV119();pickV119();const g=document.getElementById('guide42'),r=g&&g.getBoundingClientRect();C.bar=r&&r.width?r:null;}
+ pinV119();
+}
+updateCoachV42=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV119('tick',coachTickV119);
+ return r;
+})(updateCoachV42);
+
+/* Tapşırıq zolağı: dərsin şəkli + 3-cü və 4-cü dərsdə odun sayğacı. */
+renderGuideV42=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV119('bar',()=>{
+  const C=COACH_V119,g=document.getElementById('guide42'),title=document.getElementById('guideTitle42');if(!g||!title)return;
+  if(!C.ico){const s=document.createElement('span');s.id='guideIco119';title.insertAdjacentElement('beforebegin',s);C.ico=s;}
+  const i=flowV42.step,name=i<9?STEP_ICON_V119[i]:'';
+  if(C.ico.dataset.n!==name){C.ico.dataset.n=name;C.ico.innerHTML=name?iconV42(name):'';}
+  const p=document.getElementById('guideProg95');
+  if(p&&g.classList.contains('mini95')){
+   let d='';
+   if(i===2&&!starterV42&&!playerHomeV36)d=Math.min(12,inv.wood)+'/12';
+   else if(i===3&&firesLit<1)d=Math.min(5,inv.wood)+'/5';
+   if(d&&p.textContent!==d)p.textContent=d;
+  }
+ });
+ return r;
+})(renderGuideV42);
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v119={
+ state:()=>{const C=COACH_V119,r=el=>{if(!el||el.hidden)return null;const b=(el.querySelector('.b119,.r119')||el).getBoundingClientRect();return [Math.round(b.left+b.width/2),Math.round(b.top+b.height/2)];};
+  return {errs:[...errOnceV119],on:C.on,step:flowV42.step,mode:C.mode,handCls:C.hand?C.hand.className:'',hand:r(C.hand),pin:r(C.pin),pinOn:C.pinOn,icon:C.pinIcon,
+   dist:C.els.d?C.els.d.textContent:'',label:C.q?C.q.label:null,look:+C.look.toFixed(2),moveT:+C.moveT.toFixed(1),cool:+C.cool.toFixed(1),pops:C.pops,
+   bar:{ico:C.ico?C.ico.dataset.n:null,prog:(document.getElementById('guideProg95')||{}).textContent||''}};},
+ toggle:()=>{COACH_V119.on=!COACH_V119.on;return COACH_V119.on;},
+ pop:(a,b)=>popV119(a,b),
+ hand:(mode,id)=>{const e=document.getElementById(id||'swing'),r=e.getBoundingClientRect();COACH_V119.chk=9;setHandV119(mode,mode==='swipe'?innerWidth*.64:r.left+r.width/2,mode==='swipe'?innerHeight*.5:r.top+r.height/2);return COACH_V119.hand.className;}};
+/* /V119 */
 
 
 
