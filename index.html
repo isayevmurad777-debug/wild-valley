@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V125</title>
+<title>Wild Valley — Survival · V126</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V125</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V126</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V125</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V126</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V125'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V126'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V125 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V126 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -35651,6 +35651,204 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v124={
    ============================================================ */
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v125={name:()=>STORY_INTRO_V124[0]};
 /* /V125 */
+
+/* ============================================================
+   V126 — HEKAYƏ HAVA VƏ FƏLAKƏTLƏRLƏ BAĞLANIR + MENYULAR YIĞIŞDIRILIR.
+   · Henry-nin "sahə qeydləri": hər hava/fəlakət növü (yağış, duman, tufan, dolu, çovğun, tornado, meteor,
+     vulkan, uçqun, qanlı ay, ilk qar, gecə və s.) ilk dəfə baş verəndə ekranda Henry-nin bir sətri çıxır.
+     Sətir həm hekayədir, həm də nə etməli olduğuna işarədir. Kitabda "FIELD NOTES" bölməsində qalır.
+   · Oyuna qayıdanda ("CONTINUE") bir sətirlik xülasə: neçə səhifə tapılıb, keçidə neçə gün qalıb.
+   · Final: "GO HOME" / "STAY" seçimi və hər birinin qısa sonluğu.
+   · Giriş ekranı: hekayə cümləsi; import/export "SAVE FILES" altında gizlənir.
+   · Pauza menyusu: SAVE və NEW GAME bir sətirdə, EXPORT aşağıda ayrıca bölmədə.
+   ============================================================ */
+const errOnceV126=new Set();
+function safeV126(name,fn){try{return fn();}catch(e){if(!errOnceV126.has(name)){errOnceV126.add(name);console.warn('V126 '+name,e);try{logErrV98('V126 '+name,e);}catch(_){}}}}
+
+// [açar, nişan, ad, Henry-nin sətri]
+const NOTES_V126=[
+ ['night','\u{1F319}','Night','The dark here is not empty. Keep the fire fed and a wall at your back.'],
+ ['rain','\u{1F327}\uFE0F','Rain','Rain is the valley being gentle. Keep the fire under a roof and wait.'],
+ ['fog','\u{1F32B}\uFE0F','Fog','In fog I walk by ear. When the birds stop, I stop.'],
+ ['wind','\u{1F343}','Wind','The grass lies flat before the weather turns. I have learned to read it.'],
+ ['storm','\u26C8\uFE0F','Storm','Count the seconds after the flash. Under five, get under a roof.'],
+ ['megaStorm','\u{1F329}\uFE0F','Mega storm','The sky went black at noon. I sat by my fire and waited it out like a child.'],
+ ['hail','\u{1F9CA}','Hail','Hail the size of eggs. Today a roof is worth more than a bow.'],
+ ['gale','\u{1F4A8}','Strong wind','The wind took my hat, then my fire. Build low, and build behind stone.'],
+ ['blizzard','\u2744\uFE0F','Blizzard','White in every direction. Stay by the fire. The cold only needs one mistake.'],
+ ['hurricane','\u{1F300}','Hurricane','Far off, a wall of cloud turning like a wheel. Even the wolves went quiet.'],
+ ['tornado','\u{1F32A}\uFE0F','Tornado','It sounds like a train where no train has ever been. Run sideways, never ahead of it.'],
+ ['megaTornado','\u{1F32A}\uFE0F','Mega tornado','Two funnels joined at the top. Only stone walls were still standing after.'],
+ ['meteor','\u2604\uFE0F','Meteor shower','The stars fell tonight. By morning the craters were still warm, and the stone in them cut like steel.'],
+ ['volcano','\u{1F30B}','Eruption','The mountain cleared its throat. Ash fell like grey snow. I moved camp before dawn.'],
+ ['rockfall','\u{1FAA8}','Rockfall','The slope lets go without warning. Step sideways, never downhill.'],
+ ['avalanche','\u{1F3D4}\uFE0F','Avalanche','First a whisper, then a roar. Stone walls or a cave. Nothing else holds.'],
+ ['fogHunt','\u{1F43A}','Fog wolves','Red eyes in the fog. They howl before they charge. That howl is the only mercy you get.'],
+ ['bloodMoon','\u{1FA78}','Blood moon','The moon rose red and the big wolf sang to it. Bring down the leader and the rest will run.'],
+ ['winter','\u26C4','First snow','First snow. In a week the lake will carry my weight. The cold will try to carry me off sooner.']];
+const NOTE_BY_V126={};for(const n of NOTES_V126)NOTE_BY_V126[n[0]]=n;
+const NOTE_V126={seen:{},el:null,until:0,gapUntil:0,t:0,recap:0,choice:'',shown:0};
+const ENDINGS_V126={
+ home:'You walk out through the pass with Henry\u2019s journal under your coat. Behind you his towers stand lit. You tell no one where you have been. Some nights you still count to sixty.',
+ stay:'You let the pass close behind you. You mend Henry\u2019s towers and light his fires, one by one. Somewhere beyond the mountains another plane is looking for the valley. You will be ready for whoever falls next.'};
+
+function noteCountV126(){let n=0;for(const k of NOTES_V126)if(NOTE_V126.seen[k[0]])n++;return n;}
+function activeKeysV126(){
+ const out=[],d=directorV42,k=(d.pending||d.active||{}).kind;
+ if(k)out.push(k);
+ if(typeof weather!=='undefined'&&weather&&weather.kind&&weather.kind!=='clear')out.push(weather.kind);
+ if(typeof worldEvent!=='undefined'&&worldEvent.active)out.push(worldEvent.active);
+ if(typeof bloodMoonActiveV36==='function'&&bloodMoonActiveV36())out.push('bloodMoon');
+ if(season==='winter')out.push('winter');
+ if(isNight())out.push('night');
+ return out;
+}
+function recapTextV126(){
+ const n=foundCountV124(),left=Math.max(0,60-nightsSurvived);
+ if(flowV42.step<9)return 'Your plane is down in the valley where your grandfather Henry vanished. First, survive.';
+ if(left<=0)return NOTE_V126.choice==='stay'?'The pass opened and you stayed. The valley and its fires are yours to keep.'
+  :NOTE_V126.choice==='home'?'The pass is open and the way home is clear. The valley will keep until you return.'
+  :'The pass is open. Henry\u2019s choice is yours now: go home, or stay.';
+ return 'You are following your grandfather Henry\u2019s trail. '+n+' of '+STORY_N_V124+' journal pages found. The pass opens in '+left+(left===1?' day.':' days.');
+}
+function showNoteV126(label,text,ms){
+ const N=NOTE_V126,el=N.el;if(!el)return;
+ el.children[0].textContent=label;el.children[1].textContent=text;
+ el.classList.add('in126');document.body.classList.add('note126');N.until=performance.now()+(ms||7500);N.shown++;
+}
+function hideNoteV126(){const N=NOTE_V126;N.until=0;N.gapUntil=performance.now()+20000;if(N.el)N.el.classList.remove('in126');document.body.classList.remove('note126');}
+function noteTickV126(dt){
+ const N=NOTE_V126,S=STORY_V124,now=performance.now();
+ if(N.until&&(now>N.until||S.open||S.cardUntil))hideNoteV126();
+ N.t-=dt;if(N.t>0)return;N.t=.5;
+ if(N.until||S.open||S.cardUntil||journeying||flowV42.restoring||gameOver||!actionAllowedV42()||(typeof CINE_V120!=='undefined'&&CINE_V120.on))return;
+ if(now<N.gapUntil)return;
+ if(N.recap){N.recap=0;showNoteV126('THE STORY SO FAR \u00B7 DAY '+dayV124()+' OF 60',recapTextV126(),8000);return;}
+ if(flowV42.step<4||flowV42.sinceDamage<2)return;
+ for(const k of activeKeysV126()){
+  const n=NOTE_BY_V126[k];if(!n||N.seen[k])continue;
+  N.seen[k]=true;flowV42.saveDue=1;
+  showNoteV126(n[1]+' HENRY\u2019S FIELD NOTES \u00B7 '+n[2].toUpperCase(),'\u201C'+n[3]+'\u201D');
+  const b=document.getElementById('book57');if(b){b.classList.add('new57');setTimeout(()=>b.classList.remove('new57'),4000);}
+  return;
+ }
+}
+updateFlowV42=(c=>function(dt){const r=c.apply(this,arguments);safeV126('tick',()=>noteTickV126(dt));return r;})(updateFlowV42);
+
+/* ---------- kitabda "Field notes" ---------- */
+function notesHtmlV126(){
+ const N=NOTE_V126,n=noteCountV126();
+ let h='<div class="h124 h126"><b>\u{1F326}\uFE0F FIELD NOTES</b><span>'+n+'/'+NOTES_V126.length+'</span></div>';
+ for(const k of NOTES_V126)if(N.seen[k[0]])h+='<div class="fn126"><b>'+k[1]+' '+k[2]+'</b>\u201C'+k[3]+'\u201D</div>';
+ if(n<NOTES_V126.length)h+='<div class="no124">\u2754 '+(NOTES_V126.length-n)+' more \u00B7 Henry wrote a line about every kind of weather this valley has</div>';
+ if(N.choice)h+='<div class="h124 h126"><b>\u{1F3D4}\uFE0F THE PASS</b><span>day 60</span></div><div class="fn126">'+ENDINGS_V126[N.choice]+'</div>';
+ return h;
+}
+openBookV57=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV126('book',()=>{const el=document.getElementById('story124');if(el)el.insertAdjacentHTML('beforeend',notesHtmlV126());});
+ return r;
+})(openBookV57);
+
+/* ---------- final: evə qayıt, yoxsa qal ---------- */
+function renderChoiceV126(){
+ const box=document.getElementById('choice126');if(!box)return;
+ const c=NOTE_V126.choice;box.children[0].hidden=!!c;box.children[1].hidden=!!c;box.children[2].hidden=!c;
+ if(c)box.children[2].textContent=ENDINGS_V126[c];
+}
+function chooseV126(c){if(!ENDINGS_V126[c])return;NOTE_V126.choice=c;flowV42.saveDue=1;renderChoiceV126();safeV126('snd',()=>{if(typeof sPick==='function')sPick(520);});}
+showEndingV109=(c=>function(){
+ const r=c.apply(this,arguments);
+ if(r)safeV126('choice',()=>{
+  const card=endV109.el.querySelector('.card'),keep=[...card.children].find(e=>e.tagName==='BUTTON');if(!keep)return;
+  if(!document.getElementById('choice126')){
+   const box=document.createElement('div');box.id='choice126';
+   box.innerHTML='<div class="q126">THE PASS IS OPEN. WHAT DO YOU DO?</div><div class="b126"><button type="button" data-c126="home">\u{1F3D4}\uFE0F GO HOME</button><button type="button" data-c126="stay">\u{1F525} STAY</button></div><p class="e126" hidden></p>';
+   card.insertBefore(box,keep);
+   box.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-c126]');if(!b)return;e.preventDefault();e.stopPropagation();chooseV126(b.dataset.c126);});
+  }
+  renderChoiceV126();
+ });
+ return r;
+})(showEndingV109);
+
+/* ---------- save ---------- */
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);safeV126('save',()=>{d.storyV126={notes:NOTES_V126.map(k=>k[0]).filter(k=>NOTE_V126.seen[k]),choice:NOTE_V126.choice};});return d;})(snapshotV42);
+restoreV42=(c=>async function(d){
+ const r=await c.apply(this,arguments);
+ safeV126('restore',()=>{
+  const N=NOTE_V126,s=d&&d.storyV126;N.seen={};N.choice='';hideNoteV126();
+  if(s&&typeof s==='object'){
+   if(Array.isArray(s.notes))for(const k of s.notes)if(NOTE_BY_V126[k])N.seen[k]=true;
+   if(ENDINGS_V126[s.choice])N.choice=s.choice;
+  }
+  N.recap=1;N.gapUntil=performance.now()+2500;N.t=2.5;
+ });
+ return r;
+})(restoreV42);
+
+/* ---------- görünüş və menyular ---------- */
+function uiV126(){
+ const css=document.createElement('style');
+ css.textContent=
+  '#note126{position:fixed;left:50%;top:max(15%,58px);z-index:31;transform:translate(-50%,-8px);width:min(500px,calc(100vw - 108px));text-align:center;pointer-events:none;opacity:0;transition:opacity .6s,transform .6s;color:#fff4d6;text-shadow:0 2px 10px #000,0 0 3px #000}'+
+  '#note126.in126{opacity:1;transform:translate(-50%,0)}'+
+  '#note126 small{display:block;font:800 11px system-ui,sans-serif;letter-spacing:.2em;color:#f1cc85;margin-bottom:5px}'+
+  '#note126 i{display:block;font:italic 600 clamp(14px,2.4vw,18px)/1.4 Georgia,serif;color:#f6ead0}'+
+  '@media (max-height:420px){#note126{top:112px;width:min(430px,calc(100vw - 28px))}#note126 i{font-size:14px}}'+
+  'body.note126 #guide42{visibility:hidden!important}'+
+  '#story124 .h126{margin-top:10px;padding-top:8px;border-top:1px solid #d4c18c44}'+
+  '#story124 .fn126{border-top:1px solid #d4c18c22;padding:6px 0;font:13px/1.45 Georgia,serif;color:#efe2bf}'+
+  '#story124 .fn126 b{display:block;font:800 11.5px system-ui,sans-serif;letter-spacing:.04em;color:#f1cc85;margin-bottom:1px}'+
+  '#end109 #choice126 .q126{font:800 11px system-ui,sans-serif;letter-spacing:.14em;color:#c9b877;margin:0 0 8px}'+
+  '#end109 #choice126 .b126{display:flex;gap:8px;margin:0 0 10px}#end109 #choice126 .b126[hidden],#end109 #choice126 .q126[hidden]{display:none}'+
+  '#end109 #choice126 button{flex:1 1 0;min-width:0;width:auto;padding:12px 6px;font-size:13px;background:#24402f;color:#f3dca0;border:1px solid #6d7a4a}'+
+  '#end109 #choice126 .e126{margin:0 0 14px;font:italic 14.5px/1.5 Georgia,serif;color:#efe2bf}'+
+  '#start.s120 .files120{display:none}#start.s120.more126 .files120{display:flex}'+
+  '#start.s120 #more126{display:block;width:auto;min-height:28px;margin:2px auto 0;padding:4px 12px;background:transparent;border:0;box-shadow:none;color:#9fb09a;font:700 10px system-ui,sans-serif;letter-spacing:.16em}'+
+  '#pausePanel42 .row126{display:flex;gap:8px;width:min(290px,100%);margin:10px auto 0;box-sizing:border-box}'+
+  '#pausePanel42 .row126 button{flex:1 1 0;min-width:0;width:auto!important;margin:0!important;padding:10px 6px;font-size:12px}'+
+  '#pausePanel42 #files126{margin:16px auto 0;text-align:left}'+
+  '#pausePanel42 #files126 .t126{font:800 11px system-ui,sans-serif;letter-spacing:.16em;opacity:.6;margin:0 0 8px}'+
+  '#pausePanel42 #files126 button{width:100%!important;min-height:40px;margin:0!important;padding:8px;font-size:12px}';
+ document.head.appendChild(css);
+ const note=document.createElement('div');note.id='note126';note.setAttribute('aria-live','polite');note.innerHTML='<small></small><i></i>';document.body.appendChild(note);NOTE_V126.el=note;
+ // Oyun dayananda (pauza, kitab) qeyd ekranda donub qalmasın.
+ setInterval(()=>safeV126('watch',()=>{if(NOTE_V126.until&&!actionAllowedV42())hideNoteV126();}),300);
+}
+function menusV126(){
+ const st=document.getElementById('start');
+ if(st){
+  const intro=st.querySelector('.intro42'),files=st.querySelector('.files120');
+  if(intro)intro.innerHTML='Your grandfather vanished in this valley.<br>Survive 60 days. Find his trail.';
+  if(files){
+   const b=document.createElement('button');b.type='button';b.id='more126';
+   const label=on=>{b.textContent=(files.children.length>2?'MORE':'SAVE FILES')+' '+(on?'\u25B4':'\u25BE');};label(false);
+   files.parentNode.insertBefore(b,files);
+   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();label(st.classList.toggle('more126'));});
+  }
+ }
+ const pn=document.querySelector('#pausePanel42 .panel42');
+ if(pn){
+  const save=pn.querySelector('#saveButton42'),neu=pn.querySelector('#pauseNew42'),exp=pn.querySelector('#export42');
+  if(save&&neu&&save.parentNode===pn){const row=document.createElement('div');row.className='row126';pn.insertBefore(row,save);row.append(save,neu);}
+  if(exp&&exp.parentNode===pn){
+   const box=document.createElement('div');box.id='files126';box.innerHTML='<div class="t126">SAVE FILE</div>';box.appendChild(exp);
+   const smalls=[...pn.children].filter(e=>e.tagName==='SMALL');pn.insertBefore(box,smalls.length?smalls[smalls.length-1]:null);
+  }
+ }
+}
+safeV126('ui',uiV126);
+safeV126('menus',menusV126);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v126={
+ state:()=>({errs:[...errOnceV126],seen:Object.keys(NOTE_V126.seen),active:activeKeysV126(),showing:!!NOTE_V126.until,shown:NOTE_V126.shown,choice:NOTE_V126.choice,
+  text:NOTE_V126.el?[NOTE_V126.el.children[0].textContent,NOTE_V126.el.children[1].textContent]:null,recap:recapTextV126()}),
+ note:k=>{const n=NOTE_BY_V126[k];if(!n)return false;showNoteV126(n[1]+' HENRY\u2019S FIELD NOTES \u00B7 '+n[2].toUpperCase(),'\u201C'+n[3]+'\u201D');return true;},
+ recap:()=>{NOTE_V126.recap=1;NOTE_V126.gapUntil=0;NOTE_V126.t=0;return true;},
+ ready:()=>{hideNoteV126();NOTE_V126.gapUntil=0;NOTE_V126.t=0;return true;},
+ choose:c=>{chooseV126(c);return NOTE_V126.choice;},
+ kinds:()=>NOTES_V126.map(k=>k[0])};
+/* /V126 */
 
 
 
