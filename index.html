@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V119</title>
+<title>Wild Valley — Survival · V120</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V119</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V120</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V119</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V120</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -28290,7 +28290,7 @@ const errOnceV85=new Set();
 function safeV85(name,fn){try{return fn();}catch(e){if(!errOnceV85.has(name)){errOnceV85.add(name);console.warn('V85 '+name,e);}}}
 const BLOCKY_KEY_V85='wildValleyBlockyV85',AUTO_KEY_V85='wildValleyAutoContinueV85';
 const blockyV85={on:false,cache:new Map(),roots:0,meshes:0,sz:new THREE.Vector3(),c:new THREE.Vector3()};
-safeV85('read',()=>{blockyV85.on=localStorage.getItem(BLOCKY_KEY_V85)==='1';});
+safeV85('read',()=>{blockyV85.on=blockyInitV120();});
 function boxGeoV85(geo){
  if(!geo.boundingBox)geo.computeBoundingBox();const bb=geo.boundingBox;if(!bb||!isFinite(bb.min.x))return null;
  const s=blockyV85.sz,c=blockyV85.c;bb.getSize(s);bb.getCenter(c);
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V119'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V120'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V119 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V120 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -34616,6 +34616,188 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v119={
  pop:(a,b)=>popV119(a,b),
  hand:(mode,id)=>{const e=document.getElementById(id||'swing'),r=e.getBoundingClientRect();COACH_V119.chk=9;setHandV119(mode,mode==='swipe'?innerWidth*.64:r.left+r.width/2,mode==='swipe'?innerHeight*.5:r.top+r.height/2);return COACH_V119.hand.className;}};
 /* /V119 */
+
+/* ============================================================
+   V120 — YENİ GİRİŞ EKRANI + AÇILIŞ KİNEMATİĞİ + BLOCKY STANDART.
+   1) Giriş ekranı: solda ad, sağda yığcam kart (CONTINUE / NEW GAME, heyvan görünüşü, çətinlik),
+      save faylları (import/export) kiçik sətirə endirildi; arxada vadinin havadan görünüşü.
+   2) Heyvan görünüşü seçimi giriş ekranına çıxarıldı, Blocky birinci yazılır və YENİ oyunçu üçün
+      standartdır (save-i olan köhnə oyunçunun seçimi dəyişmir). V85-in oxuma sətri blockyInitV120()
+      çağırır (yerində düzəliş; funksiya elanı skriptin əvvəlinə qaldırıldığı üçün əlçatandır).
+   3) NEW GAME: ~9 saniyəlik uçuş — vadinin üstündən, çay və maral sürüsünün yanından oyunçunun
+      gözünə enir. Toxunanda keçilir. Oyun dövrü adi qaydada işləyir (kəsmə, ağac yığımları düzgün
+      qalsın deyə oyunçunun x/z-i yol boyu aparılır), hündürlük yalnız render anında əlavə olunur.
+   ============================================================ */
+const errOnceV120=new Set();
+function safeV120(name,fn){try{return fn();}catch(e){if(!errOnceV120.has(name)){errOnceV120.add(name);console.warn('V120 '+name,e);try{logErrV98('V120 '+name,e);}catch(_){}}}}
+
+function blockyInitV120(){
+ try{
+  const v=localStorage.getItem('wildValleyBlockyV85');
+  if(v!==null)return v==='1';
+  if(bootSaveV42)return false;
+  for(const s of ['latest','backup','safe'])if(localStorage.getItem('wild-valley-v42.'+s))return false;
+  localStorage.setItem('wildValleyBlockyV85','1');return true;
+ }catch(e){return false;}
+}
+
+const CINE_V120={on:false,t:0,dur:9,age:0,h:0,x0:0,z0:6,yaw0:0,pitch0:0,path:null,el:null,runs:0,skips:0,menu:false,drawn:0,
+ enabled:!flowV42.debug||/[?&]cine=1/.test(location.search)};
+const AIR_V120=[{x:-70,z:85,h:30,tx:5,tz:-5,p:-.3},{x:-48,z:62,h:12,tx:0,tz:0,p:-.2},{x:-20,z:32,h:5,tx:6,tz:-8,p:-.08}];
+
+function uiV120(){
+ const st=document.getElementById('start');if(!st||st.classList.contains('s120'))return;
+ const css=document.createElement('style');css.id='style120';css.textContent=
+  '#start.s120{flex-direction:row;align-items:center;justify-content:space-between;gap:18px;cursor:default;overflow-y:auto;'+
+   'padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));'+
+   'background:linear-gradient(90deg,rgba(6,12,10,.55) 0%,rgba(6,12,10,.1) 36%,rgba(6,12,10,.25) 55%,rgba(6,12,10,.88) 100%),linear-gradient(0deg,rgba(6,12,10,.6),rgba(6,12,10,0) 46%)}'+
+  '#start.s120 .brand120{align-self:flex-end;flex:1 1 0;min-width:0;text-align:left;padding-bottom:8px}'+
+  '#start.s120 .brand120 .eyebrow42{display:block;margin:0 0 4px;font:800 11px system-ui,sans-serif;letter-spacing:2.2px;color:#f1cc85;text-shadow:0 1px 4px #000}'+
+  '#start.s120 h1{margin:0;font:900 clamp(34px,7.4vw,78px)/1 system-ui,sans-serif;letter-spacing:-1.5px;color:#fff4d6;text-shadow:0 3px 18px rgba(0,0,0,.75),0 1px 2px #000}'+
+  '#start.s120 .intro42{margin:8px 0 0;max-width:420px;font:600 13px/1.45 system-ui,sans-serif;color:#e4ecd9;text-shadow:0 1px 4px #000}'+
+  '#start.s120 .card120{flex:0 0 auto;width:min(46vw,340px);max-height:100%;overflow-y:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:rgba(13,22,18,.84);border:1px solid rgba(241,204,133,.3);box-shadow:0 10px 34px rgba(0,0,0,.5)}'+
+  '#start.s120 .card120>button{width:100%;margin:0;min-height:46px;padding:10px 12px;font:800 14px system-ui,sans-serif;letter-spacing:.8px}'+
+  '#start.s120 .card120>button[hidden]{display:none}'+
+  '#start.s120 #continue42::before{content:"\\25B6\\00A0\\00A0"}'+
+  '#start.s120 #new42::before{content:"\\FF0B\\00A0"}'+
+  '#start.s120 #continue42:not([hidden])~#new42{background:rgba(255,255,255,.07);color:#f0e6cf;border-color:#8d7a55}'+
+  '#start.s120 .row120,#start.s120 .diff92{margin:0;text-align:left}'+
+  '#start.s120 .row120 .t,#start.s120 .diff92 .t{margin:1px 0 4px;font:800 10px system-ui,sans-serif;letter-spacing:1.5px;color:#d9c9a8}'+
+  '#start.s120 .row120 .s,#start.s120 .diff92 .s{display:flex;gap:6px}'+
+  '#start.s120 .row120 .s button,#start.s120 .diff92 .s button{flex:1 1 0;width:auto;min-width:0;min-height:38px;margin:0;padding:6px 4px;border-radius:10px;border:1px solid rgba(255,214,160,.35);background:rgba(255,214,160,.09);color:#ffe7bd;font:800 12px system-ui,sans-serif;letter-spacing:.2px}'+
+  '#start.s120 .row120 .s button.on,#start.s120 .diff92 .s button.on{background:#ddbc83;color:#18271d;border-color:#ddbc83}'+
+  '#start.s120 .diff92 .i{margin:4px 0 0;font:600 10px/1.3 system-ui,sans-serif;color:#aebbaa}'+
+  '#start.s120 .files120{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}'+
+  '#start.s120 .files120 button{flex:1 1 0;width:auto;min-width:0;min-height:32px;margin:0;padding:4px 6px;border-radius:9px;background:transparent;border:1px solid rgba(255,255,255,.17);color:#b9c6b4;font:700 10px system-ui,sans-serif;letter-spacing:.6px}'+
+  '#start.s120 .files120 button[hidden]{display:none}'+
+  '#start.s120 #startStatus42{max-width:none;margin:0;font:600 10.5px/1.35 system-ui,sans-serif;letter-spacing:0;color:#aebbaa;text-align:left}'+
+  '@media(max-height:430px) and (orientation:landscape){#start.s120 .card120{padding:10px 12px;gap:6px}#start.s120 .card120>button{min-height:42px}#start.s120 .diff92 .i{display:none}#start.s120 h1{font-size:clamp(30px,6.6vw,56px)}#start.s120 .intro42{font-size:12px;margin-top:5px}#start.s120 .row120 .s button,#start.s120 .diff92 .s button{min-height:36px}}'+
+  '@media(orientation:portrait){#start.s120{flex-direction:column;justify-content:space-between;align-items:center;gap:14px;'+
+   'background:linear-gradient(180deg,rgba(6,12,10,.7) 0%,rgba(6,12,10,.12) 30%,rgba(6,12,10,.3) 52%,rgba(6,12,10,.92) 100%)}'+
+   '#start.s120 .brand120{align-self:center;flex:0 0 auto;text-align:center;padding:7vh 0 0}#start.s120 .intro42{margin-left:auto;margin-right:auto}'+
+   '#start.s120 .card120{width:100%;max-width:420px;max-height:none}}'+
+  'body.menu120>*:not(canvas):not(#start):not(#load91):not(script):not(style){visibility:hidden!important}'+
+  'body.cine120>*:not(canvas):not(#cine120):not(#load91):not(script):not(style){opacity:0!important;pointer-events:none!important}'+
+  '#cine120{position:fixed;inset:0;z-index:85;display:none;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}'+
+  '#cine120.on120{display:block}'+
+  '#cine120 i{position:absolute;left:0;right:0;height:11vh;background:#000;transition:transform .7s ease}'+
+  '#cine120 i.t120{top:0}#cine120 i.b120{bottom:0}'+
+  '#cine120.out120 i.t120{transform:translateY(-102%)}#cine120.out120 i.b120{transform:translateY(102%)}'+
+  '#cine120 b{position:absolute;left:0;right:0;top:27%;text-align:center;font:900 clamp(34px,9vw,92px)/1 system-ui,sans-serif;letter-spacing:.06em;color:#fff4d6;text-shadow:0 4px 26px rgba(0,0,0,.7),0 1px 2px #000;opacity:0}'+
+  '#cine120 span{position:absolute;left:0;right:0;top:calc(27% + clamp(40px,10vw,100px));text-align:center;font:800 clamp(11px,1.9vw,17px) system-ui,sans-serif;letter-spacing:.34em;color:#f1cc85;text-shadow:0 1px 6px #000;opacity:0}'+
+  '#cine120.go120 b{animation:cineTitle120 4.6s ease both}#cine120.go120 span{animation:cineTitle120 4.6s ease .35s both}'+
+  '@keyframes cineTitle120{0%{opacity:0;transform:translateY(10px)}16%,62%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}'+
+  '#cine120 em{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(11vh + 12px);width:44px;height:30px;border-radius:16px;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;font:800 13px/28px system-ui,sans-serif;font-style:normal;text-align:center;letter-spacing:-2px;opacity:.8}'+
+  '#cine120.out120{pointer-events:none}#cine120.out120 em,#cine120.out120 b,#cine120.out120 span{display:none}';
+ document.head.appendChild(css);
+ const mk=(cls,html)=>{const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=html;return d;};
+ const brand=mk('brand120'),card=mk('card120'),files=mk('files120');
+ const look=mk('row120','<div class="t">ANIMALS</div><div class="s"><button type="button" data-l120="1">\u{1F9F1} Blocky</button><button type="button" data-l120="0">\u{1F98C} Normal</button></div>');
+ look.id='look120';
+ const q=s=>st.querySelector(s),cont=q('#continue42'),neu=q('#new42'),imp=q('#import42'),exp=q('#startExport431'),file=q('#importFile42'),stat=q('#startStatus42'),diff=q('.diff92');
+ for(const e of [q('.eyebrow42'),q('h1'),q('.intro42')])if(e)brand.appendChild(e);
+ for(const e of [cont,neu,look,diff])if(e)card.appendChild(e);
+ if(imp){imp.textContent='\u2B06 IMPORT SAVE';files.appendChild(imp);}
+ if(exp){exp.textContent='\u2B07 EXPORT SAVE';files.appendChild(exp);}
+ // Başqa versiyaların giriş ekranına əlavə etdiyi düymələr (məs. betada TEST MODE) də karta düşür.
+ for(const e of [...st.children])if(e.tagName!=='CANVAS'&&e!==file&&e!==stat&&e!==brand&&e!==card)(e.tagName==='BUTTON'?files:card).appendChild(e);
+ card.appendChild(files);if(file)card.appendChild(file);if(stat)card.appendChild(stat);
+ st.append(brand,card);st.classList.add('s120');
+ look.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-l120]');if(!b)return;e.stopPropagation();setBlockyV85(b.dataset.l120==='1');});
+ look.querySelectorAll('[data-l120]').forEach(b=>b.classList.toggle('on',(b.dataset.l120==='1')===blockyV85.on));
+ const el=document.createElement('div');el.id='cine120';el.setAttribute('aria-hidden','true');
+ el.innerHTML='<i class="t120"></i><i class="b120"></i><b>WILD VALLEY</b><span>60 DAYS OF SURVIVAL</span><em>\u25B8\u25B8</em>';
+ document.body.appendChild(el);CINE_V120.el=el;
+ el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(CINE_V120.on&&CINE_V120.age>.5){CINE_V120.skips++;endCineV120();}});
+}
+// Pauza menyusunda da Blocky birinci yazılır.
+updateBlockyUiV85=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV120('order',()=>{const b=document.querySelector('#anim85 [data-b85="1"]');if(b&&b.parentNode.firstElementChild!==b)b.parentNode.prepend(b);});
+ return r;
+})(updateBlockyUiV85);
+
+/* ---------- kamera pozası ---------- */
+function crV120(a,b,c,d,f){return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f);}
+function poseV120(t){
+ const P=CINE_V120.path,n=P.length-1,e=t<=0?0:t>=1?1:t*t*(3-2*t),u=Math.min(n-1e-5,e*n),i=Math.floor(u),f=u-i;
+ const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(n,i+2)],k=key=>crV120(a[key],b[key],c[key],d[key],f);
+ const x=k('x'),z=k('z');
+ return {x,z,h:Math.max(0,k('h')),yaw:Math.atan2(-(k('tx')-x),-(k('tz')-z)),pitch:k('p')};
+}
+function hideCamKidsV120(){const hid=[];for(const c of camera.children)if(c.visible){c.visible=false;hid.push(c);}return hid;}
+renderWorldV43=(c=>function(){
+ const C=CINE_V120;if(!C.on)return c.apply(this,arguments);
+ const y=camHolder.position.y,hid=C.t<.93?hideCamKidsV120():[];
+ camHolder.position.y=y+C.h;
+ try{return c.apply(this,arguments);}finally{camHolder.position.y=y;for(const k of hid)k.visible=true;}
+})(renderWorldV43);
+
+/* ---------- giriş ekranının arxa fonu: vadinin havadan bir kadrı ---------- */
+function backdropV120(){
+ const C=CINE_V120;if(flowV42.started||flowV42.restoring||C.on)return;
+ const p=camHolder.position,sv=[p.x,p.y,p.z,camHolder.rotation.y,camPitch.rotation.x],a=AIR_V120[0],hid=hideCamKidsV120();
+ try{
+  p.x=a.x;p.z=a.z;p.y=terrainHeightAt(a.x,a.z)+a.h;camHolder.rotation.y=Math.atan2(-(a.tx-a.x),-(a.tz-a.z));camPitch.rotation.x=a.p;
+  renderWorldV43();C.drawn++;
+ }finally{p.x=sv[0];p.y=sv[1];p.z=sv[2];camHolder.rotation.y=sv[3];camPitch.rotation.x=sv[4];for(const k of hid)k.visible=true;}
+}
+function menuSyncV120(){
+ const C=CINE_V120,st=document.getElementById('start'),vis=!!st&&!flowV42.started&&getComputedStyle(st).display!=='none';
+ if(vis!==C.menu){C.menu=vis;document.body.classList.toggle('menu120',vis);if(vis)setTimeout(()=>safeV120('backdrop',backdropV120),60);}
+}
+
+/* ---------- kinematik ---------- */
+function startCineV120(){
+ const C=CINE_V120,p=camHolder.position;
+ C.x0=p.x;C.z0=p.z;C.yaw0=yaw;C.pitch0=pitch;
+ C.path=AIR_V120.concat([{x:p.x,z:p.z,h:0,tx:p.x-Math.sin(yaw)*30,tz:p.z-Math.cos(yaw)*30,p:pitch}]);
+ C.on=true;C.t=0;C.age=0;C.h=AIR_V120[0].h;C.runs++;
+ document.body.classList.add('cine120');C.el.className='on120';
+}
+function endCineV120(){
+ const C=CINE_V120;if(!C.on)return;C.on=false;C.h=0;
+ camHolder.position.x=C.x0;camHolder.position.z=C.z0;yaw=C.yaw0;pitch=C.pitch0;camHolder.rotation.y=yaw;camPitch.rotation.x=pitch;
+ flowV42.previousPosition={x:C.x0,z:C.z0};flowV42.distance=0;
+ document.body.classList.remove('cine120');C.el.classList.add('out120');
+ setTimeout(()=>{if(!C.on)C.el.className='';},800);
+}
+function cineTickV120(dt){
+ const C=CINE_V120;
+ if(!loadV91.active){if(C.t===0)C.el.classList.add('go120');C.t=Math.min(1,C.t+dt/C.dur);C.age+=dt;}
+ const s=poseV120(C.t);
+ camHolder.position.x=s.x;camHolder.position.z=s.z;yaw=s.yaw;pitch=s.pitch;C.h=s.h;
+ flowV42.previousPosition={x:s.x,z:s.z};
+ if(C.t>=1)endCineV120();
+}
+updateFlowV42=(c=>function(dt){
+ if(CINE_V120.on)safeV120('cine',()=>cineTickV120(dt||0));
+ return c.apply(this,arguments);
+})(updateFlowV42);
+hurtPlayer=(c=>function(){if(CINE_V120.on)return;return c.apply(this,arguments);})(hurtPlayer);
+// Pauza (geri düyməsi, tətbiqdən çıxış) kinematiği bitirir: pauzada oyun dövrü dayanır.
+setPausedV42=(c=>function(v){if(v&&CINE_V120.on)safeV120('pauseEnd',endCineV120);return c.apply(this,arguments);})(setPausedV42);
+beginV42=(c=>async function(saved){
+ const C=CINE_V120,play=!saved&&C.enabled&&!flowV42.started&&!flowV42.restoring&&!!C.el;
+ if(play)safeV120('cineStart',startCineV120);
+ let r;try{r=await c.apply(this,arguments);}finally{if(C.on&&!flowV42.started)safeV120('cineCancel',endCineV120);safeV120('menu',menuSyncV120);}
+ return r;
+})(beginV42);
+
+safeV120('ui',uiV120);
+safeV120('menu0',menuSyncV120);
+setInterval(()=>safeV120('menuWatch',menuSyncV120),600);
+setTimeout(()=>safeV120('backdrop2',backdropV120),1600);
+{let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>safeV120('backdropR',backdropV120),260);});}
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v120={
+ state:()=>{const C=CINE_V120;return {errs:[...errOnceV120],on:C.on,t:+C.t.toFixed(3),h:+C.h.toFixed(1),runs:C.runs,skips:C.skips,menu:C.menu,drawn:C.drawn,enabled:C.enabled,blocky:blockyV85.on,
+  pos:[camHolder.position.x,camHolder.position.z].map(v=>+v.toFixed(1)),yaw:+yaw.toFixed(2),dist:+flowV42.distance.toFixed(1)};},
+ cine:()=>{if(!flowV42.started||CINE_V120.on)return false;startCineV120();return true;},
+ seek:t=>{CINE_V120.t=t;return t;},
+ end:()=>endCineV120(),
+ backdrop:()=>backdropV120()};
+/* /V120 */
 
 
 
