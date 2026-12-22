@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V121</title>
+<title>Wild Valley — Survival · V122</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V121</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V122</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V121</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V122</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V121'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V122'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V121 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V122 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -35063,6 +35063,141 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v121={
  clear:()=>{for(const G of [...CRIT_V121.groups])dropGroupV121(G,0);return true;},
  kinds:()=>activeKindsV121()};
 /* /V121 */
+
+/* ============================================================
+   V122 — BİLDİRİŞLƏR (OneSignal web push).
+   Oyunu yükləyib sonra açmayanları geri çağırmaq üçün. Qaydalar:
+   · Açılışda heç nə soruşulmur. Oyunçu sığınacaq qurub od yandırandan sonra (4-cü addım), sakit anda
+     kiçik bir kart çıxır. "Not now" desə, 3 gün sonra bir dəfə də soruşulur, sonra heç vaxt.
+   · OneSignal kodu yalnız oyunçu icazə verəndən SONRA yüklənir: razılıq verməyən oyunçunun cihazı
+     OneSignal serverinə heç vaxt qoşulmur.
+   · Pauza menyusunda "🔔 NOTIFICATIONS" düyməsi ilə istənilən vaxt açılıb-söndürülür.
+   · App ID saytın ünvanına görə seçilir (OneSignal-da hər ünvan ayrı tətbiqdir). ID boşdursa,
+     bu blok tam sönülüdür: nə kart, nə düymə görünür.
+   · Xidmət işçisi ayrı qovluqdadır (push/onesignal/), oyunun öz sw.js faylına toxunmur.
+   ============================================================ */
+const errOnceV122=new Set();
+function safeV122(name,fn){try{return fn();}catch(e){if(!errOnceV122.has(name)){errOnceV122.add(name);console.warn('V122 '+name,e);try{logErrV98('V122 '+name,e);}catch(_){}}}}
+
+const PUSH_V122={
+ ids:{'wild-valley-survival.netlify.app':'','beta--wild-valley-survival.netlify.app':''},
+ key:'wildValleyPushV122',sdk:'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js',
+ dry:flowV42.debug&&/[?&]push=demo/.test(location.search),      // yerli sınaq: kart və düymə işləyir, şəbəkəyə heç nə getmir
+ st:null,el:null,btn:null,shown:0,hideAt:0,session:0,loading:false,ready:false,os:null,log:[]
+};
+function pushIdV122(){return PUSH_V122.dry?'demo':(PUSH_V122.ids[location.hostname]||'');}
+function pushOkV122(){return !!pushIdV122()&&(PUSH_V122.dry||('Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window&&window.isSecureContext));}
+function pushPermV122(){return PUSH_V122.dry?(PUSH_V122.st.demoPerm||'default'):Notification.permission;}
+function pushLoadV122(){
+ const P=PUSH_V122;try{P.st=JSON.parse(localStorage.getItem(P.key)||'{}')||{};}catch(e){P.st={};}
+ if(typeof P.st!=='object')P.st={};P.st.asked=P.st.asked|0;P.st.last=+P.st.last||0;
+}
+function pushSaveV122(){try{localStorage.setItem(PUSH_V122.key,JSON.stringify(PUSH_V122.st));}catch(e){}}
+function pushOnV122(){return pushPermV122()==='granted'&&!PUSH_V122.st.off;}
+/* ---------- OneSignal: yalnız icazədən sonra ---------- */
+function sdkV122(then){
+ const P=PUSH_V122;P.log.push('sdk');
+ if(P.dry){P.ready=true;if(then)then(null);return;}
+ if(P.ready){if(then)safeV122('then',()=>then(P.os));return;}
+ window.OneSignalDeferred=window.OneSignalDeferred||[];
+ window.OneSignalDeferred.push(async function(OneSignal){
+  try{
+   if(!P.ready){
+    await OneSignal.init({appId:pushIdV122(),serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},autoResubscribe:true,
+     promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false,text:{actionMessage:'Get reminders from Wild Valley?',acceptButton:'Yes',cancelButton:'Not now'}}]}},   // OneSignal öz pəncərəsini özü açmasın
+     welcomeNotification:{disable:false,title:'Wild Valley',message:'Notifications are on. Your camp is waiting!'}});
+    P.os=OneSignal;P.ready=true;
+   }
+   if(then)await then(OneSignal);
+  }catch(e){safeV122('init',()=>{throw e;});}
+ });
+ if(!P.loading){P.loading=true;const s=document.createElement('script');s.src=P.sdk;s.defer=true;s.onerror=()=>{P.loading=false;P.log.push('sdk-error');};document.head.appendChild(s);}
+}
+function subscribeV122(){sdkV122(async os=>{if(os&&!os.User.PushSubscription.optedIn)await os.User.PushSubscription.optIn();PUSH_V122.log.push('optIn');});}
+function unsubscribeV122(){sdkV122(async os=>{if(os)await os.User.PushSubscription.optOut();PUSH_V122.log.push('optOut');});}
+/* ---------- icazə ---------- */
+function askV122(from){
+ const P=PUSH_V122,done=perm=>{
+  P.log.push('perm:'+perm);
+  if(perm==='granted'){P.st.off=false;pushSaveV122();subscribeV122();showEvent('\u{1F514} Notifications are on \u00B7 turn them off any time in the pause menu',3200);}
+  else if(perm==='denied')showEvent('\u{1F515} Notifications stay off',2200);
+  pushUiV122();
+ };
+ P.st.asked++;P.st.last=Date.now();pushSaveV122();P.log.push('ask:'+from);
+ if(P.dry){P.st.demoPerm='granted';pushSaveV122();done('granted');return;}
+ // İcazə pəncərəsi birbaşa toxunuşun içində çağırılır (brauzer bunu tələb edir), SDK sonra yüklənir.
+ try{const r=Notification.requestPermission(done);if(r&&r.then)r.then(done,()=>done('default'));}catch(e){done('default');}
+}
+function toggleV122(){
+ const P=PUSH_V122,perm=pushPermV122();
+ if(perm==='denied'){showEvent('\u{1F515} Notifications are blocked \u00B7 allow them for this app in your phone settings',3600);return;}
+ if(perm!=='granted'){askV122('menu');return;}
+ P.st.off=!P.st.off;pushSaveV122();
+ if(P.st.off){unsubscribeV122();showEvent('\u{1F515} Notifications are off',2200);}else{subscribeV122();showEvent('\u{1F514} Notifications are on',2200);}
+ pushUiV122();
+}
+/* ---------- görünüş ---------- */
+function pushUiV122(){
+ const P=PUSH_V122;if(!P.btn)return;
+ P.btn.hidden=!pushOkV122();
+ P.btn.textContent=(pushOnV122()?'\u{1F514} NOTIFICATIONS: ON':'\u{1F515} NOTIFICATIONS: OFF');
+ P.btn.classList.toggle('on122',pushOnV122());
+}
+function hideCardV122(){const P=PUSH_V122;if(P.el&&P.shown){P.el.classList.remove('in122');P.shown=0;}}
+function showCardV122(){
+ const P=PUSH_V122;if(!P.el||P.shown)return;
+ P.el.classList.add('in122');P.shown=Date.now();P.hideAt=P.shown+22000;P.log.push('card');
+}
+function initV122(){
+ const P=PUSH_V122;pushLoadV122();
+ const css=document.createElement('style');
+ css.textContent='#push122{position:fixed;left:50%;top:max(58px,env(safe-area-inset-top));z-index:37;width:min(340px,calc(100vw - 24px));transform:translate(-50%,-14px);opacity:0;pointer-events:none;'+
+  'transition:opacity .28s,transform .28s;background:rgba(22,18,30,.94);border:1px solid rgba(255,196,110,.5);border-radius:14px;padding:10px 12px 10px;color:#efe7d8;font:600 12.5px/1.35 system-ui,Segoe UI,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}'+
+  '#push122.in122{opacity:1;transform:translate(-50%,0);pointer-events:auto}'+
+  '#push122 b{display:block;font-size:14px;color:#ffc46e;margin-bottom:2px}'+
+  '#push122 .row122{display:flex;gap:8px;margin-top:8px}'+
+  '#push122 button{flex:1;min-height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#efe7d8;font:700 12.5px system-ui,Segoe UI,sans-serif;cursor:pointer}'+
+  '#push122 button.yes122{flex:1.5;background:#ffc46e;border-color:#ffc46e;color:#1c1522}'+
+  '#pushBtn122.on122{border-color:rgba(255,196,110,.7)}'+
+  '@media (max-height:420px){#push122{top:max(8px,env(safe-area-inset-top))}}';
+ document.head.appendChild(css);
+ const el=document.createElement('div');el.id='push122';el.setAttribute('role','dialog');el.setAttribute('aria-label','Notifications');
+ el.innerHTML='<b>\u{1F514} Keep your camp alive</b>Want a short reminder when the valley is waiting for you, and news about new animals? You can turn it off any time.'+
+  '<div class="row122"><button class="yes122" id="pushYes122">YES, REMIND ME</button><button id="pushNo122">Not now</button></div>';
+ document.body.appendChild(el);P.el=el;
+ el.querySelector('#pushYes122').addEventListener('click',e=>{e.stopPropagation();hideCardV122();safeV122('yes',()=>askV122('card'));});
+ el.querySelector('#pushNo122').addEventListener('click',e=>{e.stopPropagation();hideCardV122();P.st.asked++;P.st.last=Date.now();pushSaveV122();P.log.push('later');});
+ for(const t of ['pointerdown','touchstart','mousedown'])el.addEventListener(t,e=>e.stopPropagation());
+ // Pauza menyusunda açar
+ const panel=document.querySelector('#pausePanel42 .panel42'),anchor=document.getElementById('export42');
+ if(panel){const b=document.createElement('button');b.id='pushBtn122';b.className='secondary42';b.hidden=true;b.addEventListener('click',()=>safeV122('toggle',toggleV122));
+  if(anchor&&anchor.parentNode===panel)panel.insertBefore(b,anchor);else panel.appendChild(b);P.btn=b;}
+ pushUiV122();
+ if(!pushOkV122())return;
+ // Artıq icazə verib: sessiya başlayandan bir az sonra SDK yüklənir ki, OneSignal "son dəfə nə vaxt oynayıb"-ı bilsin.
+ setTimeout(()=>safeV122('resume',()=>{if(pushOnV122())subscribeV122();}),9000);
+ setInterval(()=>safeV122('watch',watchV122),2000);
+}
+function watchV122(){
+ const P=PUSH_V122,now=Date.now();
+ if(P.shown){if(now>P.hideAt||!actionAllowedV42()||pushPermV122()!=='default'){const timed=now>P.hideAt;hideCardV122();if(timed){P.st.asked++;P.st.last=now;pushSaveV122();P.log.push('timeout');}}return;}
+ if(!actionAllowedV42()){return;}
+ P.session+=2;
+ if(pushPermV122()!=='default'||P.st.asked>=2||now-P.st.last<3*864e5)return;
+ if(flowV42.step<4||P.session<30||flowV42.sinceDamage<20)return;
+ if(typeof CINE_V120!=='undefined'&&CINE_V120.on)return;
+ if(typeof loadV91!=='undefined'&&loadV91.active)return;
+ // Açıq panel kartın yerini tutubsa, gözlə
+ const r=P.el.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+ if(hit&&hit.tagName!=='CANVAS'&&!hit.closest('#touch')&&!hit.closest('#push122')&&!hit.closest('#guide42')&&hit!==document.body&&hit!==document.documentElement)return;
+ showCardV122();
+}
+safeV122('init',initV122);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v122={
+ state:()=>({errs:[...errOnceV122],ok:pushOkV122(),id:pushIdV122()?'set':'empty',dry:PUSH_V122.dry,perm:pushOkV122()?pushPermV122():'n/a',on:pushOkV122()?pushOnV122():false,st:PUSH_V122.st,shown:!!PUSH_V122.shown,session:PUSH_V122.session,ready:PUSH_V122.ready,log:[...PUSH_V122.log],btn:PUSH_V122.btn?{hidden:PUSH_V122.btn.hidden,text:PUSH_V122.btn.textContent}:null}),
+ show:()=>{showCardV122();return true;},
+ reset:()=>{PUSH_V122.st={asked:0,last:0};pushSaveV122();PUSH_V122.session=0;PUSH_V122.log.length=0;hideCardV122();pushUiV122();return true;}};
+/* /V122 */
 
 
 
