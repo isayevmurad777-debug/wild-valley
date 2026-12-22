@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V123</title>
+<title>Wild Valley — Survival · V124</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V123</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V124</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V123</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V124</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V123'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V124'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V123 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V124 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -35342,6 +35342,307 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v123={
   groups:CRIT_V121.groups.map(G=>({kind:G.kind,n:G.members.length,babies:G.members.filter(a=>a.babyV123).length,vars:G.members.map(a=>a.varV123).join('')})),
   meshes:animals.filter(a=>a.critV121).reduce((n,a)=>n+a.root.userData.meshCountV85,0)})};
 /* /V123 */
+
+/* ============================================================
+   V124 — HEKAYƏ: "İTMİŞ KƏŞFİYYATÇI".
+   Baban Emil 30 il əvvəl bu vadidə itib. Son mesajı: "Altmış gün. Sonra keçid açılır." Sən onu axtararkən
+   təyyarən eyni vadiyə düşür. 14 vadi + Vulkan torpaqları = 15 fəsil; hər fəsildə Emilin gündəliyindən bir
+   səhifə tapılır, sonuncusu onun son düşərgəsindədir.
+   · Açılış uçuşunda (V120) üç qısa cümlə ilə giriş.
+   · Hər yeni vadidə "CHAPTER N" kartı və gündəlikdən bir sətir.
+   · Dünyada daş qalağı + qırmızı bayraq + işıq sütunu: səhifə oradadır. Ekranda 📜 nişanı yolu göstərir.
+     Yaxınlaşanda səhifə oxunur (oyun dayanır) və Emilin çantasından kiçik ehtiyat verilir.
+   · Kitabda (📖) "EMIL'S JOURNAL" bölməsi: tapılan səhifələr orada qalır.
+   · Tapşırıq zolağı həmişə bir əsas hədəf göstərir: səhifəni tap, sonra vadinin tapşırığı.
+   · Bildirişlər növbəyə düzülür: biri digərini dərhal silmir.
+   · 60-cı günün finalı hekayə ilə bitir.
+   Köhnə save: əvvəlki fəsillərin səhifələri tapılmış sayılır, cari fəslin səhifəsi dünyada gözləyir.
+   ============================================================ */
+const errOnceV124=new Set();
+function safeV124(name,fn){try{return fn();}catch(e){if(!errOnceV124.has(name)){errOnceV124.add(name);console.warn('V124 '+name,e);try{logErrV98('V124 '+name,e);}catch(_){}}}}
+
+const STORY_INTRO_V124=[
+ 'Thirty years ago your grandfather Emil vanished in this valley.',
+ 'His last message: \u201CSixty days. Then the pass opens.\u201D',
+ 'Now your plane is down here too. Find his trail.'];
+const STORY_PROLOGUE_V124='My grandfather Emil flew into an unmapped valley thirty years ago and never came out. His last radio message was nine words: \u201CSixty days. Then the pass opens. Do not come.\u201D I came anyway. My plane lasted about as long as his did.';
+// [gün, sitat (fəsil kartı üçün), səhifənin mətni]
+const STORY_PAGES_V124=[
+ [3,'Wood first, then a roof, then fire.','The plane is gone but I am not. Wood first, then a roof, then fire. The valley is kind in daylight and honest at night. I am building a stone tower so I can see what I have fallen into.'],
+ [7,'A bow is quieter than hunger.','Ducks on the lake at dawn, more birds than I can count. A bow is quieter than hunger. I ate well and felt almost guilty. I have started a map. It already has more blank than ink.'],
+ [11,'The wind speaks before it strikes.','The wind here speaks before it strikes: the grass lies flat and the birds go silent. Then the sky turns. I watched a tornado take the old pines like matchsticks. A puma watched it with me, then watched me.'],
+ [15,'Fire inside, bear outside.','Snow overnight, the lake hard as a table. I cut ice blocks and built a dome like the northern hunters do. A white bear circled it until morning. Fire inside, bear outside. That is the whole arrangement.'],
+ [19,'Distance is the only armour I have.','South of the ice the grass turns gold and the lake fills with giants. A hippo is a boulder with a temper, and a rhino is worse. I hunt from far away now. Distance is the only armour I have.'],
+ [23,'If the leader falls, the pack breaks.','The moon rose red tonight and the wolves answered it. One of them is larger than the rest, and the others move when it moves. If the leader falls, the pack breaks. I did not sleep.'],
+ [27,'The valley lets you rest before it asks for more.','I followed the rivers and found fish like coins, gold ones and blue ones. The current took my first raft and nearly took me. Still, a quiet week. I think the valley lets you rest right before it asks for more.'],
+ [31,'I saw the pass. It is choked with ice.','I climbed for the pass. Goats on ledges no wider than my hand, and something pale that hunts them. The pass is there, I saw it. It is choked with ice as tall as my tower. It opens, I think, once in sixty days.'],
+ [35,'This valley did not lose time. It kept it.','Across the river there are mammoths. I counted nine. I sat down in the snow and laughed until I cried. This valley did not lose time. It kept it. The cat that hunts them has teeth like knives.'],
+ [39,'Watch the shadow, not the bird.','An eagle the size of a door tried to carry off my pack with me still in it. Watch the shadow, not the bird. I am more tired than afraid now. Twenty days until the pass. I mark them on the tower wall.'],
+ [43,'Nobody outside must ever learn of this place.','I have no word for what lives in the ancient forest, only the old ones from books. The ground shakes before you see it. I ran. If anyone reads this: nobody outside must ever learn this place exists. They would empty it in a year.'],
+ [47,'I have stopped counting the days until I leave.','Lions here hunt in families, and the crocodiles wait where the water looks calm. I am good at this now. That is the strange part. I have stopped counting the days until I leave, and started counting what I would leave behind.'],
+ [51,'Nobody will believe any of this. Good.','The reindeer cross the tundra in a line a mile long, and the bears follow like a tax. I walked with the herd for a day. Nobody will believe any of this, and I have decided that is a good thing.'],
+ [55,'I built the towers for whoever comes next.','Birds taller than I am, and a forest one that kicks like a mule. Past them the mountain smokes. The pass opens in five days. I have built ten towers so the next lost soul can find the way. I think I always knew who it would be.'],
+ [60,'Go home, or stay.','The pass is open. I can see the far side from here. I am not going. Someone must keep this valley secret and keep its fires lit. If you are reading this, child, you came anyway, as I knew you would. Go home, or stay. Either way, the valley is yours now.']];
+const STORY_N_V124=STORY_PAGES_V124.length;
+const STORY_V124={found:{},shown:-1,intro:false,spot:null,obj:null,card:null,page:null,pin:null,pinEls:null,open:false,cardUntil:0,t:0,try:0,cap:null,capI:-1,v:new THREE.Vector3(),collected:0};
+
+function chapterV124(){return (nightsSurvived>=56||volcanoLandV109())?STORY_N_V124-1:Math.min(STORY_N_V124-2,campaignStageIndex());}
+function valleyV124(i){return i>=CAMPAIGN_STAGES.length?'Volcano Lands':CAMPAIGN_STAGES[i].valley;}
+function taskV124(i){return i>=CAMPAIGN_STAGES.length?'Emil\u2019s last camp is near. Hold on until day 60.':CAMPAIGN_STAGES[i].task;}
+function dayV124(){return Math.min(60,nightsSurvived+1);}
+function foundCountV124(){let n=0;for(let i=0;i<STORY_N_V124;i++)if(STORY_V124.found[i])n++;return n;}
+
+/* ---------- bildiriş növbəsi: biri digərini dərhal silmir ---------- */
+const TOAST_V124={q:[],until:0,timer:0,last:'',lastAt:0,shown:'',queued:0};
+showEvent=(c=>function(text,ms){
+ const T=TOAST_V124,now=performance.now();text=String(text);ms=ms||2600;
+ const raw=(t,m)=>{T.last=T.shown=t;T.lastAt=performance.now();T.until=T.lastAt+Math.min(m,1150);c(t,m);};
+ const pump=()=>{if(T.timer)return;T.timer=setTimeout(()=>{T.timer=0;const e=T.q.shift();if(e)raw(e[0],e[1]);if(T.q.length)pump();},Math.max(40,T.until-performance.now()));};
+ if(text===T.last&&now-T.lastAt<3500)return;                                   // eyni yazı təkrar çıxmasın
+ if(now>=T.until||(T.shown&&text.slice(0,7)===T.shown.slice(0,7))){raw(text,ms);return;}   // boşdur və ya eyni yazının yenilənməsidir
+ if(!T.q.some(e=>e[0]===text)){T.q.push([text,ms]);T.queued++;if(T.q.length>2)T.q.shift();}
+ pump();
+})(showEvent);
+
+/* ---------- görünüş: fəsil kartı, səhifə kartı, yol nişanı, giriş cümlələri ---------- */
+function uiV124(){
+ const S=STORY_V124,css=document.createElement('style');
+ css.textContent=
+  '#chap124{position:fixed;left:50%;top:max(15%,58px);z-index:31;transform:translate(-50%,-10px);width:min(520px,calc(100vw - 28px));text-align:center;pointer-events:none;opacity:0;transition:opacity .6s,transform .6s;color:#fff4d6;text-shadow:0 2px 10px #000,0 0 3px #000}'+
+  '#chap124.in124{opacity:1;transform:translate(-50%,0)}'+
+  '#chap124 small{display:block;font:800 12px system-ui,sans-serif;letter-spacing:.34em;color:#f1cc85}'+
+  '#chap124 b{display:block;font:900 clamp(26px,6vw,46px)/1.1 system-ui,sans-serif;letter-spacing:.03em;margin:4px 0 6px}'+
+  '#chap124 i{display:block;font:italic 600 clamp(13px,2.2vw,17px)/1.35 Georgia,serif;color:#f3e6c4}'+
+  '#chap124 u{display:block;width:74px;height:2px;margin:8px auto 0;background:#f1cc85;border-radius:2px}'+
+  '@media (max-height:420px){#chap124{top:112px;width:min(430px,calc(100vw - 28px))}#chap124 b{font-size:30px;margin:2px 0 4px}#chap124 i{font-size:13px}#chap124 u{margin-top:5px}}'+
+  'body.chap124 #guide42{visibility:hidden!important}'+
+  '#page124{position:fixed;inset:0;z-index:76;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(8,9,10,.78)}#page124[hidden]{display:none}'+
+  '#page124 .p124{width:min(460px,100%);max-height:calc(100vh - 28px);overflow:auto;box-sizing:border-box;padding:18px 20px 16px;border-radius:6px;background:linear-gradient(160deg,#efe1bd,#dcc693);color:#3a2c18;box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 40px rgba(120,84,30,.25);font-family:Georgia,serif}'+
+  '#page124 small{display:block;font:800 10.5px system-ui,sans-serif;letter-spacing:.2em;color:#7a5a25}'+
+  '#page124 h3{margin:6px 0 2px;font:700 22px/1.15 Georgia,serif;color:#2c2010}'+
+  '#page124 em{display:block;font:italic 13px Georgia,serif;color:#6b5430;margin-bottom:8px}'+
+  '#page124 p{margin:0 0 12px;font:16px/1.55 Georgia,serif}'+
+  '#page124 .g124{font:700 12px system-ui,sans-serif;color:#5d4a1f;margin:0 0 12px}'+
+  '#page124 button{display:block;width:100%;min-height:44px;border:0;border-radius:8px;background:#3a2c18;color:#f3e6c4;font:800 14px system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}'+
+  '#pin124{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:29}#pin124[hidden]{display:none!important}'+
+  '#pin124 .b124{position:absolute;left:-21px;top:-21px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;background:#3a2c18e6;border:2px solid #f1cc85;display:grid;place-items:center;font-size:21px;line-height:1;box-shadow:0 2px 8px #000a}'+
+  '#pin124 .a124{position:absolute;left:-9px;top:-7px;width:18px;height:14px}'+
+  '#pin124 .a124 i{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:13px solid #f1cc85;filter:drop-shadow(0 1px 2px #000)}'+
+  '#pin124 .d124{position:absolute;left:-40px;width:80px;top:-39px;text-align:center;font:800 11px system-ui,sans-serif;color:#fff1c6;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap}'+
+  '#cap124{position:absolute;left:50%;bottom:calc(11vh + 16px);transform:translateX(-50%);width:min(620px,calc(100vw - 110px));text-align:center;font:italic 600 clamp(14px,2.5vw,20px)/1.35 Georgia,serif;color:#fff4d6;text-shadow:0 2px 8px #000,0 0 3px #000;opacity:0;transition:opacity .5s}'+
+  '#cap124.in124{opacity:1}#cine120.out120 #cap124{display:none}'+
+  '#story124{margin:0 0 10px;padding:8px 9px;border:1px solid #d4c18c44;border-radius:10px;background:#24211B}'+
+  '#story124 .h124{display:flex;justify-content:space-between;font:800 12px system-ui,sans-serif;letter-spacing:.08em;margin-bottom:6px}'+
+  '#story124 details{border-top:1px solid #d4c18c22;padding:5px 0}#story124 summary{cursor:pointer;font:700 12px system-ui,sans-serif;list-style:none}#story124 summary::-webkit-details-marker{display:none}'+
+  '#story124 details p{margin:5px 0 3px;font:13.5px/1.5 Georgia,serif;color:#efe2bf}#story124 .no124{opacity:.45;font:600 11.5px system-ui,sans-serif;padding:5px 0;border-top:1px solid #d4c18c22}';
+ document.head.appendChild(css);
+ const chap=document.createElement('div');chap.id='chap124';chap.setAttribute('aria-live','polite');chap.innerHTML='<small></small><b></b><i></i><u></u>';document.body.appendChild(chap);S.card=chap;
+ const page=document.createElement('div');page.id='page124';page.hidden=true;page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');
+ page.innerHTML='<div class="p124"><small></small><h3></h3><em></em><p></p><div class="g124"></div><button type="button">CONTINUE</button></div>';document.body.appendChild(page);S.page=page;
+ page.querySelector('button').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closePageV124();});
+ for(const ev of ['pointerdown','touchstart','mousedown','wheel'])page.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+ const pin=document.createElement('div');pin.id='pin124';pin.hidden=true;pin.innerHTML='<div class="a124"><i></i></div><div class="b124">\u{1F4DC}</div><div class="d124"></div>';document.body.appendChild(pin);
+ S.pin=pin;S.pinEls={a:pin.querySelector('.a124'),d:pin.querySelector('.d124')};
+ const cine=document.getElementById('cine120');if(cine){const cap=document.createElement('p');cap.id='cap124';cine.appendChild(cap);S.cap=cap;}
+ // Oyun dayananda (pauza, kitab) nişan və kart ekranda donub qalmasın.
+ setInterval(()=>safeV124('watch',()=>{if(!actionAllowedV42()){if(!S.pin.hidden)S.pin.hidden=true;S.card.classList.remove('in124');document.body.classList.remove('chap124');}}),300);
+}
+function showChapterV124(i){
+ const S=STORY_V124,c=S.card;if(!c)return;
+ c.children[0].textContent='CHAPTER '+(i+1)+' \u00B7 DAY '+dayV124()+' OF 60';c.children[1].textContent=valleyV124(i).toUpperCase();c.children[2].textContent='\u201C'+STORY_PAGES_V124[i][1]+'\u201D \u2014 Emil';
+ const sb=document.getElementById('seasonbanner');if(sb&&/VALLEY CHANGED/.test(sb.textContent))sb.className='';       // köhnə yazı fəsil kartının üstünə düşməsin
+ c.classList.add('in124');document.body.classList.add('chap124');S.cardUntil=performance.now()+5200;S.shown=i;flowV42.saveDue=1;
+}
+function openPageV124(i,gift){
+ const S=STORY_V124,el=S.page,P=STORY_PAGES_V124[i],box=el.firstChild;
+ box.children[0].textContent='EMIL\u2019S JOURNAL \u00B7 PAGE '+(i+1)+' OF '+STORY_N_V124;box.children[1].textContent=valleyV124(i);box.children[2].textContent='Day '+P[0];box.children[3].textContent=P[2];
+ box.children[4].textContent=gift||'';box.children[4].hidden=!gift;
+ el.hidden=false;S.open=true;flowV42.paused=true;S.card.classList.remove('in124');document.body.classList.remove('chap124');
+ safeV124('unlock',()=>{if(document.pointerLockElement)document.exitPointerLock();});
+}
+function closePageV124(){
+ const S=STORY_V124;if(!S.open)return;S.open=false;S.page.hidden=true;
+ const pp=document.getElementById('pausePanel42'),panelUp=!!pp&&!pp.hidden&&getComputedStyle(pp).display!=='none';
+ flowV42.paused=panelUp;clock.getDelta();flowV42.saveDue=1;
+ if(foundCountV124()===STORY_N_V124)showEvent('\u{1F4DC} Emil\u2019s journal is complete \u00B7 read it in the book',4200);
+}
+/* ---------- dünyadakı nişan: daş qalağı, bayraq, işıq sütunu ---------- */
+function buildMarkerV124(last){
+ const g=new THREE.Group(),stone=new THREE.MeshLambertMaterial({color:0x8d8a80,flatShading:true}),wood=new THREE.MeshLambertMaterial({color:0x6a4a2c}),
+  cloth=new THREE.MeshLambertMaterial({color:0xc8362b,side:THREE.DoubleSide}),leather=new THREE.MeshLambertMaterial({color:0x8a5a2b}),
+  beamM=new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:.2,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false});
+ const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;};
+ const rock=new THREE.DodecahedronGeometry(.42,0);
+ add(rock,stone,0,.26,0).scale.set(1.25,.7,1.1);add(rock,stone,.05,.66,.03).scale.set(.9,.6,.85);add(rock,stone,-.03,.98,0).scale.set(.6,.5,.6);
+ add(new THREE.CylinderGeometry(.035,.045,2.2,5),wood,.34,1.1,-.1);
+ const flag=add(new THREE.PlaneGeometry(.62,.36,4,1),cloth,.66,1.98,-.1);
+ add(new THREE.BoxGeometry(.34,.24,.16),leather,-.36,.14,.34).rotation.y=.5;
+ const beam=add(new THREE.CylinderGeometry(.5,.24,26,10,1,true),beamM,0,13,0);
+ if(last){                                                   // Emilin son düşərgəsi: çadır və sönmüş ocaq
+  const canvas=new THREE.MeshLambertMaterial({color:0xb59a6a,flatShading:true,side:THREE.DoubleSide});
+  const tent=add(new THREE.ConeGeometry(1.5,1.9,4,1,true),canvas,-2.2,.95,.4);tent.rotation.y=.6;
+  for(let i=0;i<6;i++){const a=i/6*6.283;add(rock,stone,1.7+Math.cos(a)*.55,.1,1.3+Math.sin(a)*.55).scale.setScalar(.3);}
+  add(new THREE.CylinderGeometry(.07,.07,.8,5),wood,1.7,.12,1.3).rotation.z=1.4;
+ }
+ g.userData.flag=flag;g.userData.beam=beam;g.userData.base=flag.geometry.attributes.position.array.slice();
+ return g;
+}
+function spotOkV124(x,z){
+ if(onWaterAt(x,z)||onWaterAt(x+1.5,z)||onWaterAt(x,z+1.5)||onWaterAt(x-1.5,z)||onWaterAt(x,z-1.5))return false;
+ const y=terrainHeightAt(x,z);if(y>30||Math.abs(terrainHeightAt(x+2,z)-y)>1||Math.abs(terrainHeightAt(x,z+2)-y)>1)return false;
+ return !wildlifeBlockedV39({},x,z);
+}
+function pickSpotV124(i){
+ const p=camHolder.position;
+ if(i===0){                                                  // birinci səhifə: Emilin ilk qülləsinin (Valley Keep) yanında
+  const t=typeof TOWER_SITES_V117!=='undefined'&&TOWER_SITES_V117[0];
+  if(t)for(let k=0;k<10;k++){const a=Math.atan2(6-t.z,-t.x)+.75+k*.5,r=10.5+k*.6,x=t.x+Math.cos(a)*r,z=t.z+Math.sin(a)*r;if(spotOkV124(x,z))return {x,z};}
+ }
+ for(let k=0;k<10;k++){const a=Math.random()*6.283,r=42+Math.random()*34,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;if(spotOkV124(x,z))return {x,z};}
+ return null;
+}
+function dropMarkerV124(){const S=STORY_V124;if(S.obj){scene.remove(S.obj.root);S.obj.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();}});S.obj=null;}}
+function placeMarkerV124(i,x,z){
+ const S=STORY_V124;dropMarkerV124();
+ const root=buildMarkerV124(i===STORY_N_V124-1);root.position.set(x,terrainHeightAt(x,z),z);root.rotation.y=Math.random()*6.283;scene.add(root);
+ S.obj={ch:i,x,z,root};S.spot={ch:i,x,z};flowV42.saveDue=1;
+}
+function collectV124(){
+ const S=STORY_V124,i=S.obj.ch;S.found[i]=true;S.collected++;dropMarkerV124();S.spot=null;S.pin.hidden=true;
+ let gift='';
+ safeV124('gift',()=>{const last=i===STORY_N_V124-1;inv.wood+=last?12:6;inv.reed+=last?6:3;for(const [id,k] of [['n-wood','wood'],['n-reed','reed']]){const e=document.getElementById(id);if(e)e.textContent=inv[k];}if(typeof updateHouseHud==='function')updateHouseHud();gift='Emil\u2019s satchel: +'+(last?12:6)+' wood \u00B7 +'+(last?6:3)+' reeds';});
+ safeV124('snd',()=>{if(typeof sPick==='function')sPick(660);});
+ const b=document.getElementById('book57');if(b){b.classList.add('new57');setTimeout(()=>b.classList.remove('new57'),4000);}
+ openPageV124(i,gift);
+}
+function pinV124(){
+ const S=STORY_V124,pin=S.pin,o=S.obj;
+ if(!o||S.open||flowV42.step<9||(typeof CINE_V120!=='undefined'&&CINE_V120.on)){if(!pin.hidden)pin.hidden=true;return;}
+ const p=camHolder.position,dx=o.x-p.x,dz=o.z-p.z,dist=Math.hypot(dx,dz);
+ if(dist<3.2){if(!pin.hidden)pin.hidden=true;return;}
+ const W=innerWidth,H=innerHeight;camera.updateWorldMatrix(true,false);
+ const v=S.v.set(o.x,o.root.position.y+2.6,o.z).project(camera),on=v.z>-1&&v.z<1&&Math.abs(v.x)<.84&&Math.abs(v.y)<.72;
+ let x,y,th;
+ if(on){x=(v.x+1)*W/2;y=Math.max(66,(1-v.y)*H/2-34);th=Math.PI;}
+ else{th=-(Math.atan2(-dx,-dz)-yaw);x=W/2+Math.sin(th)*W*.3;y=H*.5-Math.cos(th)*H*.27;}
+ pin.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+ S.pinEls.a.style.transform='rotate('+th.toFixed(3)+'rad) translateY(-35px)';
+ S.pinEls.d.style.top=Math.cos(th)>.2?'25px':'-39px';
+ const txt=Math.round(dist)+' m';if(S.pinEls.d.textContent!==txt)S.pinEls.d.textContent=txt;
+ if(pin.hidden)pin.hidden=false;
+}
+/* ---------- hər kadr ---------- */
+function storyTickV124(dt){
+ const S=STORY_V124,now=performance.now(),cine=typeof CINE_V120!=='undefined'&&CINE_V120.on;
+ if(S.cardUntil&&now>S.cardUntil){S.cardUntil=0;S.card.classList.remove('in124');document.body.classList.remove('chap124');}
+ if(S.obj){
+  const f=S.obj.root.userData.flag,a=f.geometry.attributes.position,b=S.obj.root.userData.base;
+  for(let k=0;k<a.count;k++){const u=(b[k*3]+.31)/.62;a.array[k*3+2]=Math.sin(elapsed*5-u*4)*.07*u;}
+  a.needsUpdate=true;S.obj.root.userData.beam.material.opacity=.16+Math.sin(elapsed*2)*.06;
+ }
+ pinV124();
+ S.t-=dt;if(S.t>0)return;S.t=.4;
+ if(cine||journeying||flowV42.restoring||gameOver)return;
+ const ch=chapterV124();
+ // Fəsil kartı: birinci fəsil oyunun əvvəlində, qalanları yeni vadiyə çatanda.
+ if(ch>S.shown&&!S.open&&(ch===0?flowV42.seconds>1.5:flowV42.step>=9)){showChapterV124(ch);return;}
+ if(flowV42.step<9)return;
+ // Səhifə nişanı
+ if(S.found[ch]){if(S.obj)dropMarkerV124();return;}
+ const p=camHolder.position;
+ if(S.obj&&S.obj.ch!==ch)dropMarkerV124();
+ if(S.obj&&ch>0&&Math.hypot(S.obj.x-p.x,S.obj.z-p.z)>230){dropMarkerV124();S.spot=null;}       // oyunçu çox uzaqlaşıb: yaxında yenidən qoyulur
+ if(!S.obj){
+  if(S.spot&&S.spot.ch===ch){placeMarkerV124(ch,S.spot.x,S.spot.z);return;}
+  const s=pickSpotV124(ch);S.try++;if(s)placeMarkerV124(ch,s.x,s.z);return;
+ }
+ if(Math.hypot(S.obj.x-p.x,S.obj.z-p.z)<2.7&&actionAllowedV42()&&flowV42.sinceDamage>1.5)collectV124();
+}
+updateFlowV42=(c=>function(dt){const r=c.apply(this,arguments);safeV124('tick',()=>storyTickV124(dt));return r;})(updateFlowV42);
+
+/* ---------- açılış uçuşunda giriş cümlələri ---------- */
+if(typeof CINE_V120!=='undefined'){
+ CINE_V120.dur=12;
+ cineTickV120=(c=>function(dt){
+  const r=c.apply(this,arguments);
+  safeV124('cap',()=>{const S=STORY_V124,C=CINE_V120;if(!S.cap||!C.on)return;
+   const n=STORY_INTRO_V124.length,u=C.t*n,i=Math.min(n-1,Math.floor(u)),fr=u-i,show=C.age>.6&&fr>.06&&fr<.9;
+   if(i!==S.capI){S.capI=i;S.cap.textContent=STORY_INTRO_V124[i];}
+   S.cap.classList.toggle('in124',show);});
+  return r;
+ })(cineTickV120);
+ endCineV120=(c=>function(){const was=CINE_V120.on,r=c.apply(this,arguments);if(was)safeV124('introEnd',()=>{STORY_V124.intro=true;STORY_V124.capI=-1;if(STORY_V124.cap)STORY_V124.cap.classList.remove('in124');});return r;})(endCineV120);
+}
+/* ---------- tapşırıq zolağı: bir əsas hədəf ---------- */
+renderGuideV42=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV124('guide',()=>{
+  if(flowV42.step<9)return;
+  const S=STORY_V124,ch=chapterV124(),t=document.getElementById('guideTitle42'),x=document.getElementById('guideText42');if(!t||!x)return;
+  t.textContent='Day '+dayV124()+'/60 \u00B7 '+valleyV124(ch);
+  if(!S.found[ch]){const p=camHolder.position;x.textContent='\u{1F4DC} Find Emil\u2019s journal page'+(S.obj?' \u00B7 '+Math.round(Math.hypot(S.obj.x-p.x,S.obj.z-p.z))+' m \u00B7 follow the light':'');}
+  else x.textContent=taskV124(ch);
+ });
+ return r;
+})(renderGuideV42);
+/* ---------- kitabda "Emil's Journal" ---------- */
+function bookHtmlV124(){
+ const S=STORY_V124,cur=chapterV124();
+ let h='<div class="h124"><b>\u{1F4DC} EMIL\u2019S JOURNAL</b><span>'+foundCountV124()+'/'+STORY_N_V124+' pages</span></div>'+
+  '<details><summary>Prologue \u00B7 Why I came</summary><p>'+STORY_PROLOGUE_V124+'</p></details>';
+ let last=-1;for(let i=0;i<STORY_N_V124;i++)if(S.found[i])last=i;
+ for(let i=0;i<STORY_N_V124;i++){
+  if(S.found[i])h+='<details'+(i===last?' open':'')+'><summary>Page '+(i+1)+' \u00B7 '+valleyV124(i)+' \u00B7 day '+STORY_PAGES_V124[i][0]+'</summary><p>'+STORY_PAGES_V124[i][2]+'</p></details>';
+  else if(i<=cur)h+='<div class="no124">\u2754 Page '+(i+1)+' \u00B7 '+(i===cur?'somewhere in '+valleyV124(i)+', follow the light':'missed in '+valleyV124(i))+'</div>';
+ }
+ return h;
+}
+openBookV57=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV124('book',()=>{const box=document.getElementById('book57box'),head=document.getElementById('book57head');if(!box||!head)return;
+  let el=document.getElementById('story124');if(!el){el=document.createElement('div');el.id='story124';head.insertAdjacentElement('afterend',el);}
+  el.innerHTML=bookHtmlV124();});
+ return r;
+})(openBookV57);
+/* ---------- final ---------- */
+showEndingV109=(c=>function(){
+ const r=c.apply(this,arguments);
+ if(r)safeV124('ending',()=>{const el=endV109.el,n=foundCountV124();if(!el)return;
+  el.querySelector('h2').textContent='Day 60 \u00B7 The pass is open';
+  el.querySelector('p').textContent=n>=STORY_N_V124
+   ?'You followed Emil\u2019s trail from the Starting Forest to his last camp under the fire mountain. He never left, because he never wanted to. Now the pass is open and his choice is yours: go home, or keep the valley. Either way, the valley is yours now.'
+   :'You lasted the sixty days Emil spoke of, and the pass is open. You found '+n+' of '+STORY_N_V124+' pages of his journal. The rest of his story is still out there, waiting under a red flag. The valley is yours now.';});
+ return r;
+})(showEndingV109);
+/* ---------- save ---------- */
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);safeV124('save',()=>{const S=STORY_V124;d.storyV124={found:Object.keys(S.found).filter(k=>S.found[k]).map(Number),shown:S.shown,intro:S.intro,spot:S.spot};});return d;})(snapshotV42);
+restoreV42=(c=>async function(d){
+ const r=await c.apply(this,arguments);
+ safeV124('restore',()=>{
+  const S=STORY_V124,s=d&&d.storyV124;dropMarkerV124();S.found={};S.spot=null;S.cardUntil=0;S.t=1.5;
+  if(s&&typeof s==='object'){
+   if(Array.isArray(s.found))for(const k of s.found)if(Number.isInteger(k)&&k>=0&&k<STORY_N_V124)S.found[k]=true;
+   S.shown=Number.isInteger(s.shown)?Math.max(-1,Math.min(STORY_N_V124-1,s.shown)):-1;S.intro=!!s.intro;
+   const q=s.spot;if(q&&Number.isInteger(q.ch)&&Number.isFinite(q.x)&&Number.isFinite(q.z))S.spot={ch:q.ch,x:q.x,z:q.z};
+  }else{
+   // Hekayədən əvvəlki save: keçilmiş vadilərin səhifələri tapılmış sayılır, cari fəsil dünyada gözləyir.
+   const ch=chapterV124();for(let i=0;i<ch;i++)S.found[i]=true;S.shown=ch-1;S.intro=true;
+  }
+ });
+ return r;
+})(restoreV42);
+
+safeV124('ui',uiV124);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v124={
+ state:()=>{const S=STORY_V124,p=camHolder.position;return {errs:[...errOnceV124],ch:chapterV124(),day:dayV124(),shown:S.shown,intro:S.intro,found:Object.keys(S.found).map(Number),
+  obj:S.obj?{ch:S.obj.ch,x:Math.round(S.obj.x),z:Math.round(S.obj.z),d:Math.round(Math.hypot(S.obj.x-p.x,S.obj.z-p.z))}:null,spot:S.spot,open:S.open,
+  card:S.card.classList.contains('in124'),pin:!S.pin.hidden,tries:S.try,toastQ:TOAST_V124.q.length,queued:TOAST_V124.queued,
+  guide:[document.getElementById('guideTitle42').textContent,document.getElementById('guideText42').textContent]};},
+ chapter:i=>{showChapterV124(i);return true;},
+ page:i=>{openPageV124(i,'');return true;},
+ close:()=>{closePageV124();return true;},
+ goMarker:()=>{const o=STORY_V124.obj;if(!o)return false;window.wildValleyTestV44.go(o.x+1.2,o.z+1.2);return true;}};
+/* /V124 */
 
 
 
