@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V120</title>
+<title>Wild Valley — Survival · V121</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -992,13 +992,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V120</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V121</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V120</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V121</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30277,7 +30277,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V120'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V121'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30319,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V120 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V121 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -34798,6 +34798,271 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v120={
  end:()=>endCineV120(),
  backdrop:()=>backdropV120()};
 /* /V120 */
+
+/* ============================================================
+   V121 — BLOCKY REJİMİN ÖZ HEYVANLARI.
+   Yalnız "Blocky" görünüşdə yaşayan altı yeni kub heyvan: qoyun sürüsü, inəklər, tülkü, çöl toyuqları,
+   suda üzən ördəklər və qışda ördəklərin yerinə gələn pinqvinlər. Hamısı zərərsizdir, ovlanır (ət verir),
+   oyunçudan hürküb birlikdə qaçır. Hər növün öz hərəkəti var: qoyun və inək otlayır, tülkü sıçrayır,
+   toyuq dimdikləyir və pırıldayır, ördək suda yırğalanıb baş vurur, pinqvin yırğalanıb qarnı üstə sürüşür.
+   Modellər birbaşa qutulardan yığılır (hər hissə bir mesh, təpə rəngləri, bir ortaq material), ona görə
+   bir heyvan 1–4 çəkim çağırışıdır. Öz AI-si updateWildOstrichV44 sarğısında işləyir (V110 nümunəsi).
+   ============================================================ */
+const errOnceV121=new Set();
+function safeV121(name,fn){try{return fn();}catch(e){if(!errOnceV121.has(name)){errOnceV121.add(name);console.warn('V121 '+name,e);try{logErrV98('V121 '+name,e);}catch(_){}}}}
+
+const CRIT_V121={groups:[],spawnT:4,next:{},geo:new Map(),mat:null,seen:{},spawned:0,removed:0,tries:0};
+const SPEC_V121={
+ sheep:{name:'Wild sheep',icon:'\u{1F411}',n:[4,5],low:3,hp:2,meat:2,walk:1.3,run:4.6,fear:8,r:.55,spread:4.5,leg:.07,scale:1},
+ cow:{name:'Wild cow',icon:'\u{1F404}',n:[2,3],low:2,hp:5,meat:4,walk:1,run:3.6,fear:6.5,r:.85,spread:5.5,leg:.09,scale:1},
+ fox:{name:'Fox',icon:'\u{1F98A}',n:[1,2],low:1,hp:2,meat:1,walk:2.1,run:6.6,fear:13,r:.45,spread:4,leg:.08,scale:1},
+ hen:{name:'Wild hen',icon:'\u{1F414}',n:[4,6],low:3,hp:1,meat:1,walk:1.1,run:3.9,fear:6,r:.32,spread:3,leg:0,scale:1},
+ duck:{name:'Duck',icon:'\u{1F986}',n:[3,4],low:3,hp:1,meat:1,walk:.8,run:2.7,fear:7,r:.34,spread:3.5,leg:0,scale:1,water:true,notWinter:true},
+ penguin:{name:'Penguin',icon:'\u{1F427}',n:[4,5],low:3,hp:1,meat:1,walk:.85,run:3.4,fear:6.5,r:.34,spread:2.6,leg:0,scale:1,winter:true}
+};
+/* ---------- qutulardan həndəsə ---------- */
+function boxGeoV121(key,list){
+ let g=CRIT_V121.geo.get(key);if(g)return g;
+ const pos=[],nor=[],col=[],idx=[],c=new THREE.Color();
+ const F=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+ for(const b of list){
+  const w=b[0]/2,h=b[1]/2,d=b[2]/2,x=b[3],y=b[4],z=b[5];c.set(b[6]);
+  for(const n of F){
+   const u=n[0]?[0,0,1]:[1,0,0],v=n[1]?[0,0,1]:[0,1,0],i0=pos.length/3;
+   // üzün işığa görə yüngül tonu: kub forması uzaqdan da oxunsun
+   const k=n[1]>0?1.06:n[1]<0?.74:n[0]?.9:1;
+   for(const s of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+    const px=n[0]+u[0]*s[0]+v[0]*s[1],py=n[1]+u[1]*s[0]+v[1]*s[1],pz=n[2]+u[2]*s[0]+v[2]*s[1];
+    pos.push(x+px*w,y+py*h,z+pz*d);nor.push(n[0],n[1],n[2]);col.push(Math.min(1,c.r*k),Math.min(1,c.g*k),Math.min(1,c.b*k));
+   }
+   // sarğı istiqaməti normalla uyğun olsun
+   const cx=u[1]*v[2]-u[2]*v[1],cy=u[2]*v[0]-u[0]*v[2],cz=u[0]*v[1]-u[1]*v[0],fl=cx*n[0]+cy*n[1]+cz*n[2]<0;
+   if(fl)idx.push(i0,i0+2,i0+1,i0,i0+3,i0+2);else idx.push(i0,i0+1,i0+2,i0,i0+2,i0+3);
+  }
+ }
+ g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ g.setIndex(idx);g.computeBoundingSphere();g.userData.shared=true;g.userData.boxV85=true;
+ CRIT_V121.geo.set(key,g);return g;
+}
+function partV121(parent,key,list,x,y,z){
+ if(!CRIT_V121.mat){CRIT_V121.mat=new THREE.MeshLambertMaterial({vertexColors:true});CRIT_V121.mat.userData.shared=true;CRIT_V121.mat.userData.pixV86=true;}
+ const m=new THREE.Mesh(boxGeoV121(key,list),CRIT_V121.mat);m.position.set(x||0,y||0,z||0);m.castShadow=false;m.receiveShadow=false;parent.add(m);return m;
+}
+function legsV121(root,key,w,h,dx,dz,color,hoof){
+ const one=(x,z)=>hoof?[[w,h-.08,w,x,h/2+.04,z,color],[w+.015,.09,w+.015,x,.045,z,hoof]]:[[w,h,w,x,h/2,z,color]];
+ return [partV121(root,key+'A',one(-dx,-dz).concat(one(dx,dz))),partV121(root,key+'B',one(dx,-dz).concat(one(-dx,dz)))];
+}
+const BUILD_V121={
+ sheep(root,v){
+  const wool=v?0xD8D2C4:0xEFE9DA,dark=0x3A322C;
+  const body=partV121(root,'sheepB'+v,[[.64,.5,.92,0,.63,0,wool],[.5,.1,.66,0,.92,0,wool],[.14,.14,.1,0,.74,.5,wool]]);
+  const head=partV121(root,'sheepH'+v,[[.3,.3,.34,0,0,-.14,dark],[.33,.1,.22,0,.17,-.05,wool],[.09,.08,.06,-.2,.04,-.03,dark],[.09,.08,.06,.2,.04,-.03,dark]],0,.72,-.48);
+  return {body,head,legs:legsV121(root,'sheepL',.13,.38,.2,.3,dark)};
+ },
+ cow(root,v){
+  const w=0xF1ECE2,k=v?0x6B4226:0x2A2623,pink=0xE3A6A0,horn=0xE8DDBF;
+  const body=partV121(root,'cowB'+v,[[.8,.66,1.36,0,.97,0,w],[.82,.38,.46,0,1.05,.3,k],[.82,.3,.34,0,.86,-.4,k],[.5,.04,.5,0,1.31,-.1,k],[.26,.1,.26,0,.6,.34,pink],[.08,.42,.08,0,.86,.71,k]]);
+  const head=partV121(root,'cowH'+v,[[.4,.4,.46,0,0,-.2,w],[.42,.2,.3,0,.11,-.14,k],[.3,.18,.1,0,-.1,-.46,pink],[.07,.15,.07,-.2,.26,-.08,horn],[.07,.15,.07,.2,.26,-.08,horn],[.13,.08,.06,-.27,.08,-.04,k],[.13,.08,.06,.27,.08,-.04,k]],0,1.06,-.7);
+  return {body,head,legs:legsV121(root,'cowL',.17,.64,.27,.46,w,0x2A2623)};
+ },
+ fox(root){
+  const o=0xD9722A,w=0xF4EEE2,d=0x3A2418;
+  const body=partV121(root,'foxB',[[.3,.28,.72,0,.38,0,o],[.24,.14,.2,0,.29,-.3,w],[.28,.24,.26,0,.54,-.44,o],[.14,.1,.16,0,.48,-.62,w],[.05,.05,.04,0,.51,-.71,0x16110D],[.08,.13,.05,-.1,.72,-.4,d],[.08,.13,.05,.1,.72,-.4,d]]);
+  const tail=partV121(root,'foxT',[[.16,.16,.42,0,0,.2,o],[.17,.17,.16,0,.01,.47,w]],0,.44,.34);
+  return {body,tail,legs:legsV121(root,'foxL',.09,.26,.1,.26,d)};
+ },
+ hen(root,v){
+  const b=[0xF2EEE4,0xB5763A,0x2E2B2A][v],wing=[0xD9D3C4,0x8C5626,0x1C1A19][v],red=0xC8362B,y=0xE0A22C;
+  const body=partV121(root,'henB'+v,[[.26,.24,.36,0,.32,0,b],[.16,.2,.1,0,.43,.2,wing],[.15,.16,.15,0,.52,-.18,b],[.04,.07,.1,0,.635,-.18,red],[.06,.05,.08,0,.5,-.29,y],[.04,.06,.03,0,.43,-.25,red],[.04,.14,.24,-.15,.33,.01,wing],[.04,.14,.24,.15,.33,.01,wing]]);
+  partV121(root,'henL',[[.04,.2,.04,-.07,.1,0,y],[.04,.2,.04,.07,.1,0,y],[.08,.02,.1,-.07,.01,-.03,y],[.08,.02,.1,.07,.01,-.03,y]]);
+  return {body};
+ },
+ duck(root,v){
+  const b=v?0x8A6B46:0x7A5A3A,h=v?0x6B5236:0x1F6B3C,y=0xE2A52E;
+  const body=partV121(root,'duckB'+v,[[.3,.2,.46,0,.1,0,b],[.32,.1,.3,0,.2,.03,v?0x6B5236:0x54402B],[.18,.1,.12,0,.22,.27,b],[.14,.2,.14,0,.32,-.2,h],[.1,.05,.12,0,.3,-.33,y]].concat(v?[]:[[.15,.04,.15,0,.21,-.2,0xF2EEE4]]));
+  return {body};
+ },
+ penguin(root){
+  const k=0x1E2228,w=0xF4F1EA,o=0xE8902A;
+  const body=partV121(root,'pengB',[[.3,.46,.26,0,.33,0,k],[.22,.36,.04,0,.31,-.13,w],[.22,.2,.22,0,.66,0,k],[.14,.08,.03,0,.66,-.115,w],[.08,.05,.1,0,.63,-.15,o],[.05,.3,.14,-.18,.36,0,k],[.05,.3,.14,.18,.36,0,k],[.1,.05,.16,-.08,.025,-.04,o],[.1,.05,.16,.08,.025,-.04,o]]);
+  return {body};
+ }
+};
+function meshCountV121(root){let n=0;root.traverse(o=>{if(o.isMesh)n++;});return n;}
+function makeCritV121(G,x,z,ox,oz){
+ const S=G.spec,root=new THREE.Group();root.userData.noOptV78=true;root.userData.blockyV85=true;
+ const v=G.kind==='hen'?(Math.random()*3|0):G.kind==='fox'||G.kind==='penguin'?0:(Math.random()<.35?1:0),P=BUILD_V121[G.kind](root,v);
+ root.userData.meshCountV85=meshCountV121(root);
+ const s=S.scale*(.92+Math.random()*.16);root.scale.setScalar(s);root.position.set(x,G.water?waterSurfaceYAtV67(x,z):terrainHeightAt(x,z),z);root.rotation.y=Math.random()*6.283;scene.add(root);
+ const a={root,hp:S.hp,maxHp:S.hp,damage:0,meat:S.meat,speed:S.walk,attackCd:0,critV121:G.kind,grpV121:G,partsV121:P,nightStay:true,ownYV63:true,optimizedV43:true,sizedV55:true,plumpedV66:true,
+  baseScale:s,phase:Math.random()*6.283,wander:0,oxV121:ox,ozV121:oz,walkV121:0,idleV121:Math.random()*4,actV121:0,hopV121:0,spooked:false,grazing:true};
+ if(G.water)a.wadeV44=true;
+ animals.push(a);CRIT_V121.spawned++;return a;
+}
+/* ---------- yer seçimi ---------- */
+function okSpotV121(G,x,z){
+ if(!campaignAllowsPosition(x,z))return false;
+ if(G.water)return onWaterAt(x,z)&&onWaterAt(x+1.2,z)&&onWaterAt(x-1.2,z)&&onWaterAt(x,z+1.2)&&onWaterAt(x,z-1.2);
+ if(onWaterAt(x,z))return false;
+ const y=terrainHeightAt(x,z);if(y>26||Math.abs(terrainHeightAt(x+2,z)-y)>1.1||Math.abs(terrainHeightAt(x,z+2)-y)>1.1)return false;
+ return !wildlifeBlockedV39(G.probe,x,z);
+}
+function findSpotV121(G,cx,cz,rMin,rMax,tries){
+ for(let i=0;i<tries;i++){
+  const an=Math.random()*6.283,r=rMin+Math.random()*(rMax-rMin),x=cx+Math.cos(an)*r,z=cz+Math.sin(an)*r;CRIT_V121.tries++;
+  if(okSpotV121(G,x,z))return {x,z};
+ }
+ return null;
+}
+function spawnGroupV121(kind,at){
+ const S=SPEC_V121[kind],p=camHolder.position,G={kind,spec:S,water:!!S.water,members:[],cx:0,cz:0,tx:0,tz:0,state:'graze',t:5+Math.random()*6,alarm:0,fx:0,fz:0,near:99,probe:{wadeV44:!!S.water}};
+ const spot=at||findSpotV121(G,p.x,p.z,S.water?24:38,S.water?85:72,S.water?16:8);if(!spot)return null;
+ G.cx=G.tx=spot.x;G.cz=G.tz=spot.z;
+ const n=LOW_POWER?S.low:S.n[0]+(Math.random()*(S.n[1]-S.n[0]+1)|0);
+ for(let i=0;i<n;i++){
+  const an=i/n*6.283+Math.random()*.8,r=i?S.spread*(.35+Math.random()*.65):0,ox=Math.cos(an)*r,oz=Math.sin(an)*r;
+  const ok=okSpotV121(G,spot.x+ox,spot.z+oz);makeCritV121(G,ok?spot.x+ox:spot.x,ok?spot.z+oz:spot.z,ok?ox:0,ok?oz:0).grpV121=G;
+ }
+ G.members=animals.filter(a=>a.grpV121===G);CRIT_V121.groups.push(G);return G;
+}
+function dropGroupV121(G,delay){
+ for(const a of [...animals])if(a.grpV121===G){removeAnimal(a);CRIT_V121.removed++;}
+ const i=CRIT_V121.groups.indexOf(G);if(i>=0)CRIT_V121.groups.splice(i,1);
+ CRIT_V121.next[G.kind]=elapsed+delay;
+}
+function activeKindsV121(){
+ const w=season==='winter';
+ return Object.keys(SPEC_V121).filter(k=>!(SPEC_V121[k].winter&&!w)&&!(SPEC_V121[k].notWinter&&w));
+}
+function critTickV121(dt){
+ const C=CRIT_V121,p=camHolder.position,on=blockyV85.on&&!volcanoLandV109();
+ for(let i=C.groups.length-1;i>=0;i--){
+  const G=C.groups[i];if(G.members.some(a=>a.hp<=0))G.killed=G.scare=true;G.members=G.members.filter(a=>a.hp>0&&animals.includes(a));
+  const S=G.spec;
+  if(!on||(S.winter&&season!=='winter')||(S.notWinter&&season==='winter')){dropGroupV121(G,2);continue;}
+  if(!G.members.length){dropGroupV121(G,G.killed?80+Math.random()*40:6);continue;}   // ovlanıbsa gec, vadi dəyişibsə tez qayıdır
+  if(Math.hypot(G.cx-p.x,G.cz-p.z)>125){dropGroupV121(G,6);continue;}
+  safeV121('group',()=>groupTickV121(G,dt));
+ }
+ const cn=critCountV121();if(cn!==C.capN){C.capN=cn;ecologyLimitV46();}
+ C.spawnT-=dt;if(C.spawnT>0||!on)return;C.spawnT=3;
+ for(const k of activeKindsV121()){
+  if(C.groups.some(G=>G.kind===k)||(C.next[k]||0)>elapsed)continue;
+  if(!spawnGroupV121(k))C.next[k]=elapsed+5;
+  return;                                   // bir yoxlamada ən çoxu bir sürü
+ }
+}
+function groupTickV121(G,dt){
+ const S=G.spec,p=camHolder.position;
+ G.alarm=Math.max(0,G.alarm-dt);
+ // oyunçu yaxınlaşanda və ya biri vurulanda bütün sürü hürkür
+ let hit=!!G.scare;G.scare=false;for(const a of G.members)if(a.spooked){hit=true;a.spooked=false;}
+ if(hit||G.near<S.fear){
+  let fx=G.cx-p.x,fz=G.cz-p.z,l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;
+  if(G.alarm<=0){G.fx=fx;G.fz=fz;}else{G.fx+=(fx-G.fx)*Math.min(1,dt*2);G.fz+=(fz-G.fz)*Math.min(1,dt*2);}
+  G.alarm=hit?6:Math.max(G.alarm,2.6);G.state='flee';
+ }
+ G.near=99;
+ if(G.state==='flee'){
+  if(G.alarm<=0){G.state='graze';G.t=4+Math.random()*5;G.tx=G.cx;G.tz=G.cz;return;}
+  const sp=S.run*.92*dt;let nx=G.cx+G.fx*sp,nz=G.cz+G.fz*sp;
+  if(!okSpotV121(G,nx,nz)){
+   // maneə: istiqaməti bir tərəfə döndər
+   const s=G.turn||(G.turn=Math.random()<.5?-1:1),c=Math.cos(.9*s),q=Math.sin(.9*s),rx=G.fx*c-G.fz*q,rz=G.fx*q+G.fz*c;G.fx=rx;G.fz=rz;return;
+  }
+  G.cx=G.tx=nx;G.cz=G.tz=nz;return;
+ }
+ G.t-=dt;
+ if(G.state==='graze'){
+  if(G.t<=0){const s=findSpotV121(G,G.cx,G.cz,6,G.water?11:16,4);if(s){G.tx=s.x;G.tz=s.z;G.state='walk';G.t=14;}else G.t=3;}
+  return;
+ }
+ const dx=G.tx-G.cx,dz=G.tz-G.cz,d=Math.hypot(dx,dz);
+ if(d<.4||G.t<=0){G.state='graze';G.t=7+Math.random()*9;for(const a of G.members){a.idleV121=Math.random()*3;}return;}
+ const sp=Math.min(d,S.walk*.85*dt),nx=G.cx+dx/d*sp,nz=G.cz+dz/d*sp;
+ if(okSpotV121(G,nx,nz)){G.cx=nx;G.cz=nz;}else{G.state='graze';G.t=2;}
+}
+function updateCritV121(a,dt){
+ if(dt<=0||a.hp<=0)return true;
+ const G=a.grpV121,S=G.spec,q=a.root.position,p=camHolder.position,P=a.partsV121,kind=a.critV121;
+ const dp=Math.hypot(q.x-p.x,q.z-p.z);if(dp<G.near)G.near=dp;
+ const flee=G.state==='flee',tx=G.cx+a.oxV121,tz=G.cz+a.ozV121;let dx=tx-q.x,dz=tz-q.z,d=Math.hypot(dx,dz),moving=false,spd=0;
+ if(d>(flee?.25:.45)){
+  spd=flee?S.run*(d>3?1.12:1):S.walk*(d>4?1.5:1);const st=Math.min(d,spd*dt),nx=q.x+dx/d*st,nz=q.z+dz/d*st;
+  const ok=G.water?onWaterAt(nx,nz):!wildlifeBlockedV39(a,nx,nz);
+  if(ok){q.x=nx;q.z=nz;moving=true;turnCreatureToward(a.root,dx,dz,dt,flee?9:5);}
+  else{a.oxV121*=.6;a.ozV121*=.6;}
+ }
+ a.speed=moving?spd:0;a.grazing=!moving&&!flee;
+ const far=dp>70;
+ if(G.water){q.y=waterSurfaceYAtV67(q.x,q.z)-.035+(far?0:Math.sin(elapsed*2.1+a.phase)*.018);}
+ else{const gy=terrainHeightAt(q.x,q.z);q.y=gy+Math.max(0,a.hopV121);}
+ if(far){a.root.visible=dp<160;return true;}
+ a.root.visible=true;
+ if(moving)a.walkV121+=dt*spd*(kind==='cow'?5.4:kind==='sheep'?7.5:9);
+ const sw=Math.sin(a.walkV121),R=a.root.rotation;
+ if(P.legs){const amp=moving?S.leg*(flee?1.5:1):0;P.legs[0].position.z=sw*amp;P.legs[1].position.z=-sw*amp;}
+ a.idleV121-=dt;a.actV121=Math.max(0,a.actV121-dt);
+ // növə xas hərəkət
+ let tiltX=0,tiltZ=0,headX=0;
+ if(kind==='sheep'||kind==='cow'){
+  if(!moving&&!flee){if(a.idleV121<=0){a.idleV121=5+Math.random()*7;a.actV121=2.5+Math.random()*2.5;}headX=a.actV121>0?.62+Math.sin(elapsed*5+a.phase)*.07:0;}
+  if(kind==='sheep'&&flee&&moving)a.hopV121=Math.abs(Math.sin(a.walkV121*.5))*.16;else a.hopV121=0;
+  P.head.rotation.x+=(headX-P.head.rotation.x)*Math.min(1,dt*5);
+  P.body.position.y=moving?Math.abs(sw)*.018:0;
+ }else if(kind==='fox'){
+  P.tail.rotation.y=Math.sin(elapsed*(moving?9:2.2)+a.phase)*(moving?.28:.5);P.tail.rotation.x=flee?-.25:.18;
+  if(!moving&&!flee&&a.idleV121<=0){a.idleV121=6+Math.random()*8;a.actV121=.55;}
+  a.hopV121=a.actV121>0?Math.sin((1-a.actV121/.55)*Math.PI)*.42:0;        // siçan ovlayan tülkü sıçrayışı
+  tiltX=a.actV121>0?(a.actV121/.55-.5)*.7:0;
+ }else if(kind==='hen'){
+  if(!moving&&!flee&&a.idleV121<=0){a.idleV121=1.2+Math.random()*3.2;a.actV121=.5;}
+  tiltX=a.actV121>0&&!flee?-Math.sin((1-a.actV121/.5)*Math.PI)*.75:0;             // dimdikləmə
+  a.hopV121=flee&&moving?Math.abs(Math.sin(a.walkV121*.6))*.3:0;                    // pırıldayıb qaçır
+  tiltZ=moving?sw*.1:0;
+ }else if(kind==='duck'){
+  if(!moving&&!flee&&a.idleV121<=0){a.idleV121=7+Math.random()*9;a.actV121=1.5;}
+  tiltX=a.actV121>0&&!flee?-Math.sin((1-a.actV121/1.5)*Math.PI)*1.15:Math.sin(elapsed*1.7+a.phase)*.04;  // baş vurur
+  tiltZ=Math.sin(elapsed*2.3+a.phase)*.05;
+ }else{
+  tiltZ=moving&&!flee?sw*.2:0;                                                        // pinqvin yırğalanır
+  tiltX=flee&&moving?-1.35:0;                                                         // qarnı üstə sürüşür
+  if(flee&&moving)q.y+=.1;
+ }
+ R.x+=(tiltX-R.x)*Math.min(1,dt*(kind==='penguin'?6:14));R.z+=(tiltZ-R.z)*Math.min(1,dt*12);
+ // ilk dəfə yaxından görəndə bir bildiriş
+ if(dp<16&&!CRIT_V121.seen[kind]){CRIT_V121.seen[kind]=true;showEvent(S.icon+' '+S.name.toUpperCase()+' \u00B7 a new blocky animal',2600);}
+ return true;
+}
+/* ---------- bağlantılar ---------- */
+updateWildOstrichV44=(c=>function(a,dt){
+ if(a&&a.critV121){const r=safeV121('ai',()=>updateCritV121(a,dt));return r===undefined?true:r;}
+ return c.apply(this,arguments);
+})(updateWildOstrichV44);
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0&&!journeying&&!flowV42.restoring)safeV121('tick',()=>critTickV121(dt));
+ return r;
+})(updateAnimals);
+animalNameV42=(c=>function(a){return a&&a.critV121?SPEC_V121[a.critV121].name:c.apply(this,arguments);})(animalNameV42);
+animalIconV49=(c=>function(a){return a&&a.critV121?SPEC_V121[a.critV121].icon:c.apply(this,arguments);})(animalIconV49);
+animalRadius=(c=>function(a){return a&&a.critV121?SPEC_V121[a.critV121].r:c.apply(this,arguments);})(animalRadius);
+farRemovableV48=(c=>function(a){return a&&a.critV121?false:c.apply(this,arguments);})(farRemovableV48);
+// Oyunun heyvan həddi kiçikdir (telefonda 12): kub heyvanlar onu doldurub başqa heyvanların doğulmasını
+// dayandırmasın deyə hədd onların sayı qədər qaldırılır.
+function critCountV121(){let n=0;for(const a of animals)if(a.critV121)n++;return n;}
+ecologyLimitV46=(c=>function(){const r=c.apply(this,arguments);safeV121('cap',()=>{ECOLOGY.maxAnimals+=critCountV121();});return r;})(ecologyLimitV46);
+// Vadi dəyişəndə və save açılanda köhnə sürülər təmizlənir.
+restoreV42=(c=>async function(d){const r=await c.apply(this,arguments);safeV121('restore',()=>{for(const a of [...animals])if(a.critV121)removeAnimal(a);CRIT_V121.groups.length=0;CRIT_V121.next={};CRIT_V121.spawnT=4;});return r;})(restoreV42);
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v121={
+ state:()=>({errs:[...errOnceV121],blocky:blockyV85.on,season,groups:CRIT_V121.groups.map(G=>({kind:G.kind,n:G.members.length,state:G.state,alarm:+G.alarm.toFixed(1),c:[Math.round(G.cx),Math.round(G.cz)],d:Math.round(Math.hypot(G.cx-camHolder.position.x,G.cz-camHolder.position.z))})),
+  cap:ECOLOGY.maxAnimals,animals:animals.length,crits:critCountV121(),spawned:CRIT_V121.spawned,removed:CRIT_V121.removed,tries:CRIT_V121.tries,geos:CRIT_V121.geo.size,next:CRIT_V121.next}),
+ spawn:(kind,x,z)=>{const G=spawnGroupV121(kind,x===undefined?null:{x,z});return G?{kind,n:G.members.length,c:[G.cx,G.cz]}:null;},
+ clear:()=>{for(const G of [...CRIT_V121.groups])dropGroupV121(G,0);return true;},
+ kinds:()=>activeKindsV121()};
+/* /V121 */
 
 
 
