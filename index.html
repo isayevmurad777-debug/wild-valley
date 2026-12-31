@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V126</title>
+<title>Wild Valley — Survival · V127</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -853,6 +853,73 @@ body.wet-hud #raindrops { opacity:1; }
 </style>
 </head>
 <body>
+<style>
+#boot127{position:fixed;top:0;left:0;right:0;bottom:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;background:#101a14;background:radial-gradient(ellipse at 50% 38%,#27452f,#0b1210 78%);color:#ede3c4;font-family:system-ui,sans-serif;transition:opacity .4s}
+#boot127.out{opacity:0;pointer-events:none}
+#boot127 .n{font-weight:900;font-size:34px;letter-spacing:.06em;color:#ffe3b0;margin-bottom:22px}
+#boot127 .bar{position:relative;width:240px;max-width:70vw;height:8px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+#boot127 .bar i{position:absolute;top:0;left:0;width:40%;height:100%;border-radius:6px;background:#e0bf78;will-change:transform;animation:run127 1.5s ease-in-out infinite}
+@keyframes run127{0%{transform:translateX(-105%)}100%{transform:translateX(260%)}}
+#boot127 .say{position:relative;height:44px;width:300px;max-width:84vw;margin-top:16px;font-size:14px;font-weight:600;line-height:1.45}
+#boot127 .say span{position:absolute;left:0;right:0;top:0;opacity:0;will-change:opacity}
+#boot127 .say span:nth-child(1){animation:one127 6s linear both}
+#boot127 .say span:nth-child(2){animation:one127 7s linear 5.6s both}
+#boot127 .say span:nth-child(3){animation:last127 1s linear 12.4s both}
+@keyframes one127{0%{opacity:0}8%,90%{opacity:1}100%{opacity:0}}
+@keyframes last127{0%{opacity:0}100%{opacity:1}}
+#boot127 .bad{display:none;max-width:340px}
+#boot127.fail .bar,#boot127.fail .say{display:none}#boot127.fail .bad{display:block}
+#boot127 .bad b{display:block;font-size:18px;color:#ffe3b0;margin-bottom:8px}
+#boot127 .bad p{font-size:14px;line-height:1.5;margin:0 0 16px}
+#boot127 .bad button{display:block;width:100%;min-height:48px;margin:0 0 10px;border-radius:12px;border:1px solid #d4b27a;background:#ddbc83;color:#18271d;font:800 14px system-ui,sans-serif;letter-spacing:.04em}
+#boot127 .bad button+button{background:rgba(255,255,255,.07);color:#f0e6cf;border-color:#8d7a55}
+#boot127 .bad small{display:block;font-size:12px;line-height:1.5;color:#b9c6b4;-webkit-user-select:text;user-select:text;word-break:break-word}
+</style>
+<div id="boot127" style="visibility:visible!important" role="status"><div class="n">WILD VALLEY</div><div class="bar"><i></i></div><div class="say"><span>Building the valley…</span><span>Growing the forest…</span><span>The first start takes longer on some phones. Please keep the game open.</span></div>
+<div class="bad"><b></b><p></p><button type="button" id="bootTry127">TRY AGAIN</button><button type="button" id="bootAlt127"></button><small></small></div></div>
+<script>
+/* V127 boot guard. Old JavaScript on purpose: it must also run where the game itself cannot. */
+(function(){
+ var B=window.__boot127={done:false,failed:'',stage:'load',crashed:false,weak:false,t0:Date.now(),err:''};
+ function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+ function set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+ B.mark=function(s){B.stage=s;set('wvBootStage127',s||null);};
+ // The last start never finished and the page was not closed normally: the phone ran out of memory or froze.
+ if(get('wvBootStage127')){B.crashed=true;if(get('wv_quality_v53')!=='low')set('wv_quality_v53','low');else B.crashed=false;}
+ B.mark('load');
+ window.addEventListener('pagehide',function(){set('wvBootStage127',null);});
+ window.addEventListener('pageshow',function(){if(B.stage)set('wvBootStage127',B.stage);});
+ // Closing or leaving the app is not a crash.
+ document.addEventListener('visibilitychange',function(){if(document.hidden)set('wvBootStage127',null);else if(B.stage)set('wvBootStage127',B.stage);});
+ var mem=navigator.deviceMemory||8,cpu=navigator.hardwareConcurrency||8;B.weak=mem<=2||(mem<=4&&cpu<=4);
+ function el(){return document.getElementById('boot127');}
+ var T={
+  webgl:['3D graphics did not start','The game needs 3D graphics (WebGL). Restarting the phone or updating Chrome usually fixes it.','UPDATE CHROME'],
+  old:['The browser is too old','Wild Valley runs inside Chrome. Update Chrome in the Play Store, then open the game again.','UPDATE CHROME'],
+  lost:['The phone stopped the 3D graphics','Your progress is saved. Try again, or start with lighter graphics.','START IN LIGHT MODE'],
+  net:['The game did not finish loading','Check the internet connection and try again. After the first full start it also opens offline.','START IN LIGHT MODE'],
+  error:['The game could not start','Try again, or start with lighter graphics. Your saved game is not deleted.','START IN LIGHT MODE']};
+ B.fail=function(kind,detail){
+  if(B.failed)return;B.failed=kind;B.err=String(detail||'').slice(0,140);B.mark('');
+  var e=el(),t=T[kind]||T.error;if(!e)return;
+  e.style.display='flex';e.className='fail';var bad=e.querySelector('.bad');bad.querySelector('b').textContent=t[0];bad.querySelector('p').textContent=t[1];
+  document.getElementById('bootAlt127').textContent=t[2];
+  var ua=navigator.userAgent,c=/Chrome\/(\d+)/.exec(ua),a=/Android ([\d.]+)/.exec(ua);
+  bad.querySelector('small').textContent='Still not working? On the Play Store page open App support and send this code: WV-'+kind.toUpperCase()+(c?' · Chrome '+c[1]:'')+(a?' · Android '+a[1]:'')+(B.err?' · '+B.err:'');
+ };
+ B.ok=function(){
+  if(B.done||(B.failed&&B.failed!=='error'&&B.failed!=='net'))return;B.failed='';B.done=true;B.mark('');var e=el();if(!e)return;e.className='out';setTimeout(function(){if(!B.failed)e.style.display='none';},450);
+ };
+ document.getElementById('bootTry127').onclick=function(){location.reload();};
+ document.getElementById('bootAlt127').onclick=function(){
+  if(B.failed==='webgl'||B.failed==='old'){location.href='https://play.google.com/store/apps/details?id=com.android.chrome';return;}
+  set('wv_quality_v53','low');location.reload();
+ };
+ window.addEventListener('error',function(ev){if(!B.done&&ev&&ev.message)B.fail('error',ev.message+' :'+ev.lineno);});
+ try{new Function('var a={};return a?.b??1');}catch(e){B.fail('old','syntax');}
+ window.addEventListener('load',function(){setTimeout(function(){if(!B.done&&!B.failed)B.fail(window.THREE?'error':'net','no start');},30000);});
+})();
+</script>
 <div id="errbox"></div>
 <div id="swampwarning" role="status" hidden></div>
 <script>
@@ -992,13 +1059,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V126</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V127</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V126</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V127</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -1099,7 +1166,15 @@ const C = {
 };
 
 /* ================== SETUP ================== */
-const renderer = new THREE.WebGLRenderer({ antialias:!LOW_POWER, powerPreference:'high-performance' });
+let bootTerrainV127=true;   // V127: yer torunun açılışdakı iki aralıq hesablaması atlanır, yalnız sonuncusu işləyir
+const renderer = (()=>{
+ let last=null;
+ for(const o of [{antialias:!LOW_POWER,powerPreference:'high-performance'},{antialias:false},{antialias:false,powerPreference:'low-power',precision:'mediump'}]){
+  try{return new THREE.WebGLRenderer(o);}catch(e){last=e;}
+ }
+ if(window.__boot127)window.__boot127.fail('webgl',last&&last.message);
+ throw last;
+})();
 renderer.setPixelRatio(Math.min(devicePixelRatio, LOW_POWER ? 1.15 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
 // Mobil cihazda çoxhissəli heyvanların kölgəsi ən böyük GPU sıçrayışlarından biridir.
@@ -1292,7 +1367,7 @@ const brightStars=new THREE.Points(brightStarGeo,brightStarMat);scene.add(bright
 
 /* ---- ay və qış qütb parıltısı ---- */
 const moonTexture=(()=>{
-  const size=384,c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d'),im=ctx.createImageData(size,size);
+  const size=LOW_POWER?224:384,c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d'),im=ctx.createImageData(size,size);
   const seas=[[-.31,.21,.31,.25,.23],[.22,.38,.28,.31,.21],[.4,-.05,.28,.22,.18],[-.08,-.1,.18,.22,.16],[-.49,-.2,.17,.25,.17]];
   const craters=[];for(let i=0;i<48;i++){
     const angle=skyHash(i,7,39)*Math.PI*2,r=Math.sqrt(skyHash(i,9,73))*.87;
@@ -1883,10 +1958,12 @@ function regroundStaticV44(){
 function reshapeTerrainV37(){
   if (!groundMesh) return;
   const pos=groundMesh.geometry.attributes.position;
+  if(!bootTerrainV127){
   for (let i=0;i<pos.count;i++) pos.setY(i,terrainHeightAt(pos.getX(i),pos.getZ(i)));
   pos.needsUpdate=true;
   groundMesh.geometry.computeVertexNormals();
   tintTerrainVertices();
+  }
   if(scenicLandscapeReady)refreshScenicGrounding();
   refreshValleysV37();
   if (typeof caves!=='undefined') for (const c of caves)
@@ -2020,12 +2097,10 @@ function refreshSeasonMeadow(biome=''){
   const pos = g.attributes.position;
   for (let i=0;i<pos.count;i++){
     const x=terrainAxis[i%terrainAxis.length],z=terrainAxisZ[Math.floor(i/terrainAxis.length)];
-    pos.setXYZ(i,x,terrainHeightAt(x,z),z);
+    pos.setXYZ(i,x,0,z);          // V127: hündürlük açılışın sonunda bir dəfə hesablanır
   }
-  g.computeVertexNormals();
   const m = new THREE.MeshLambertMaterial({ color:C.ground,vertexColors:true });
   groundMesh = new THREE.Mesh(g,m);
-  tintTerrainVertices();
   groundMesh.receiveShadow = true;
   scene.add(groundMesh);
 
@@ -11369,7 +11444,7 @@ function tick(){
 function disasterActiveV40(){return DANGER_WEATHER.has(weather.kind)||(pendingWeather&&DANGER_WEATHER.has(pendingWeather.kind))||worldEvent.active||hazardRocks.length>0||snowballs.length>0||avalanchePending||rockfallV40.warning>0||rockfallV40.rocks.length>0;}
 function applyCameraFeedbackV40(){
  if(disasterActiveV40()){shake=0;camPitch.position.set(0,0,0);camPitch.rotation.z=0;camera.position.x=0;camera.position.y=1.62;return;}
- if(shake>.001){camPitch.position.x=(Math.random()-.5)*shake;camPitch.position.y=(Math.random()-.5)*shake;camPitch.rotation.z=(Math.random()-.5)*shake*.35;shake*=FEEL.shakeDecay;}
+ if(shake>.001)shakeFeelV127();
  else{camPitch.position.set(0,0,0);camPitch.rotation.z=0;shake=0;}
 }
 function windStrengthV40(){const k=weather.kind;return k==='megaTornado'?.29:k==='tornado'?.17:k==='megaStorm'?.12+megaStormV40.intensity*.14:k==='hurricane'?(hurricaneIsNear()?.22:.05):k==='blizzard'?.18:k==='gale'?.15:k==='storm'?.12:k==='wind'?.075:.012;}
@@ -12241,7 +12316,9 @@ async function restoreV42(d){
  randomStateV42=d.rng;flowV42.restoring=false;clearTimeout(eventToastTimer);document.getElementById('eventtoast').classList.remove('on');cover.classList.remove('on');syncHudV42();updateSky();updateStars();renderWorldV43();clock.getDelta();
 }
 async function beginV42(saved){
- if(flowV42.restoring)return;actx();if(AC.state==='suspended')await AC.resume().catch(()=>{});
+ if(flowV42.restoring)return;
+ // V127: səs cihazı cavab verməsə də oyun başlayır (əvvəl burada əbədi gözləyə bilərdi).
+ try{actx();if(AC.state==='suspended')await Promise.race([AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);}catch(e){console.warn('V127 audio',e);}
  if(saved){document.getElementById('startStatus42').textContent="Loading save…";try{await restoreV42(saved);}catch(error){flowV42.restoring=false;flowV42.started=false;document.getElementById('start').style.display='flex';restoringErrorV42=true;console.error('V42 restore',error);document.getElementById('forestjourney').classList.remove('on');document.getElementById('startStatus42').textContent="Could not open this save. Your saved progress has not been changed. Try CONTINUE again or export your saved game.";document.getElementById('startExport431').hidden=!(saveMemoryV42||savedRawV431());return;}}
  restoringErrorV42=false;flowV42.started=true;flowV42.paused=false;guideCycleV42.step=guideCycleV42.stage=-1;closeCompactPanelsV42();updateGuideCycleV42(0);document.getElementById('start').style.display='none';document.getElementById('pausePanel42').hidden=true;document.getElementById('gameover').classList.remove('on');document.getElementById('pause42').style.display='block';
  clock.getDelta();focusGameV42();syncHudV42();saveGameV42(saved?"Game restored":"New game saved");
@@ -15634,7 +15711,7 @@ function smokeMatV50(){if(fxV50.smokeMat)return fxV50.smokeMat;const c=document.
  g.strokeStyle='rgba(245,252,255,.75)';g.lineCap='round';
  const branch=(x,y,a,l,w,d)=>{if(d>4||l<4)return;const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();for(const s of [-.7,.7])branch(x+Math.cos(a)*l*.55,y+Math.sin(a)*l*.55,a+s,l*.5,w*.7,d+1);branch(x2,y2,a+(Math.random()-.5)*.4,l*.72,w*.8,d+1);};
  for(let i=0;i<46;i++){const side=i%4,t=Math.random();let x,y,a;if(side===0){x=t*360;y=0;a=Math.PI/2;}else if(side===1){x=t*360;y=640;a=-Math.PI/2;}else if(side===2){x=0;y=t*640;a=0;}else{x=360;y=t*640;a=Math.PI;}branch(x,y,a+(Math.random()-.5)*.8,26+Math.random()*34,1.6,0);}
- frost.style.backgroundImage=`url(${c.toDataURL()})`;
+ c.toBlob(b=>{if(b)frost.style.backgroundImage=`url(${URL.createObjectURL(b)})`;});   // V127: açılışı saxlamır
  const br=document.createElement('div');br.id='breath50';document.body.appendChild(br);
  const act=document.createElement('button');act.id='act50';act.hidden=true;document.body.appendChild(act);
  const tap=(el,fn)=>{el.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();fn();},{passive:false});el.addEventListener('click',e=>{e.preventDefault();fn();});};
@@ -19987,7 +20064,10 @@ function hideAppleMeshV64(m){
  if(m.parent&&m.parent!==appleHolderV64){let top=m.parent;while(top.parent)top=top.parent;top.updateMatrixWorld(true);appleHolderV64.attach(m);}
  m.matrixAutoUpdate=false;m.updateMatrix();m.updateMatrixWorld(true);appleStateV64.dirty=true;
 }
-for(const f of fruits)if(f.attached)hideAppleMeshV64(f.mesh);
+{const seenV127=new Set();   // V127: hər ağac bir dəfə yenilənir (əvvəl hər alma üçün bütün ağac)
+for(const f of fruits)if(f.attached){const m=f.mesh;let top=m;while(top.parent)top=top.parent;if(top!==appleHolderV64&&!seenV127.has(top)){seenV127.add(top);top.updateMatrixWorld(true);}
+ m.layers.set(APPLE_LAYER_V64);if(m.parent&&m.parent!==appleHolderV64)appleHolderV64.attach(m);m.matrixAutoUpdate=false;m.updateMatrix();m.updateMatrixWorld(true);}
+appleStateV64.dirty=true;}
 appleReadyV64=true;
 const dropFruitCoreV64=dropFruit;
 dropFruit=function(f,kick){if(f&&f.mesh&&f.attached){f.mesh.matrixAutoUpdate=true;}const r=dropFruitCoreV64(f,kick);if(f&&f.mesh)f.mesh.layers.set(0);appleStateV64.dirty=true;return r;};
@@ -30277,7 +30357,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V126'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V127'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30319,7 +30399,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V126 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V127 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -33911,7 +33991,7 @@ terrainHeightRawV44=(c=>function(x,z){
 })(terrainHeightRawV44);
 safeV117('grid',()=>{terrainGridV44.gen++;});
 function patchGroundV117(){
- if(!groundMesh)return 0;const pos=groundMesh.geometry.attributes.position,L=towersV117.list;let n=0;
+ if(!groundMesh||bootTerrainV127)return 0;const pos=groundMesh.geometry.attributes.position,L=towersV117.list;let n=0;
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);
   for(const t of L)if(Math.abs(x-t.x)<t.R2&&Math.abs(z-t.z)<t.R2){pos.setY(i,terrainHeightAt(x,z));n++;break;}}
  if(n){pos.needsUpdate=true;groundMesh.geometry.computeVertexNormals();}
@@ -35850,6 +35930,187 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v126={
  kinds:()=>NOTES_V126.map(k=>k[0])};
 /* /V126 */
 
+/* ============================================================
+   V127 — OYUN HƏR TELEFONDA AÇILSIN.
+   Ölçü (6 dəfə yavaşladılmış prosessor): V126 açılışda ~26 s tam donurdu, "NEW GAME" düyməsi görünür, amma işləmirdi.
+   1) Səhifənin ən əvvəlində ani yükləmə ekranı (#boot127): donma zamanı da hərəkət edir, xəta olsa sadə dildə izah edir.
+   2) Şeyderlər bir dəfəyə yox, kiçik hissələrlə hazırlanır: renderer.compile növbəyə yazılır, hər kadrda bir az işləyir.
+      Növbə bitənə qədər səhnə çəkilmir (çəkilsəydi, hamısı yenə bir anda yığılardı).
+   3) Yer toru açılışda 3 dəfə yox, 1 dəfə hesablanır; ay toxuması telefonda kiçikdir.
+   4) WebGL üç fərqli ayarla yoxlanır; qrafika itərsə oyun save edir və bərpa olunur; səs cihazı cavab verməsə oyun gözləmir.
+   5) Əvvəlki açılış yarımçıq qalıbsa (yaddaş çatmayıb, donub) növbəti dəfə qrafika Low ilə başlayır.
+   ============================================================ */
+const errOnceV127=new Set();
+function safeV127(name,fn){try{return fn();}catch(e){if(!errOnceV127.has(name)){errOnceV127.add(name);console.warn('V127 '+name,e);try{logErrV98('V127 '+name,e);}catch(_){}}}}
+const BOOT_V127={g:window.__boot127||{ok(){},fail(){},mark(){},weak:false,crashed:false},ready:false,queue:[],timer:0,slices:0,worst:0,done:0,skipped:0,t0:performance.now(),readyAt:0,playT:0,playing:false,lost:false,lostTimer:0};
+
+const compileCoreV127=renderer.compile.bind(renderer),renderCoreV127=renderer.render;
+function queueCompileV127(sc,cam,visibleOnly){
+ const seen=new Set(),B=BOOT_V127;
+ const add=o=>{
+  const m=o.material;if(!m)return;
+  for(const x of Array.isArray(m)?m:[m]){if(!x)continue;
+   const key=x.uuid+(o.isInstancedMesh?'i'+(o.instanceColor?1:0):'')+(o.isSkinnedMesh?'s':'')+(o.receiveShadow?'r':'')+(o.morphTargetInfluences?'m':'');
+   if(seen.has(key))continue;seen.add(key);B.queue.push({sc,cam,o});}
+ };
+ if(visibleOnly)sc.traverseVisible(add);else sc.traverse(add);
+ pumpLaterV127();
+}
+// Bir hissə: səhnənin işıqları olduğu kimi qalır, material siyahısı isə yalnız bu obyektlərdir.
+function compileSliceV127(budget){
+ const B=BOOT_V127,t=performance.now();let n=0;const lights=new Map();
+ while(B.queue.length){
+  const e=B.queue.shift();
+  let L=lights.get(e.sc);if(!L){L=[];e.sc.traverseVisible(o=>{if(o.isLight)L.push(o);});lights.set(e.sc,L);}
+  e.sc.traverse=cb=>cb(e.o);e.sc.traverseVisible=cb=>L.forEach(cb);
+  try{compileCoreV127(e.sc,e.cam);}catch(err){B.skipped++;safeV127('compile',()=>{throw err;});}finally{delete e.sc.traverse;delete e.sc.traverseVisible;}
+  n++;B.done++;if(performance.now()-t>budget)break;
+ }
+ B.slices++;B.worst=Math.max(B.worst,performance.now()-t);return n;
+}
+function pumpLaterV127(){const B=BOOT_V127;if(!B.timer&&B.queue.length)B.timer=setTimeout(pumpV127,flowV42.started&&!loadV91.active?34:0);}
+function pumpV127(){
+ const B=BOOT_V127;B.timer=0;if(B.lost)return;
+ // Oyun gedərkən hər dəfə bir material; menyuda və yükləmə ekranında daha çox.
+ compileSliceV127(loadV91.active?160:flowV42.started?0:40);
+ if(B.queue.length)pumpLaterV127();else if(!B.ready)bootReadyV127();
+}
+renderer.compile=function(sc,cam){queueCompileV127(sc,cam,false);};
+renderer.render=function(){
+ const B=BOOT_V127;if(!B.ready||(loadV91.active&&B.queue.length))return;
+ return renderCoreV127.apply(this,arguments);
+};
+function bootReadyV127(){
+ const B=BOOT_V127;B.ready=true;B.readyAt=performance.now();
+ const bad=renderer.info.programs.filter(p=>p.diagnostics&&p.diagnostics.runnable===false).length;
+ if(bad&&bad>=renderer.info.programs.length*.5){B.g.done=false;B.g.fail('webgl','shaders '+bad);return;}
+ if(!flowV42.started&&!flowV42.restoring)safeV127('backdrop',backdropV120);
+ renderer.domElement.style.opacity='1';
+}
+function bootStepsV127(steps){
+ // Təsadüf ardıcıllığı köhnə versiyalardakı ilə eyni qalır, yoxsa köhnə yaddaşlarda relyef dəyişərdi.
+ let seed=randomStateV42;
+ const next=()=>{const f=steps.shift();if(!f)return;randomStateV42=seed;f();seed=randomStateV42;setTimeout(next,0);};setTimeout(next,0);
+}
+// Skriptin sonunda çağırılır: köhnə "renderWorldV43(); tick();" sətrinin yerinə.
+function bootRunV127(){
+ const B=BOOT_V127;
+ renderer.domElement.style.transition='opacity .7s';renderer.domElement.style.opacity='0';
+ renderWorldV43();                                             // yalnız məntiq: ağac dəstələri qurulur, çəkiliş bağlıdır
+ setTimeout(()=>{B.g.ok();safeV127('queue',()=>queueCompileV127(scene,camera,true));if(!B.queue.length)bootReadyV127();requestAnimationFrame(tick);},0);
+}
+/* ---------- yükləmə ekranı: şeyder növbəsi bitməmiş bağlanmır ---------- */
+loadTickV91=(c=>function(){
+ const B=BOOT_V127,L=loadV91;
+ if(L.active&&(B.queue.length||!B.ready)&&performance.now()-L.t0<60000){
+  B.loadMax=Math.max(B.loadMax||1,B.queue.length);const pct=Math.round(20+62*(1-B.queue.length/B.loadMax));
+  if(L.bar.style.width!==pct+'%')L.bar.style.width=pct+'%';if(L.txt.textContent!=='Preparing the graphics\u2026')L.txt.textContent='Preparing the graphics\u2026';
+  B.held=true;return;
+ }
+ if(B.held){B.held=false;L.t0=performance.now();L.frames=0;L.ready=-1;}
+ return c.apply(this,arguments);
+})(loadTickV91);
+prewarmShadersV56=(c=>function(){if(!BOOT_V127.ready)return;return c.apply(this,arguments);})(prewarmShadersV56);
+/* ---------- yarımçıq qalan başlanğıc: növbəti dəfə yüngül qrafika ---------- */
+beginV42=(c=>async function(){
+ const B=BOOT_V127;if(!flowV42.started)B.g.mark('play');B.playT=0;B.playing=true;
+ const r=await c.apply(this,arguments);if(!flowV42.started){B.playing=false;B.g.mark('');}return r;
+})(beginV42);
+tick=(c=>function(){
+ const B=BOOT_V127;
+ // Yükləmə ekranının arxasında əvvəl şeyderlər bitir: simulyasiya dayanır, prosessor bölünmür.
+ if(loadV91.active&&flowV42.started&&B.queue.length){B.waits=(B.waits||0)+1;requestAnimationFrame(tick);clock.getDelta();safeV127('loadTick',loadTickV91);return;}
+ const r=c.apply(this,arguments);
+ if(B.playing&&flowV42.started&&!loadV91.active){B.playT+=1/30;if(B.playT>8){B.playing=false;B.g.mark('');
+  if(B.g.crashed){B.g.crashed=false;showEvent('\u{1F5A5}\uFE0F Graphics set to Low after a problem last time \u00B7 change it in the pause menu',4200);}}}
+ return r;
+})(tick);
+if(BOOT_V127.g.weak&&gfxV53.mode==='auto')safeV127('weak',()=>{gfxV80.autoLevel='low';applyLevelV80('low');setRatioV53(Math.min(devicePixelRatio||1,.92));});
+/* ---------- telefon qrafikanı geri alanda ---------- */
+renderer.domElement.addEventListener('webglcontextlost',e=>{
+ e.preventDefault();const B=BOOT_V127;B.lost=true;
+ safeV127('lostSave',()=>{if(flowV42.started&&!gameOver){if(!flowV42.paused)setPausedV42(true,'The phone paused the 3D graphics. Restoring\u2026');saveGameV42();}});
+ clearTimeout(B.lostTimer);B.lostTimer=setTimeout(()=>{if(B.lost){B.g.done=false;B.g.fail('lost','context');}},7000);
+});
+renderer.domElement.addEventListener('webglcontextrestored',()=>{const B=BOOT_V127;B.lost=false;clearTimeout(B.lostTimer);pumpLaterV127();if(!flowV42.started)setTimeout(()=>safeV127('backdropL',backdropV120),60);});
+
+/* ============================================================
+   V127 · HİSS: oyunçunun hər hərəkəti cavab alır (game-feel və UI skillərinin yoxlama siyahısı ilə).
+   • silkələnmə: hər kadrda təsadüfi sıçrayış əvəzinə sönən yumşaq dalğa, FPS-dən asılı deyil;
+   • telefon vibrasiyası: zərbə, ağac yıxılması, alınan zədə, bitən dərs;
+   • zədə istiqaməti: hücumun gəldiyi tərəfdə qırmızı qövs;
+   • pauza menyusunda COMFORT: vibrasiya, silkələnmə gücü, parıltı gücü.
+   ============================================================ */
+const COMFORT_V127={vib:1,shake:1,flash:1};
+safeV127('comfortLoad',()=>{
+ let d=null;try{d=JSON.parse(localStorage.getItem('wv_comfort_v127')||'null');}catch(e){}
+ if(!d&&matchMedia('(prefers-reduced-motion: reduce)').matches)d={vib:1,shake:0,flash:0};
+ if(d)for(const k in COMFORT_V127)if(Number.isFinite(d[k]))COMFORT_V127[k]=d[k];
+});
+const feelV127={t:0,last:0,buzzAt:0,buzz:0,arc:null,arcs:0,hp:0};
+function shakeFeelV127(){
+ const F=feelV127,now=performance.now(),dt=Math.min(.1,Math.max(0,(now-F.last)/1000));F.last=now;F.t+=dt;
+ const t=F.t,k=shake*COMFORT_V127.shake;
+ camPitch.position.x=(.32*Math.sin(t*71)+.18*Math.sin(t*113+1.3))*k;
+ camPitch.position.y=(.32*Math.sin(t*83+.7)+.18*Math.sin(t*127+2.1))*k;
+ camPitch.rotation.z=(.32*Math.sin(t*59+2.4)+.18*Math.sin(t*97))*k*.35;
+ shake*=Math.pow(FEEL.shakeDecay,dt*(LOW_POWER?30:60));
+}
+function buzzV127(p,gap=70){
+ const F=feelV127,now=performance.now();if(!COMFORT_V127.vib||!navigator.vibrate||now-F.buzzAt<gap)return;
+ F.buzzAt=now;F.buzz++;try{navigator.vibrate(p);}catch(e){}
+}
+doHit=(c=>function(){const p0=pause;const r=c.apply(this,arguments);if(pause>0&&pause>=p0)safeV127('buzzHit',()=>buzzV127(12));return r;})(doHit);
+fellTree=(c=>function(){const r=c.apply(this,arguments);safeV127('buzzFell',()=>{feelV127.buzzAt=0;buzzV127(34);});return r;})(fellTree);
+popV119=(c=>function(){const r=c.apply(this,arguments);safeV127('buzzStep',()=>buzzV127([16,55,30]));return r;})(popV119);
+/* ---------- üslub ---------- */
+safeV127('css',()=>{const st=document.createElement('style');st.textContent=
+ '#arc127{position:fixed;left:50%;top:50%;width:0;height:0;z-index:12;pointer-events:none;opacity:0}'+
+ '#arc127 svg{position:absolute;left:-60px;top:calc(-1*min(34vh,34vw) - 24px);width:120px;height:40px;overflow:visible}'+
+ '@media (orientation:portrait) and (max-width:560px){#chap124{left:62px;right:62px;width:auto;transform:translateY(-10px)}#chap124.in124{transform:none}#chap124 small{letter-spacing:.16em;font-size:11px}#chap124 b{font-size:clamp(20px,6.4vw,30px)}}'+   // portretdə yan düymələrin üstünə düşmür
+ '#comfort127{width:100%;box-sizing:border-box;margin:10px 0 2px;text-align:left}#comfort127 .t{font:800 10px system-ui;letter-spacing:1.5px;color:#D9C9A8;margin-bottom:5px}'+
+ '#comfort127 .s{display:flex!important;gap:5px;width:100%}#comfort127 .s button{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:6px 4px!important;border-radius:9px;border:1px solid rgba(255,214,160,.35);background:rgba(255,214,160,.1);color:#FFE7BD;font:700 11px system-ui!important;line-height:1.3;white-space:normal!important}'+
+ '#comfort127 .s button b{display:block;font-weight:900;color:#fff3da}';document.head.appendChild(st);});
+/* ---------- zədə istiqaməti ---------- */
+const BITER_V127=/bite|attack|claw|charge|pounce|wolf|bear|leap|swing|spine|roll|badger|drake|raptor|puma|lynx|spider|talon|peck|guardian|ostrich|dinosaur|stampede|spear|salamander|swarm/i;
+function attackerV127(){
+ const p=camHolder.position;let best=null,bd=1e9;
+ const see=(o,limit,bias)=>{const q=o&&o.root&&o.root.position;if(!q||o.hp<=0)return;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<limit&&d+bias<bd){bd=d+bias;best=q;}};
+ for(const e of enemies)see(e,16,0);for(const a of animals)see(a,12,2);return best;
+}
+function hurtArcV127(q){
+ const F=feelV127,p=camHolder.position;
+ if(!F.arc){const el=document.createElement('div');el.id='arc127';el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 120 40"><path d="M4 36 Q60 -14 116 36 Q60 12 4 36Z" fill="#FF4A30" stroke="#2a0805" stroke-width="3"/></svg>';document.body.appendChild(el);F.arc=el;}
+ const th=-(Math.atan2(-(q.x-p.x),-(q.z-p.z))-yaw);F.th=th;F.arcs++;
+ F.arc.style.transform='rotate('+th.toFixed(3)+'rad)';if(F.arcAn)F.arcAn.cancel();
+ F.arcAn=F.arc.animate([{opacity:.95},{opacity:.9,offset:.4},{opacity:0}],{duration:1100,easing:'ease-out'});
+}
+hurtPlayer=(c=>function(amount,cause){
+ const h0=playerHealth,r=c.apply(this,arguments),lost=h0-playerHealth;
+ if(lost>0)safeV127('hurt',()=>{buzzV127(lost>=8?55:24,240);if(BITER_V127.test(cause||'')){const q=attackerV127();if(q)hurtArcV127(q);}});
+ return r;
+})(hurtPlayer);
+/* ---------- parıltı gücü: hər kadrda çəkilişdən əvvəl hədd qoyulur ---------- */
+renderer.render=(c=>function(){
+ if(!COMFORT_V127.flash){if(flashLight.intensity>.35)flashLight.intensity=.35;const g=skyMat.uniforms.boltGlowV60;if(g&&g.value>.12)g.value=.12;}
+ return c.apply(this,arguments);
+})(renderer.render);
+/* ---------- pauza menyusu: COMFORT ---------- */
+function comfortUiV127(){
+ let box=document.getElementById('comfort127');const C=COMFORT_V127;
+ if(!box){const at=document.getElementById('gfx80');if(!at)return;
+  box=document.createElement('div');box.id='comfort127';box.innerHTML='<div class="t">COMFORT</div><div class="s"><button type="button" data-c="vib"></button><button type="button" data-c="shake"></button><button type="button" data-c="flash"></button></div>';
+  at.insertAdjacentElement('afterend',box);
+  box.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c]');if(!b)return;e.stopPropagation();const k=b.dataset.c;
+   C[k]=k==='shake'?(C.shake===1?.5:C.shake?0:1):C[k]?0:1;try{localStorage.setItem('wv_comfort_v127',JSON.stringify(C));}catch(_){}
+   if(k==='vib'&&C.vib){feelV127.buzzAt=0;buzzV127(30);}comfortUiV127();});}
+ const T={vib:['Vibration',C.vib?'On':'Off'],shake:['Camera shake',C.shake===1?'Full':C.shake?'Half':'Off'],flash:['Lightning flash',C.flash?'Full':'Soft']};
+ for(const b of box.querySelectorAll('[data-c]')){const [n,v]=T[b.dataset.c];b.innerHTML=n+'<b>'+v+'</b>';}
+}
+setPausedV42=(c=>function(v){const r=c.apply(this,arguments);if(v)safeV127('comfortUi',comfortUiV127);return r;})(setPausedV42);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v127={state:()=>{const B=BOOT_V127;return {errs:[...errOnceV127],ready:B.ready,queue:B.queue.length,slices:B.slices,worst:Math.round(B.worst),done:B.done,skipped:B.skipped,readyMs:Math.round(B.readyAt-B.t0),stage:B.g.stage,weak:B.g.weak,crashed:B.g.crashed,lost:B.lost,programs:renderer.info.programs.length,level:gfxV80.level,buzz:feelV127.buzz,arcs:feelV127.arcs,th:feelV127.th,waits:B.waits||0};},arc:(x,z)=>hurtArcV127({x,z}),comfort:COMFORT_V127};
+/* /V127 */
+
 
 
 
@@ -35882,10 +36143,8 @@ applyAxeTier();
 updateMeatHud();
 applyWeapon();
 updateTrapHud();
-updateCampaignProgress();
-initializeV42();
-renderWorldV43();
-tick();
+// V127: ağır son addımlar ayrı-ayrı işləyir, telefon aralarda nəfəs alır.
+bootStepsV127([()=>{bootTerrainV127=false;updateCampaignProgress();},()=>initializeV42(),()=>bootRunV127()]);
 
 addEventListener('resize', ()=>{
   camera.aspect = innerWidth/innerHeight;
