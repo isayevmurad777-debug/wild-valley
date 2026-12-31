@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V127</title>
+<title>Wild Valley — Survival · V128</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -1059,13 +1059,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V127</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V128</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V127</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V128</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -12139,7 +12139,7 @@ function renderGuideV42(){
  updateCompactV42();
  const i=flowV42.step,s=STEPS_V42[i],title=document.getElementById('guideTitle42');if(!title)return;
  const guide=document.getElementById('guide42');guide.style.display=guideVisibleV42()?'block':'none';
- let detail='';if(i===0)detail=' · '+Math.min(6,Math.floor(flowV42.distance))+'/6 m';if(i===1)detail=' · '+Math.min(12,woodCollected)+"/12 wood";if(i===6)detail=' · '+Math.min(6,reedCollected)+'/6';
+ let detail='';if(i===0)detail=' · '+stepOneTextV128();if(i===1)detail=' · '+Math.min(12,woodCollected)+"/12 wood";if(i===6)detail=' · '+Math.min(6,reedCollected)+'/6';
  if(s){title.textContent=s.title+detail;document.getElementById('guideText42').textContent=s.why;document.getElementById('guideWay42').textContent=s.hint();}
  else{const stage=CAMPAIGN_STAGES[campaignStageIndex()];title.textContent="Day "+campaignDay()+' · '+stage.valley;document.getElementById('guideText42').textContent=stage.task;document.getElementById('guideWay42').textContent=!flowV42.strongHome?"Next: build a strong house with 36 stone.":flowV42.eventsSurvived<1?"Next: survive your first major weather event.":"Keep your camp ready. New valleys unlock with time and skills.";}
  const controls={swing:1,housebtn:2,housechip:2,firebtn:3,bowbtn:1,meatbtn:3,meatchip:3,buildbtn:9,placebtn:9,rmbtn:9,axechip:9,trapchip:9,settingsbtn:9,rodchip:9,meteorchip:9,meteorbtn:9,lightningchip:9};
@@ -12152,7 +12152,7 @@ function updateFlowV42(dt){
 
  if(isNight()&&flowV42.step>=4&&ownShelterV42()&&nearestFireDist()<8&&fires.some(f=>f.fuel>0))flowV42.nightShelter+=dt;
  if(dayT>.65&&flowV42.step>=4&&!flowV42.nightWarned){flowV42.nightWarned=true;showEvent("🌙 Night approaching · return to shelter and add wood to your fire.",6500);}
- const done=[flowV42.distance>=6,flowV42.treesFelled>=1&&woodCollected>=12,!!starterV42||!!playerHomeV36,firesLit>=1&&fires.some(f=>roofCoversV36(f.x,f.g.position.y+.4,f.z)),flowV42.firstNightSeen&&flowV42.nightShelter>=6,nightsSurvived>=1,reedCollected>=6,flowV42.bowKills>=1,flowV42.cookedEver>=1];
+ const done=[stepOneV128(),flowV42.treesFelled>=1&&woodCollected>=12,!!starterV42||!!playerHomeV36,firesLit>=1&&fires.some(f=>roofCoversV36(f.x,f.g.position.y+.4,f.z)),flowV42.firstNightSeen&&flowV42.nightShelter>=6,nightsSurvived>=1,reedCollected>=6,flowV42.bowKills>=1,flowV42.cookedEver>=1];
  if(flowV42.step<9&&done[flowV42.step]){flowV42.step++;flowV42.saveDue=1.1;flowV42.uiCd=0;showEvent("✓ Completed! "+(STEPS_V42[flowV42.step]?.title||"Your first camp and hunting lessons are complete."),3200);if(flowV42.step===9)updateCampaignProgress();}
  if(flowV42.step>=9&&campaignStageIndex()!==campaignStageSeen&&!journeying)updateCampaignProgress();
  flowV42.uiCd-=dt;if(flowV42.uiCd<=0){flowV42.uiCd=.25;renderGuideV42();}
@@ -30031,7 +30031,7 @@ renderGuideV42=(c=>function(){
   let detail='';
   if(!full){
    const s=STEPS_V42[i];
-   if(i===0)detail=Math.min(6,Math.floor(flowV42.distance))+'/6 m';else if(i===1)detail=Math.min(12,woodCollected)+'/12';else if(i===6)detail=Math.min(6,reedCollected)+'/6';
+   if(i===0)detail=stepOneTextV128();else if(i===1)detail=Math.min(12,woodCollected)+'/12';else if(i===6)detail=Math.min(6,reedCollected)+'/6';
    if(s&&title.textContent!==s.title)title.textContent=s.title;
   }
   if(guideV95.prog.textContent!==detail)guideV95.prog.textContent=detail;
@@ -30357,7 +30357,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V127'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V128'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30399,7 +30399,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V127 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V128 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -36110,6 +36110,520 @@ function comfortUiV127(){
 setPausedV42=(c=>function(v){const r=c.apply(this,arguments);if(v)safeV127('comfortUi',comfortUiV127);return r;})(setPausedV42);
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v127={state:()=>{const B=BOOT_V127;return {errs:[...errOnceV127],ready:B.ready,queue:B.queue.length,slices:B.slices,worst:Math.round(B.worst),done:B.done,skipped:B.skipped,readyMs:Math.round(B.readyAt-B.t0),stage:B.g.stage,weak:B.g.weak,crashed:B.g.crashed,lost:B.lost,programs:renderer.info.programs.length,level:gfxV80.level,buzz:feelV127.buzz,arcs:feelV127.arcs,th:feelV127.th,waits:B.waits||0};},arc:(x,z)=>hurtArcV127({x,z}),comfort:COMFORT_V127};
 /* /V127 */
+
+/* ============================================================
+   V128 — HEKAYƏ: "BURADA KİMSƏ VAR". HENRY SAĞDIR.
+   Sual (ilk dəqiqələrdən): Henry-yə nə olub? Cavab (final): o heç vaxt getməyib, mayakları hər gecə o yandırır.
+   1) Qəza yeri: başlanğıcda yıxılmış təyyarə, içində çanta və Henry-nin 9 sözlük son mesajı ("Do not come.").
+   2) Beş iz: ayaq izləri (birinci səhər) → isti kül → sönüb-yanan mayak → səhranın cavabı (seçimə görə) → təzə mürəkkəb.
+   3) Hər səhifənin öz kiçik səhnəsi və fəslə uyğun hədiyyəsi.
+   4) Ortada bir seçim: sahə radiosu (kömək çağır / sirri saxla). Sonradan iki dəfə xatırlanır: izdə və Henry-nin sözündə.
+   5) Son düşərgə: səhifənin altında təzə mürəkkəblə "Now turn around." — və Henry arxandadır. Qısa söhbət.
+   Bütün obyektlər bir çəkilişlik birləşmiş torlardır, işıq mənbəyi əlavə olunmur, şeyderlər əvvəlcədən hazırlanır.
+   ============================================================ */
+const errOnceV128=new Set();
+function safeV128(name,fn){try{return fn();}catch(e){if(!errOnceV128.has(name)){errOnceV128.add(name);console.warn('V128 '+name,e);try{logErrV98('V128 '+name,e);}catch(_){}}}}
+const TALE_V128={pre:false,wreck:null,wreckObj:null,seen:{},tr:null,cd:0,radio:'',met:false,camp:null,campObj:null,dark:-1,lamp:null,t:0,last:-1,warm:[],step0:false};
+const TALK_V128={el:null,on:false,lines:null,i:0,end:null,at:0,target:null,frame:0};
+
+/* ---------- 1) Mətn ---------- */
+const TEXT_V128={
+ crash:'Nine words. The last anyone ever heard of your grandfather: \u201CSixty days. Then the pass opens. Do not come.\u201D You have carried them all your life. You came anyway.',
+ traces:{
+  prints:['\u{1F463}','Boot prints','Boot prints circle your camp and walk away. They are fresh, and they are not yours.'],
+  ashes:['\u{1F525}','Warm ashes','The ashes are still warm. You did not light this fire.'],
+  lamp:['\u{1F3F0}','The tower lamp','The tower lamp goes out. Then it burns again. Somebody is up there.'],
+  crate:['\u{1F4E6}','A supply crate','An engine passes high above, and a crate comes down under an orange parachute. Now they know where to look. That night every tower stays dark.'],
+  gift:['\u{1F3F9}','A gift','A bundle tied with red cloth. The note says: \u201CGood. Let it stay ours.\u201D There is no name on it.'],
+  letter:['\u270D\uFE0F','Fresh ink','\u201CNot long now. You are doing better than I did.\u201D The ink is still wet.']},
+ radio:'Under the page lies a field radio. The battery is new. One call, and the whole world learns about this valley.',
+ called:'A voice answers through the static: \u201CSay again? Where are you?\u201D You tell them. Then the line goes dead.',
+ quiet:'You take the battery out and bury it. The valley goes on not existing.',
+ henry:[
+  ['','An old man stands there with a lantern. He is smiling.'],
+  ['HENRY','I told you not to come.'],
+  ['HENRY','Thirty years I have lit those lamps, every night. Then one morning there was smoke from your fire, and somebody to light them for.'],
+  ['HENRY','I walked around your camp in the dark, but I stayed away. If I had helped you, you would have leaned on me. This valley breaks whoever leans.']],
+ byRadio:{
+  call:['HENRY','You called them. I heard the engine too, so I put out every lamp and they flew on. They may come back one day. Then the two of us will have to be clever.'],
+  quiet:['HENRY','You found my radio, and you kept quiet. That night I knew the valley was safe with you.'],
+  '':['HENRY','Nobody outside knows about this place. Let us keep it that way.']},
+ before:['HENRY','The pass opens on day 60. Go home, or stay. Whatever you choose, I will keep a lamp lit for you.'],
+ after:['HENRY','The pass is open. Go home, or stay. Whatever you choose, I will keep a lamp lit for you.']};
+// Səhifənin tapıldığı yer və Henry-nin çantasındakı hədiyyə.
+const SCENE_V128=[
+ ['beside a blunt axe',{wood:8}],['beside a mended bow',{reed:10}],['under a snapped pine',{stone:5,wood:4}],['in a broken ice dome',{wood:10}],
+ ['beside a spear in the mud',{reed:12}],['on a post full of claw marks',{wood:12}],['beside a wrecked raft',{cooked:3}],['by a rope and iron stakes',{stone:8}],
+ ['under a mammoth tusk',{cooked:3,wood:4}],['beside a torn pack',{reed:12}],['in a giant footprint',{stone:6,reed:6}],['behind a hunting screen',{cooked:3,reed:6}],
+ ['beside an old sled',{wood:14}],['beside a stone model of a tower',{stone:10}],['at his last camp',{cooked:4,wood:12}]];
+safeV128('text',()=>{
+ const P=STORY_PAGES_V124,add=(i,a,b)=>{if(!P[i][2].includes(a))throw new Error('page '+(i+1));P[i][2]=P[i][2].replace(a,b);};
+ add(5,'I did not sleep.','I did not sleep. I lit a lamp on top of the tower, so the dark would have an edge.');
+ add(10,'They would empty it in a year.','They would empty it in a year. I sent one message home. I will not send another.');
+ add(13,'I have built ten towers so the next lost soul can find the way.','I have built ten towers and put a lamp on each, so the next lost soul can find the way.');
+ P[14][2]+='\n\nBelow it, in fresh ink: \u201CNow turn around.\u201D';
+ STEPS_V42[0].title='1 \u00B7 Walk to your plane';STEPS_V42[0].why='Your flight bag is still in the wreck.';
+ ICONS_V42.plane='<path d="M12 3c.9 0 1.4 1.4 1.4 3v3.2l7.1 4.3v1.8l-7.1-2.1v4l2.1 1.7V20L12 19l-3.5 1v-1.1l2.1-1.7v-4l-7.1 2.1v-1.8l7.1-4.3V6c0-1.6.5-3 1.4-3z"/>';
+ LABEL_ICON_V119.PLANE='plane';
+});
+
+/* ---------- 2) Modellər: hər səhnə bir tor, rənglər təpələrdə ---------- */
+const STORY_MAT_V128=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+const HENRY_MAT_V128=STORY_MAT_V128.clone();HENRY_MAT_V128.emissive.setHex(0x2E1D10);   // fənərin istisi: gecə üzü görünsün
+const GEO_V128={
+ box:(x,y,z)=>new THREE.BoxGeometry(x,y,z),cyl:(a,b,h,n=8)=>new THREE.CylinderGeometry(a,b,h,n),
+ rock:r=>new THREE.DodecahedronGeometry(r,0),cone:(r,h,n=8)=>new THREE.ConeGeometry(r,h,n),ball:(r)=>new THREE.IcosahedronGeometry(r,1)};
+// hissə: [həndəsə, rəng, [x,y,z], [rx,ry,rz]?, [sx,sy,sz]?]
+function bakeV128(parts){
+ const pos=[],nor=[],col=[],m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),c=new THREE.Color();
+ for(const [g0,color,p,r,s] of parts){
+  const g=g0.index?g0.toNonIndexed():g0;if(g!==g0)g0.dispose();
+  m.compose(new THREE.Vector3(...p),q.setFromEuler(e.set(...(r||[0,0,0]))),new THREE.Vector3(...(s||[1,1,1])));
+  g.applyMatrix4(m);g.computeVertexNormals();c.setHex(color);
+  const a=g.attributes.position.array,n=g.attributes.normal.array;
+  for(let i=0;i<a.length;i++){pos.push(a[i]);nor.push(n[i]);}
+  for(let i=0;i<a.length/3;i++)col.push(c.r,c.g,c.b);
+  g.dispose();
+ }
+ const out=new THREE.BufferGeometry();
+ out.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));out.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));out.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ return out;
+}
+function meshV128(parts,mat){const m=new THREE.Mesh(bakeV128(parts),mat||STORY_MAT_V128);m.castShadow=!LOW_POWER;m.receiveShadow=!LOW_POWER;return m;}
+// Səhnəyə qoşulan obyekt şeyderi hazır olanda görünür: oyun arası donma olmur.
+function stageV128(root){
+ const seen=new Set();root.visible=false;scene.add(root);
+ root.traverse(o=>{const m=o.material;if(m&&!seen.has(m.uuid)){seen.add(m.uuid);BOOT_V127.queue.push({sc:scene,cam:camera,o});}});
+ pumpLaterV127();TALE_V128.warm.push(root);return root;
+}
+function unstageV128(root){
+ if(!root)return;scene.remove(root);const W=TALE_V128.warm,i=W.indexOf(root);if(i>=0)W.splice(i,1);
+ if(root.userData.fireG){releaseCampFireV35(root.userData.fireG);root.userData.fireG=null;}
+ root.traverse(o=>{if(o.isMesh&&(o.material===STORY_MAT_V128||o.material===HENRY_MAT_V128))o.geometry.dispose();if(o.userData.ownMat)o.material.dispose();});
+}
+const C_V128={cream:0xE6DDC6,red:0xC8362B,iron:0x4A4D52,dark:0x2B2C2F,wood:0x7A5533,pale:0xB48C5A,leather:0x7D5230,rope:0xC9B48A,stone:0x8D8A80,ice:0xBFDDEA,bone:0xE7DDC4,mud:0x4A3B2A,paper:0xF0E4C4,cloth:0xB59A6A,glass:0x3C5561,orange:0xE8792B};
+function smokeV128(root,x,y,z,n=4){
+ const list=[];for(let i=0;i<n;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:campPuffTexV35,color:0x6f7476,transparent:true,opacity:0,depthWrite:false}));s.userData.ownMat=true;s.userData.at=[x,y,z];root.add(s);list.push(s);}
+ root.userData.smoke=(root.userData.smoke||[]).concat(list);
+}
+function smokeTickV128(root,k=1){
+ const L=root.userData.smoke;if(!L)return;
+ for(let i=0;i<L.length;i++){const s=L[i],a=s.userData.at,life=(elapsed*.13+i/L.length)%1;s.position.set(a[0]+Math.sin(life*4+i)*life*.7,a[1]+life*4.6,a[2]+life*.9);s.scale.setScalar(.5+life*2.1);s.material.opacity=Math.sin(life*Math.PI)*.34*k;}
+}
+function wreckV128(){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,root=new THREE.Group(),body=meshV128([
+  [G.cyl(.78,.72,2.5,10),C.cream,[0,.86,.35],[H,0,0]],[G.cyl(.72,.24,2.9,10),C.cream,[0,.98,-2.3],[H,0,0]],
+  [G.cyl(.62,.79,.7,10),C.red,[0,.82,1.92],[H,0,0]],[G.cyl(.3,.6,.3,10),C.iron,[0,.8,2.4],[H,0,0]],[G.cone(.2,.42,8),C.red,[0,.8,2.72],[H,0,0]],
+  [G.box(.17,1.15,.07),C.dark,[.16,1.3,2.6],[.35,0,-.3]],[G.box(.17,1,.07),C.dark,[-.2,.36,2.72],[-.9,0,-.45]],
+  [G.box(1.02,.52,1.15),C.glass,[0,1.6,.42],[-.1,0,0]],[G.box(1.1,.09,1.05),C.cream,[0,1.9,.3],[-.06,0,0]],
+  [G.box(4.1,.13,1.25),C.cream,[-2.3,1.42,.4],[0,.1,.13]],[G.box(.75,.15,1.27),C.red,[-4.05,1.19,.58],[0,.1,.13]],
+  [G.box(1.15,.13,1.2),C.cream,[1.1,1.82,.36],[0,-.06,.2]],[G.box(.1,.1,1.1),C.dark,[1.68,1.94,.36],[0,.1,.3]],
+  [G.box(3,.12,1.2),C.cream,[3.7,.24,-1.1],[.05,.8,.09]],[G.box(.7,.14,1.22),C.red,[4.7,.32,-2.05],[.05,.8,.09]],
+  [G.box(.1,1.25,.85),C.red,[0,1.75,-3.45],[-.32,0,0]],[G.box(2.1,.09,.62),C.cream,[0,1.12,-3.4],[0,0,.05]],
+  [G.cyl(.27,.27,.16,10),C.dark,[-.75,.28,1.3],[0,0,1.2]],[G.box(.07,.75,.07),C.iron,[-.6,.55,1.25],[0,0,-.5]],[G.cyl(.27,.27,.16,10),C.dark,[1.9,.14,2.5],[0,0,.1]],
+  [G.box(.8,.06,.16),C.red,[-.79,.98,-.2],[0,H,0]],[G.box(.8,.06,.16),C.red,[.79,.98,-.2],[0,H,0]],
+  [G.box(.52,.36,.24),C.leather,[1.35,.2,1.05],[0,.5,0]],[G.box(.56,.07,.26),C.red,[1.35,.3,1.05],[0,.5,0]],[G.box(.24,.02,.17),C.paper,[1.35,.4,1.05],[.1,.2,0]],
+  [G.box(.4,.5,.03),C.iron,[2.3,.12,.2],[1.3,.4,.2]],[G.box(.5,.03,.3),C.cream,[-1.9,.05,2.4],[.1,.7,.1]]]);
+ body.rotation.set(.045,0,.13);root.add(body);smokeV128(root,0,1.5,1.9,LOW_POWER?3:5);
+ return root;
+}
+// Səhifə səhnələri: daş qalağının yanındakı əşyalar.
+function propV128(i){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,P=[];const add=(...a)=>P.push(a);
+ if(i===0){add(G.cyl(.36,.42,.5,9),C.wood,[1.3,.25,.5]);add(G.cyl(.35,.35,.02,9),C.pale,[1.3,.51,.5]);add(G.cyl(.028,.032,.85,6),C.pale,[1.52,.86,.5],[0,0,-.55]);add(G.box(.26,.16,.05),C.iron,[1.3,.56,.5],[0,0,-.55]);}
+ else if(i===1){for(const s of [-1,1])add(G.cyl(.022,.03,.72,6),C.wood,[1.25+.1,.68+s*.32,.5],[0,0,s*.32]);add(G.cyl(.006,.006,1.32,4),C.cream,[1.46,.68,.5]);for(let k=0;k<5;k++)add(G.cyl(.012,.012,.8,4),C.pale,[.95+k*.05,.06+k%2*.03,1],[0,k*.12,H]);add(G.cyl(.05,.06,1.1,6),C.wood,[1.15,.55,.42]);}
+ else if(i===2){add(G.cyl(.24,.32,1.1,8),C.wood,[1.5,.55,.4]);for(let k=0;k<5;k++)add(G.cone(.07,.4+k%3*.15,4),C.pale,[1.5+Math.cos(k*1.25)*.14,1.25,.4+Math.sin(k*1.25)*.14]);add(G.cyl(.15,.24,3.2,8),C.wood,[2.6,.25,1.7],[H,0,-.75]);}
+ else if(i===3){for(let k=0;k<7;k++){const a=k*.42-.5;add(G.box(.5,.36,.32),C.ice,[1.7+Math.cos(a)*1.05,.18,.5+Math.sin(a)*1.05],[0,-a+H,0]);if(k>1&&k<6)add(G.box(.48,.34,.3),C.ice,[1.7+Math.cos(a+.2)*.94,.52,.5+Math.sin(a+.2)*.94],[.12,-a-.2+H,0]);}}
+ else if(i===4){add(G.cyl(.025,.03,2,6),C.wood,[1.3,.9,.4],[.2,0,.3]);add(G.cone(.07,.26,5),C.iron,[1.02,1.94,.6],[.2,0,.3]);add(G.box(.3,.03,.28),C.red,[1.12,1.55,.52],[.2,0,.3]);add(G.cyl(.55,.6,.04,10),C.mud,[1.4,.05,.3]);for(let k=0;k<4;k++)add(G.ball(.13),C.mud,[1+k*.2,.07,1.05-Math.abs(k-1.5)*.08]);}
+ else if(i===5){add(G.cyl(.13,.17,1.9,7),C.wood,[1.3,.95,.4]);for(let k=0;k<4;k++)add(G.box(.03,.62,.03),C.pale,[1.22+k*.05,1.1-k*.07,.56],[0,0,.3]);add(G.cyl(.04,.05,.6,5),C.dark,[1.3,2.05,.5],[.5,0,0]);add(G.cyl(.09,.07,.2,6),C.dark,[1.3,2.32,.65],[.5,0,0]);}
+ else if(i===6){for(let k=0;k<4;k++)add(G.cyl(.13,.13,1.9-k%2*.5,7),C.wood,[1.1+k*.29,.14+(k===3?.12:0),.7],[H,0,k*.07]);add(G.box(1.2,.05,.06),C.rope,[1.5,.29,.3]);add(G.box(1.1,.05,.06),C.rope,[1.45,.29,1.1]);add(G.cyl(.03,.03,1.4,5),C.pale,[2.3,.3,1.1],[1,0,.5]);add(G.box(.2,.4,.03),C.pale,[2.62,.62,1.5],[1,0,.5]);}
+ else if(i===7){for(let k=0;k<3;k++){add(G.cyl(.03,.02,.8,5),C.iron,[1.1+k*.35,.36,.4+k*.12],[0,0,.25]);add(G.box(.12,.04,.04),C.iron,[1+k*.35,.74,.4+k*.12]);}for(let k=0;k<3;k++)add(new THREE.TorusGeometry(.26-k*.03,.04,5,12),C.rope,[1.7,.06+k*.07,1.1],[H,0,k]);add(G.box(.05,.5,.05),C.pale,[2.2,.3,.6],[0,0,.7]);add(G.box(.4,.05,.05),C.iron,[2.36,.5,.6],[0,0,.7]);}
+ else if(i===8){for(let k=0;k<9;k++){const a=k*.27;add(G.cyl(.15-k*.014,.165-k*.014,.42,7),C.bone,[1.4+Math.sin(a)*1.15,.15+(1-Math.cos(a))*1.15,.4+k*.05],[0,0,a-H]);}add(G.rock(.35),C.bone,[1.25,.2,.45],null,[1.1,.7,1]);}
+ else if(i===9){add(G.box(.5,.62,.3),C.leather,[1.3,.3,.5],[.3,.4,.2]);add(G.box(.52,.08,.32),C.red,[1.3,.5,.52],[.3,.4,.2]);add(G.box(.3,.02,.42),C.cloth,[1.8,.04,.9],[0,.4,0]);add(G.box(.2,.03,1.5),0x4B3A2A,[1.7,.12,-.4],[.12,.7,0]);add(G.box(.05,.04,1.7),C.cream,[1.7,.13,-.4],[.12,.7,0]);}
+ else if(i===10){add(G.cyl(.62,.7,.05,11),C.mud,[1.7,.05,.6]);for(let k=-1;k<2;k++)add(G.cone(.24,1.05,5),C.mud,[1.7+k*.62,.05,1.6-Math.abs(k)*.18],[H,0,-k*.42],[1,1,.16]);add(G.box(.46,.32,.2),0x4C5A3C,[.95,.17,.75],[0,.4,0]);add(G.cyl(.012,.012,1,4),C.iron,[.8,.75,.7],[0,0,.15]);add(G.box(.12,.12,.02),C.dark,[.98,.22,.87],[0,.4,0]);add(G.ball(.03),0x6CFF7A,[1.12,.28,.8]);}
+ else if(i===11){for(let k=0;k<7;k++)add(G.box(.2,1.05+k%3*.16,.05),k%2?C.cloth:C.pale,[.8+k*.22,.55,.7],[.08,0,(k%2?.07:-.06)]);add(G.box(1.6,.05,.07),C.rope,[1.45,.65,.66]);add(G.cyl(.22,.25,.4,8),C.wood,[1.4,.2,1.3]);}
+ else if(i===12){for(const s of [-.32,.32]){add(G.box(.06,.07,1.9),C.wood,[1.5+s,.12,.6]);add(G.box(.06,.07,.4),C.wood,[1.5+s,.26,1.66],[-.75,0,0]);}for(let k=0;k<5;k++)add(G.box(.76,.05,.16),C.pale,[1.5,.24,-.15+k*.34]);for(const s of [-1,1])for(let k=0;k<3;k++)add(G.cyl(.02,.035,.5,5),C.bone,[1.5+s*(.16+k*.12),.55+k*.2,.1],[0,0,-s*(.5+k*.25)]);}
+ else if(i===13){for(let k=0;k<7;k++)add(G.cyl(.3-k*.012,.31-k*.012,.17,8),k%2?C.stone:0x9C988C,[1.4,.09+k*.17,.5],[0,k*.4,0]);add(G.cyl(.4,.34,.12,8),C.stone,[1.4,1.31,.5]);add(G.cone(.34,.42,8),C.red,[1.4,1.75,.5]);for(let k=0;k<4;k++)add(G.cyl(.025,.025,.22,4),C.wood,[1.4+Math.cos(k*H)*.22,1.45,.5+Math.sin(k*H)*.22]);}
+ return P.length?meshV128(P):null;
+}
+function campV128(){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,root=new THREE.Group();
+ root.add(meshV128([[G.cone(1.7,2.1,4),C.cloth,[-2.3,1.02,-.6],[0,.5,0]],[G.cone(.55,1.35,3),C.dark,[-1.42,.66,-.05],[0,.95,0]],[G.box(.3,.3,.02),C.red,[-2.3,2.2,-.6],[0,.4,0]],
+  [G.cyl(.19,.21,1.5,8),C.wood,[1.35,.2,-.75],[0,.5,H]],[G.box(.5,.42,.34),C.leather,[-.6,.21,-1.5],[0,.3,0]],[G.box(.54,.08,.36),C.red,[-.6,.38,-1.5],[0,.3,0]],
+  ...[0,1,2,3,4].map(k=>[G.cyl(.07,.07,.8,6),k%2?C.wood:C.pale,[-.9+k*.15,.08+(k%2)*.13,1.6],[H,0,0]])]));
+ const f=new THREE.Group();f.position.set(.4,0,0);makeCampFireV35(f);root.add(f);root.userData.fireG=f;
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.5,.24,26,10,1,true),new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));
+ beam.position.set(.4,13,0);beam.userData.ownMat=true;root.add(beam);root.userData.beam=beam;
+ return root;
+}
+function henryV128(){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,skin=0xD8A27C,coat=0x55624A,coat2=0x465240,hair=0xE4E0D6,root=new THREE.Group();
+ root.add(meshV128([
+  [G.box(.17,.2,.34),C.dark,[-.12,.1,.04]],[G.box(.17,.2,.34),C.dark,[.12,.1,.04]],[G.cyl(.1,.085,.55,7),0x5A4C3A,[-.12,.45,0]],[G.cyl(.1,.085,.55,7),0x5A4C3A,[.12,.45,0]],
+  [G.cyl(.25,.37,.72,9),coat,[0,.82,0]],[G.cyl(.24,.26,.42,9),coat,[0,1.28,0]],[G.cyl(.275,.29,.08,9),C.leather,[0,1.1,0]],[G.box(.1,.1,.04),0xCBA85A,[0,1.1,.32]],
+  [G.box(.03,.78,.03),coat2,[0,.95,.31],[-.11,0,0]],[G.box(.56,.15,.27),coat,[0,1.44,0]],
+  [G.cyl(.08,.075,.6,7),coat2,[-.33,1.17,.02],[.1,0,-.13]],[G.box(.1,.12,.1),skin,[-.37,.84,.05]],
+  [G.cyl(.08,.075,.34,7),coat2,[.33,1.3,.05],[-.35,0,.1]],[G.cyl(.075,.065,.34,7),coat2,[.35,1.14,.24],[-1.35,0,0]],[G.box(.1,.1,.11),skin,[.35,1.18,.45]],
+  [G.cyl(.16,.2,.13,9),C.red,[0,1.53,0]],[G.box(.11,.34,.04),C.red,[-.1,1.35,.23],[-.08,0,.1]],
+  [G.cyl(.012,.012,.1,4),C.iron,[.35,1.1,.48]],[G.cyl(.09,.09,.03,8),C.iron,[.35,1.04,.48]],[G.cyl(.09,.1,.03,8),C.iron,[.35,.8,.48]],...[0,1,2,3].map(k=>[G.box(.015,.22,.015),C.iron,[.35+Math.cos(k*H+.8)*.08,.92,.48+Math.sin(k*H+.8)*.08]])],HENRY_MAT_V128));
+ const flame=new THREE.Mesh(new THREE.CylinderGeometry(.05,.055,.16,7),campEmberV35);flame.position.set(.35,.91,.48);root.add(flame);
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:campPuffTexV35,color:0xFFB347,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));glow.position.set(.35,.92,.5);glow.scale.setScalar(.95);glow.userData.ownMat=true;root.add(glow);
+ const head=new THREE.Group();head.position.set(0,1.58,0);
+ head.add(meshV128([
+  [G.box(.25,.3,.25),skin,[0,.17,0]],[G.box(.055,.09,.07),0xC98F6A,[0,.16,.15]],[G.box(.035,.03,.02),C.dark,[-.06,.215,.127]],[G.box(.035,.03,.02),C.dark,[.06,.215,.127]],
+  [G.box(.085,.025,.03),hair,[-.063,.255,.13],[0,0,.16]],[G.box(.085,.025,.03),hair,[.063,.255,.13],[0,0,-.16]],
+  [G.box(.27,.13,.14),hair,[0,.06,.09]],[G.cone(.115,.24,7),hair,[0,-.07,.11],[Math.PI-.15,0,0]],[G.box(.17,.035,.05),hair,[0,.115,.15]],[G.box(.29,.17,.17),hair,[0,.2,-.075]],
+  [G.cyl(.31,.33,.035,12),C.leather,[0,.32,0]],[G.cyl(.15,.18,.17,10),C.leather,[0,.41,0]],[G.cyl(.183,.187,.045,10),C.red,[0,.355,0]]],HENRY_MAT_V128));
+ root.add(head);root.userData.head=head;root.userData.glow=glow;return root;
+}
+function traceObjV128(k,x,z){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,root=new THREE.Group(),y0=terrainHeightAt(x,z);
+ if(k==='prints'){
+  const P=[];for(let i=0;i<14;i++){const a=-1.25+i*.24,r=3.1,px=Math.cos(a)*r-2.2+(i%2?.13:-.13)*Math.cos(a),pz=Math.sin(a)*r+(i%2?.13:-.13)*Math.sin(a),h=terrainHeightAt(x+px,z+pz)-y0+.03;
+   P.push([G.box(.2,.03,.28),C.mud,[px,h,pz],[0,-a,0]],[G.box(.16,.03,.13),C.mud,[px,h,pz],[0,-a,0]]);const bx=Math.sin(a)*.27,bz=-Math.cos(a)*.27;P[P.length-1][2]=[px+bx,h,pz+bz];}
+  root.add(meshV128(P));
+ }else if(k==='ashes'){
+  const P=[];for(let i=0;i<8;i++)P.push([G.rock(.16),C.stone,[Math.cos(i*.785)*.55,.08,Math.sin(i*.785)*.55]]);
+  P.push([G.cyl(.46,.5,.05,10),0x3A3835,[0,.05,0]],[G.cyl(.05,.05,.5,5),C.dark,[.05,.1,.02],[H,.4,0]],[G.cyl(.05,.05,.42,5),C.dark,[-.08,.12,-.05],[H,1.7,0]],[G.cyl(.19,.21,1.2,8),C.wood,[1.35,.19,.2],[H,0,.3]],[G.cyl(.05,.045,.1,8),C.iron,[.95,.07,.85]]);root.add(meshV128(P));
+  const em=new THREE.Mesh(new THREE.BoxGeometry(.16,.04,.12),campEmberV35);em.position.set(.02,.1,.02);em.rotation.y=.5;root.add(em);smokeV128(root,0,.15,0,3);
+ }else if(k==='crate'){
+  root.add(meshV128([[G.box(1.05,.85,.8),C.pale,[0,.44,0],[0,.35,.05]],...[-1,1].map(s=>[G.box(1.1,.08,.84),C.wood,[0,.44+s*.34,0],[0,.35,.05]]),[G.box(.1,.9,.84),C.iron,[.03,.45,0],[0,.35,.05]],
+   [G.cone(2,.5,9),C.orange,[2.4,.22,-1.2],[.08,.2,-.06]],[G.cone(1.1,.42,7),C.cream,[2.9,.38,-1.3],[.15,.9,.1]],...[0,1,2].map(i=>[G.cyl(.012,.012,1.9,4),C.cream,[1.1,.55,-.35-i*.18],[.25*i,0,1.35]])]));
+ }else{
+  const L=k==='letter',P=[[G.rock(.5),C.stone,[0,.2,0],null,[1.35,.55,1.1]]];
+  if(L)P.push([G.box(.34,.02,.25),C.paper,[0,.49,0],[0,.4,0]],[G.box(.46,.015,.36),C.red,[0,.475,0],[0,.15,0]],[G.rock(.06),C.stone,[.1,.53,.05]],[G.cyl(.025,.03,.09,6),C.dark,[-.24,.52,.06]],[G.cyl(.006,.006,.26,4),C.cream,[-.22,.63,.06],[.2,0,.35]]);
+  else{for(let i=0;i<7;i++)P.push([G.cyl(.013,.013,.95,4),C.pale,[-.09+i*.03,.52+(i%3)*.03,0],[H,0,(i-3)*.03]],[G.box(.05,.004,.12),C.red,[-.09+i*.03,.53+(i%3)*.03,-.42]]);P.push([G.box(.3,.13,.2),C.red,[0,.545,.05]],[G.box(.3,.2,.24),C.leather,[.42,.4,.1],[0,.3,.1]]);}
+  root.add(meshV128(P));
+ }
+ root.position.set(x,y0,z);return root;
+}
+
+/* ---------- 3) Yer seçimi və köməkçilər ---------- */
+spotOkV124=(c=>function(x,z){                                   // səhnə qamış kolunun və ya ağacın içinə düşməsin
+ if(!c.apply(this,arguments)||treeGapV128(x,z)<1.8)return false;
+ for(const r of reeds)if(Math.abs(r.x-x)<2.6&&Math.abs(r.z-z)<2.6)return false;
+ return true;
+})(spotOkV124);
+function dryV128(x,z){return spotOkV124(x,z)&&!roofCoversV36(x,terrainHeightAt(x,z)+.4,z);}
+function treeGapV128(x,z){let d=99;for(const t of trees)d=Math.min(d,Math.hypot(t.x-x,t.z-z));return d;}
+function sightV128(ax,az,bx,bz){                                 // iki nöqtə arasında ən yaxın ağacın xəttdən məsafəsi
+ const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz;let d=99;
+ for(const t of trees){const u=((t.x-ax)*dx+(t.z-az)*dz)/L;if(u<.05||u>1)continue;d=Math.min(d,Math.hypot(ax+dx*u-t.x,az+dz*u-t.z));}return d;
+}
+function pickWreckV128(){
+ let best=null;const p=camHolder.position,ox=typeof CINE_V120!=='undefined'&&CINE_V120.on?CINE_V120.x0:p.x,oz=typeof CINE_V120!=='undefined'&&CINE_V120.on?CINE_V120.z0:p.z,y0=typeof CINE_V120!=='undefined'&&CINE_V120.on?CINE_V120.yaw0:yaw;
+ for(const deg of [14,-14,24,-24,34,-34,46,-46,60,-60,80,-80])for(const r of [12,14,10.5,16.5]){
+  const a=deg*Math.PI/180-y0,x=ox+Math.sin(a)*r,z=oz-Math.cos(a)*r;if(!dryV128(x,z)||!spotOkV124(x+2,z)||!spotOkV124(x-2,z))continue;
+  const gap=treeGapV128(x,z);if(gap<2.8)continue;
+  const s=Math.min(gap,4.5)*.5+Math.min(sightV128(ox,oz,x,z),2)*1.6-Math.abs(deg)*(innerWidth>innerHeight?.03:.075)-Math.abs(r-12)*.08;if(!best||s>best.s)best={x:+x.toFixed(2),z:+z.toFixed(2),s,ry:+(Math.atan2(ox-x,oz-z)+.95).toFixed(3)};}
+ return best&&{x:best.x,z:best.z,ry:best.ry};
+}
+function setWreckV128(w){
+ const S=TALE_V128;S.wreck=w;const r=wreckV128();r.position.set(w.x,terrainHeightAt(w.x,w.z)-.05,w.z);r.rotation.y=w.ry;S.wreckObj=stageV128(r);
+}
+function giveV128(g){
+ const out=[];
+ for(const k in g){inv[k]=(inv[k]||0)+g[k];const e=document.getElementById('n-'+k);if(e)e.textContent=inv[k];out.push('+'+g[k]+' '+({wood:'wood',reed:'reeds',stone:'stone',cooked:'cooked meat'})[k]);}
+ if(typeof updateHouseHud==='function')updateHouseHud();if(typeof updateMeatHud==='function')updateMeatHud();flowV42.saveDue=1;return out.join(' \u00B7 ');
+}
+function noteV128(k){const T=TEXT_V128.traces[k];showNoteV126(T[0]+' '+T[1].toUpperCase(),T[2],8500);}
+function freeV128(){return actionAllowedV42()&&!STORY_V124.open&&!STORY_V124.cardUntil&&!NOTE_V126.until&&!(typeof CINE_V120!=='undefined'&&CINE_V120.on);}
+
+/* ---------- 4) Söhbət qutusu ---------- */
+function talkUiV128(){
+ const st=document.createElement('style');st.textContent=
+  '#page124 p{white-space:pre-line}'+
+  'body.talkon128>*:not(canvas):not(#talk128):not(#boot127):not(script):not(style){opacity:0!important;pointer-events:none!important}'+
+  '#talk128{position:fixed;inset:0;z-index:77;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;background:linear-gradient(180deg,rgba(6,9,8,0) 45%,rgba(6,9,8,.72))}#talk128[hidden]{display:none}'+
+  '#talk128 .b128{width:min(580px,100%);box-sizing:border-box;padding:14px 18px 14px;border-radius:10px;background:rgba(16,28,22,.95);border:1px solid #a88f58;color:#f3e6c4;box-shadow:0 14px 40px rgba(0,0,0,.55)}'+
+  '#talk128 small{display:block;min-height:14px;font:800 11px system-ui,sans-serif;letter-spacing:.2em;color:#f1cc85}'+
+  '#talk128 p{margin:6px 0 12px;font:17px/1.5 Georgia,serif;min-height:51px}#talk128 .n128 p{font-style:italic;color:#d8cfb2}'+
+  '#talk128 .r128{display:flex;gap:10px}#talk128 button{flex:1;min-height:48px;border-radius:9px;border:1px solid #d4b27a;background:#ddbc83;color:#18271d;font:800 14px/1.25 system-ui,sans-serif;letter-spacing:.05em;padding:8px 10px}'+
+  '#talk128 button span{display:block;margin-top:2px;font-weight:600;font-size:12px;letter-spacing:0;opacity:.85}'+
+  '@media(max-height:420px){#talk128 p{font-size:15px;min-height:45px;margin:4px 0 8px}#talk128 .b128{padding:10px 16px}}';
+ document.head.appendChild(st);
+ const el=document.createElement('div');el.id='talk128';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.innerHTML='<div class="b128"><small></small><p aria-live="polite"></p><div class="r128"></div></div>';document.body.appendChild(el);TALK_V128.el=el;
+ for(const ev of ['pointerdown','touchstart','mousedown','wheel'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+}
+// sətir: [ad, mətn] və ya [ad, mətn, [[düymə, izah, funksiya], …]]
+function talkShowV128(){
+ const T=TALK_V128,L=T.lines[T.i],b=T.el.firstChild,row=b.children[2];
+ b.classList.toggle('n128',!L[0]);b.children[0].textContent=L[0];b.children[1].textContent=L[0]?'\u201C'+L[1]+'\u201D':L[1];row.textContent='';T.at=performance.now();
+ const mk=(t,sub,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=t;if(sub){const s=document.createElement('span');s.textContent=sub;x.appendChild(s);}
+  x.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(performance.now()-T.at<350)return;fn();});row.appendChild(x);return x;};
+ if(L[2])for(const [t,sub,fn] of L[2])mk(t,sub,()=>{fn();talkNextV128();});else mk('CONTINUE','',talkNextV128);
+}
+function talkNextV128(){const T=TALK_V128;if(!T.on)return;if(++T.i<T.lines.length)return talkShowV128();
+ T.on=false;T.el.hidden=true;T.target=null;STORY_V124.open=false;document.body.classList.remove('talkon128');
+ const pp=document.getElementById('pausePanel42'),up=!!pp&&!pp.hidden&&getComputedStyle(pp).display!=='none';flowV42.paused=up;clock.getDelta();flowV42.saveDue=1;
+ const f=T.end;T.end=null;if(f)safeV128('talkEnd',f);}
+function openTalkV128(lines,end,target){
+ const T=TALK_V128;if(T.on)return;T.on=true;T.lines=lines.slice();T.i=0;T.end=end||null;T.target=target||null;STORY_V124.open=true;flowV42.paused=true;
+ safeV128('unlock',()=>{clearInputV42();if(document.pointerLockElement)document.exitPointerLock();});
+ document.body.classList.add('talkon128');T.el.hidden=false;talkShowV128();
+}
+// Söhbət vaxtı oyun dayanıb: kamera yumşaq dönür, Henry canlı qalır, səhnəni özümüz çəkirik.
+function talkFrameV128(){
+ const T=TALK_V128,now=performance.now();if(now-T.frame<30)return;const dt=Math.min(.1,(now-T.frame)/1000);T.frame=now;elapsed+=dt;
+ if(T.target){const p=camHolder.position,q=T.target;
+  const r=Math.hypot(q.x-p.x,q.z-p.z);if(r<2.8){const s=Math.min(2.8-r,dt*2.2),a=r>.05?Math.atan2(p.x-q.x,p.z-q.z):yaw,x=p.x+Math.sin(a)*s,z=p.z+Math.cos(a)*s;p.set(x,terrainHeightAt(x,z),z);playerGroundY=p.y;flowV42.previousPosition={x,z};}   // çox yaxındırsa bir addım geri
+  const dx=q.x-p.x,dz=q.z-p.z;let d=Math.atan2(-dx,-dz)-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));const k=1-Math.exp(-dt*3.6);
+  yaw+=d*k;pitch+=(Math.atan2(q.y-(p.y+1.62),Math.hypot(dx,dz))-pitch)*k;camHolder.rotation.y=yaw;camPitch.rotation.x=pitch;}
+ campTickV128(dt);renderWorldV43();
+}
+
+// Səhifə və ya söhbət açıqkən arxada pauza menyusu açılmamalıdır (V124-dən bəri 1 saniyədən çox oxuyanda açılırdı).
+pauseUiMissingV77=(c=>function(){return !STORY_V124.open&&c.apply(this,arguments);})(pauseUiMissingV77);
+// Geri / Esc: səhifəni bağlayır və ya söhbətin növbəti sətrinə keçir, oyunu arxada davam etdirmir.
+setPausedV42=(c=>function(v){
+ if(!v&&STORY_V124.open){const T=TALK_V128;if(!T.on)closePageV124();else if(!T.lines[T.i][2]&&performance.now()-T.at>=350)talkNextV128();return;}
+ return c.apply(this,arguments);
+})(setPausedV42);
+
+/* ---------- 5) Səhifələr: səhnə, hədiyyə, radio, final ---------- */
+buildMarkerV124=(c=>function(){return c.call(this,false);})(buildMarkerV124);       // çadır və ocaq ayrıca düşərgədədir
+placeMarkerV124=(c=>function(i,x,z){
+ const r=c.apply(this,arguments);
+ safeV128('scene',()=>{const o=STORY_V124.obj;if(!o)return;const m=propV128(i);if(m)o.root.add(m);scene.remove(o.root);stageV128(o.root);if(i===STORY_N_V124-1)setCampV128({x:x+Math.cos(o.root.rotation.y)*4.6,z:z+Math.sin(o.root.rotation.y)*4.6});});
+ return r;
+})(placeMarkerV124);
+dropMarkerV124=(c=>function(){const o=STORY_V124.obj;if(o){const W=TALE_V128.warm,i=W.indexOf(o.root);if(i>=0)W.splice(i,1);}return c.apply(this,arguments);})(dropMarkerV124);
+collectV124=function(){
+ const S=STORY_V124,i=S.obj.ch,mx=S.obj.x,mz=S.obj.z;S.found[i]=true;S.collected++;dropMarkerV124();S.spot=null;S.pin.hidden=true;
+ const gift='Henry\u2019s satchel: '+(safeV128('gift',()=>giveV128(SCENE_V128[i][1]))||'');
+ safeV124('snd',()=>{if(typeof sPick==='function')sPick(660);});
+ const b=document.getElementById('book57');if(b){b.classList.add('new57');setTimeout(()=>b.classList.remove('new57'),4000);}
+ if(i===STORY_N_V124-1)safeV128('behind',()=>behindV128(mx,mz));
+ openPageV124(i,gift);
+};
+openPageV124=(c=>function(i){
+ const r=c.apply(this,arguments);TALE_V128.last=i;
+ safeV128('where',()=>{if(SCENE_V128[i])STORY_V124.page.firstChild.children[2].textContent='Day '+STORY_PAGES_V124[i][0]+' \u00B7 '+SCENE_V128[i][0];});
+ return r;
+})(openPageV124);
+closePageV124=(c=>function(){
+ const was=STORY_V124.open,i=TALE_V128.last,r=c.apply(this,arguments);if(!was)return r;TALE_V128.last=-1;
+ if(i===10&&!TALE_V128.radio)safeV128('radio',radioV128);
+ else if(i===STORY_N_V124-1&&!TALE_V128.met)safeV128('henry',meetV128);
+ return r;
+})(closePageV124);
+function radioV128(){
+ const S=TALE_V128,set=v=>()=>{S.radio=v;S.cd=20;flowV42.saveDue=1;TALK_V128.lines.push(['',v==='call'?TEXT_V128.called:TEXT_V128.quiet]);};
+ openTalkV128([['',TEXT_V128.radio,[['CALL FOR HELP','Supplies may come. So may people.',set('call')],['KEEP THE SECRET','Nobody comes. Nobody ever learns.',set('quiet')]]]]);
+}
+function setCampV128(c){
+ const S=TALE_V128;if(S.campObj)unstageV128(S.campObj.root);S.camp=c;const root=campV128();root.position.set(c.x,terrainHeightAt(c.x,c.z),c.z);
+ S.campObj={root,henry:null};stageV128(root);if(Number.isFinite(c.hx))putHenryV128();
+}
+function putHenryV128(){
+ const O=TALE_V128.campObj,c=TALE_V128.camp;if(!O||O.henry)return;const h=henryV128(),R=O.root.position;h.position.set(c.hx-R.x,terrainHeightAt(c.hx,c.hz)-R.y,c.hz-R.z);O.root.add(h);O.henry=h;
+ const p=camHolder.position;h.rotation.y=Math.atan2(p.x-c.hx,p.z-c.hz);
+ h.traverse(o=>{if(o.material)BOOT_V127.queue.push({sc:scene,cam:camera,o});});pumpLaterV127();
+}
+// Səhifə oxunarkən Henry oyunçunun arxasında dayanır.
+function behindV128(mx,mz){
+ const S=TALE_V128,p=camHolder.position;if(!S.campObj)setCampV128({x:mx+4,z:mz+1});
+ const back=Math.atan2(p.x-mx,p.z-mz);let at=null;
+ for(const d of [0,.4,-.4,.8,-.8,1.2,-1.2,1.7,-1.7]){const x=p.x+Math.sin(back+d)*3.3,z=p.z+Math.cos(back+d)*3.3;if(!onWaterAt(x,z)&&Math.abs(terrainHeightAt(x,z)-p.y)<1.2&&treeGapV128(x,z)>1.4&&Math.hypot(x-S.camp.x,z-S.camp.z)>1.5){at={x,z};break;}}
+ if(!at)at={x:S.camp.x+1.2,z:S.camp.z+1.6};
+ S.camp.hx=+at.x.toFixed(2);S.camp.hz=+at.z.toFixed(2);putHenryV128();
+}
+function meetV128(){
+ const S=TALE_V128,c=S.camp;if(!c||!Number.isFinite(c.hx))return;
+ const L=TEXT_V128,lines=[...L.henry,L.byRadio[S.radio]||L.byRadio[''],nightsSurvived>=60?L.after:L.before];
+ openTalkV128(lines,()=>{S.met=true;endingsV128();showEvent('\u{1F3EE} You found Henry',3600);},{x:c.hx,y:terrainHeightAt(c.hx,c.hz)+(innerWidth>innerHeight?.72:1),z:c.hz});
+}
+function campTickV128(dt){
+ const O=TALE_V128.campObj;if(!O||!O.root.visible)return;const p=camHolder.position,d=Math.hypot(O.root.position.x-p.x,O.root.position.z-p.z);if(d>140)return;
+ if(O.root.userData.fireG)animateCampFireV35({g:O.root.userData.fireG},dt,1);
+ const b=O.root.userData.beam;b.visible=!TALE_V128.met&&!STORY_V124.obj;b.material.opacity=.14+Math.sin(elapsed*2)*.05;
+ const h=O.henry;if(!h)return;const wx=O.root.position.x+h.position.x,wz=O.root.position.z+h.position.z;
+ let a=Math.atan2(p.x-wx,p.z-wz)-h.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>.9)h.rotation.y+=a*Math.min(1,dt*1.4);
+ const H=h.userData.head;H.rotation.y+=(THREE.MathUtils.clamp(a,-.8,.8)-H.rotation.y)*Math.min(1,dt*3);H.rotation.x=Math.sin(elapsed*.9)*.035;h.scale.y=1+Math.sin(elapsed*1.7)*.006;
+ h.userData.glow.material.opacity=.62+Math.sin(elapsed*9)*.08+Math.sin(elapsed*21)*.05;
+}
+
+/* ---------- 6) İzlər ---------- */
+function nearCampV128(){                                       // "düşərgənin ətrafında" yazısı yalnız düşərgənin yanında doğrudur
+ let h=starterV42;const H=playerHomeV36;if(!h&&H)h=Number.isFinite(H.x)?H:H.roots&&H.roots[0];
+ return !!h&&Math.hypot(h.x-camHolder.position.x,h.z-camHolder.position.z)<26;
+}
+const TRACE_V128=[
+ ['prints',()=>flowV42.step>=6&&flowV42.step!==8&&nearCampV128()],['ashes',ch=>flowV42.step>=9&&ch>=2],['lamp',ch=>flowV42.step>=9&&ch>=3&&isNight()],
+ ['drop',ch=>ch>=11&&!!TALE_V128.radio],['letter',ch=>ch>=13&&nightsSurvived<56]];
+function traceSpotV128(k){
+ const p=camHolder.position,o=STORY_V124.obj;let a=Math.PI+yaw,r=22;                       // oyunçunun baxdığı istiqamət: sin(a),cos(a)
+ if(k==='prints')r=8.5;else if(o){const d=Math.hypot(o.x-p.x,o.z-p.z);if(d>30){a=Math.atan2(o.x-p.x,o.z-p.z);r=Math.min(26,d*.5);}}
+ for(const rr of [r,r*1.25,r*.8])for(const d of [0,.25,-.25,.5,-.5,.8,-.8,1.2,-1.2]){const x=p.x+Math.sin(a+d)*rr,z=p.z+Math.cos(a+d)*rr;if(dryV128(x,z)&&treeGapV128(x,z)>(k==='crate'?2.8:1.8)&&(k!=='prints'||!starterV42||Math.hypot(x-starterV42.x,z-starterV42.z)>3))return {x:+x.toFixed(2),z:+z.toFixed(2)};}
+ return null;
+}
+function traceSeenV128(k){const S=TALE_V128;S.seen[k]=true;S.cd=45;flowV42.saveDue=1;const b=document.getElementById('book57');if(b){b.classList.add('new57');setTimeout(()=>b.classList.remove('new57'),4000);}noteV128(k);}
+function tracesTickV128(ch){
+ const S=TALE_V128,p=camHolder.position;
+ if(S.tr){
+  const T=S.tr,d=Math.hypot(T.x-p.x,T.z-p.z);
+  if(T.done){if(d>38){unstageV128(T.root);S.tr=null;}else if(!S.lamp&&!S.seen.lamp&&!S.met&&S.cd<=0&&freeV128()&&TRACE_V128[2][1](ch))lampStartV128();return;}
+  if(d>62){unstageV128(T.root);S.tr=null;S.cd=3;return;}                              // oyunçu keçib gedib: yolunda yenidən qoyulur
+  const dx=T.x-p.x,dz=T.z-p.z,facing=(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)/(d||1);
+  if((d<3||(d<7.5&&facing>.72))&&freeV128()&&!battleV99.on&&flowV42.sinceDamage>3&&T.root.visible){
+   T.done=true;traceSeenV128(T.kind);
+   if(T.kind==='crate'){S.dark=nightsSurvived;const g=giveV128({cooked:4,wood:12,stone:5});showEvent('\u{1F4E6} '+g,3600);}
+   else if(T.kind==='gift'){const g=giveV128({reed:14,cooked:2});showEvent('\u{1F3F9} '+g,3600);}
+   else if(T.kind==='letter')showEvent('\u{1F356} '+giveV128({cooked:2}),3000);
+  }
+  return;
+ }
+ if(S.met||S.cd>0||!freeV128())return;
+ for(const [k0,ok] of TRACE_V128){
+  const k=k0==='drop'?(S.radio==='call'?'crate':'gift'):k0;
+  if(S.seen[k]||!ok(ch))continue;
+  if(k==='lamp'){if(!S.lamp)lampStartV128();if(S.lamp)return;continue;}
+  const s=traceSpotV128(k);if(!s){S.cd=4;return;}
+  const root=traceObjV128(k,s.x,s.z);S.tr={kind:k,x:s.x,z:s.z,root,done:false};stageV128(root);return;
+ }
+}
+const lampVecV128=new THREE.Vector3(),lampPosV128=new THREE.Vector3(),lampSizeV128=new THREE.Vector3();
+function beaconSeenV128(t){                                   // mayakın önündə hündür ağac varsa görünmür
+ const p=camHolder.position,dx=t.x-p.x,dz=t.z-p.z,L=dx*dx+dz*dz,y0=p.y+1.6,y1=t.fire.position.y;
+ for(const q of trees){const u=((q.x-p.x)*dx+(q.z-p.z)*dz)/L;if(u<=0||u>=1)continue;
+  if(Math.hypot(p.x+dx*u-q.x,p.z+dz*u-q.z)<3.2&&y0+(y1-y0)*u<terrainHeightAt(q.x,q.z)+9)return false;}
+ for(let u=.1;u<1;u+=.1)if(terrainHeightAt(p.x+dx*u,p.z+dz*u)>y0+(y1-y0)*u-.5)return false;
+ return true;
+}
+function lampStartV128(){
+ const S=TALE_V128;camera.updateWorldMatrix(true,false);
+ for(const t of towersV117.list){
+  if(!t.fire||!t.fire.visible||t.off||t.dist<38||t.dist>240)continue;
+  const v=lampVecV128.copy(t.fire.position).project(camera);if(v.z>-1&&v.z<1&&Math.abs(v.x)<.7&&Math.abs(v.y)<.8&&beaconSeenV128(t)){S.lamp={t,at:elapsed};return;}
+ }
+}
+function lampOffV128(){const L=TALE_V128.lamp;if(!L)return false;const s=elapsed-L.at;return (s>1.4&&s<3.4)||(s>4&&s<4.6);}
+renderer.render=(c=>function(){
+ const S=TALE_V128,off=[];let big=null;
+ if(S.lamp&&L_visV128(S.lamp.t)){if(lampOffV128())off.push(S.lamp.t.fire);else{big=S.lamp.t.fire;lampPosV128.copy(big.position);lampSizeV128.copy(big.scale);                      // işıq damın içindədir: hadisə anında kameraya tərəf çıxarılır
+   const p=camHolder.position,dx=p.x-big.position.x,dz=p.z-big.position.z,d=Math.hypot(dx,dz)||1;big.position.x+=dx/d*6.5;big.position.z+=dz/d*6.5;big.scale.setScalar(Math.max(8,S.lamp.t.dist*.1));}}
+ if(S.dark>=0&&S.dark===nightsSurvived&&S.radio==='call'&&isNight())for(const t of towersV117.list)if(L_visV128(t))off.push(t.fire);
+ for(const f of off)f.visible=false;
+ try{return c.apply(this,arguments);}finally{for(const f of off)f.visible=true;if(big){big.position.copy(lampPosV128);big.scale.copy(lampSizeV128);}}
+})(renderer.render);
+function L_visV128(t){return !!(t&&t.fire&&t.fire.visible);}
+
+/* ---------- 7) Hər kadr ---------- */
+function stepOneV128(){const S=TALE_V128;return flowV42.distance>=6&&(S.pre||!S.wreck||flowV42.distance>=45);}
+function stepOneTextV128(){const S=TALE_V128;if(S.pre||!S.wreck)return Math.min(6,Math.floor(flowV42.distance))+'/6 m';const p=camHolder.position;return Math.max(0,Math.round(Math.hypot(S.wreck.x-p.x,S.wreck.z-p.z)-2.6))+' m';}
+targetV119=(c=>function(){const S=TALE_V128;if(flowV42.step===0&&S.wreck&&!S.pre)return {x:S.wreck.x,z:S.wreck.z,label:'PLANE',height:2.1};return c.apply(this,arguments);})(targetV119);
+// Relyef save yükləndikdən və ya vadi dəyişəndən sonra dəyişə bilər: obyektlər yerin səthində qalsın.
+function groundV128(){
+ const S=TALE_V128,set=(o,y)=>{if(o&&Math.abs(o.position.y-y)>.02)o.position.y=y;};
+ if(S.wreckObj)set(S.wreckObj,terrainHeightAt(S.wreck.x,S.wreck.z)-.05);
+ if(S.tr)set(S.tr.root,terrainHeightAt(S.tr.x,S.tr.z));
+ const O=S.campObj,m=STORY_V124.obj;if(m)set(m.root,terrainHeightAt(m.x,m.z));
+ if(O){set(O.root,terrainHeightAt(S.camp.x,S.camp.z));if(O.henry)set(O.henry,terrainHeightAt(S.camp.hx,S.camp.hz)-O.root.position.y);}
+}
+function taleTickV128(dt){
+ const S=TALE_V128;S.cd=Math.max(0,S.cd-dt);
+ if(S.warm.length&&!BOOT_V127.queue.length){for(const r of S.warm)r.visible=true;S.warm.length=0;}
+ if(S.wreckObj&&S.wreckObj.visible){const near=Math.hypot(S.wreck.x-camHolder.position.x,S.wreck.z-camHolder.position.z)<110;if(near)smokeTickV128(S.wreckObj,nightsSurvived<1?1:0);}
+ if(S.tr&&S.tr.root.visible)smokeTickV128(S.tr.root,.6);
+ campTickV128(dt);
+ if(S.lamp){const s=elapsed-S.lamp.at;if(!S.seen.lamp&&s>5&&freeV128())traceSeenV128('lamp');if(s>7||s<0){S.lamp=null;if(!S.seen.lamp)S.cd=8;}}
+ S.t-=dt;if(S.t>0)return;S.t=.25;
+ if(journeying||flowV42.restoring||gameOver)return;
+ groundV128();
+ if(!S.wreck&&!S.pre&&flowV42.step===0&&!S.step0){S.step0=true;const w=pickWreckV128();if(w)setWreckV128(w);else S.pre=true;}
+ const p=camHolder.position;
+ if(S.wreck&&!S.pre&&freeV128()&&Math.hypot(S.wreck.x-p.x,S.wreck.z-p.z)<3.9){
+  S.pre=true;flowV42.saveDue=1;const g=giveV128({cooked:1}),el=STORY_V124.page,b=el.firstChild;TALE_V128.last=-1;
+  b.children[0].textContent='YOUR FLIGHT BAG \u00B7 DAY 1';b.children[1].textContent='His last message';b.children[2].textContent='Henry, thirty years ago';b.children[3].textContent=TEXT_V128.crash;b.children[4].textContent='In the bag: '+g;b.children[4].hidden=false;
+  el.hidden=false;STORY_V124.open=true;flowV42.paused=true;safeV128('unlock2',()=>{clearInputV42();if(document.pointerLockElement)document.exitPointerLock();});if(typeof sPick==='function')sPick(560);return;
+ }
+ const ch=chapterV124();
+ // Son səhifəni əvvəlki versiyada tapmış oyunçu: Henry düşərgədə gözləyir.
+ if(ch===STORY_N_V124-1&&STORY_V124.found[ch]&&!S.met){
+  if(!S.camp&&freeV128()){const s=pickSpotV124(ch);if(s)setCampV128({x:s.x,z:s.z,hx:s.x+1.3,hz:s.z+1.7});}
+  else if(S.camp&&!S.campObj)setCampV128(S.camp);
+  else if(S.campObj&&S.campObj.henry&&S.campObj.root.visible&&freeV128()&&flowV42.sinceDamage>1.5&&Math.hypot(S.camp.hx-p.x,S.camp.hz-p.z)<4.2)meetV128();
+ }
+ tracesTickV128(ch);
+}
+updateFlowV42=(c=>function(dt){const r=c.apply(this,arguments);safeV128('tick',()=>taleTickV128(dt));return r;})(updateFlowV42);
+tick=(c=>function(){const r=c.apply(this,arguments);if(TALK_V128.on)safeV128('talk',talkFrameV128);return r;})(tick);
+blocked=(c=>function(x,z){
+ if(c.apply(this,arguments))return true;const S=TALE_V128,p=camHolder.position;
+ if(S.wreck){const w=S.wreck,d=Math.hypot(x-w.x,z-w.z);if(d<1.35&&d<Math.hypot(p.x-w.x,p.z-w.z))return true;}
+ const h=S.camp;if(h&&S.campObj&&S.campObj.henry){const d=Math.hypot(x-h.hx,z-h.hz);if(d<1.3&&d<Math.hypot(p.x-h.hx,p.z-h.hz))return true;}
+ return false;
+})(blocked);
+
+/* ---------- 8) Tapşırıq zolağı, xülasə, kitab, final ---------- */
+taskV124=(c=>function(i){
+ if(i===STORY_N_V124-1){const S=TALE_V128;if(S.met)return nightsSurvived>=60?'The pass is open. Go home, or stay.':'You found Henry. Hold on until the pass opens on day 60.';
+  if(S.camp&&STORY_V124.found[i]){const p=camHolder.position;return 'Somebody is waiting by a fire \u00B7 '+Math.round(Math.hypot(S.camp.x-p.x,S.camp.z-p.z))+' m';}}
+ return c.apply(this,arguments);
+})(taskV124);
+function clueCountV128(){let n=0;for(const k in TEXT_V128.traces)if(TALE_V128.seen[k])n++;return n;}
+recapTextV126=(c=>function(){
+ const S=TALE_V128,t=c.apply(this,arguments),left=Math.max(0,60-nightsSurvived);
+ if(S.met)return left>0?'You found Henry. The pass opens in '+left+(left===1?' day.':' days.'):t;
+ return clueCountV128()&&flowV42.step>=9&&left>0?t+' And somebody else is here.':t;
+})(recapTextV126);
+function endingsV128(){
+ const S=TALE_V128,E=ENDINGS_V126,call=S.radio==='call';
+ if(S.met){
+  E.home='Henry walks you to the pass and stops at the last stone. \u201CThis is as far as I go.\u201D You carry his journal out under your coat. Far behind you a lamp goes out, then burns again.'+(call?' When men with maps come asking, you point them to the wrong mountains.':' You tell no one where you have been.');
+  E.stay='You let the pass close behind you. Henry moves over and makes room at the fire. \u201CThe north lamp is yours now,\u201D he says.'+(call?' One day the engine comes back. You both know what to do, and the valley goes dark until it has passed.':' That night, for the first time in thirty years, two people light the lamps.');
+ }else{
+  E.home='You walk out through the pass. You never learned who lights the tower lamps. When you look back, one of them goes out, then burns again, as if somebody waved.';
+  E.stay='You let the pass close behind you. Somewhere in this valley a lamp is burning that you did not light. Now you have time to find out who does.';
+ }
+}
+showEndingV109=(c=>function(){
+ safeV128('endings',endingsV128);const r=c.apply(this,arguments);
+ if(r)safeV128('endText',()=>{const el=endV109.el,S=TALE_V128,n=foundCountV124();if(!el)return;
+  el.querySelector('p').textContent=S.met?'You followed a thirty-year-old trail and found the man who left it. Behind you his lamps are lit. In front of you the pass is open. Henry says nothing. This choice is yours.'
+   :'You lasted the sixty days Henry spoke of, and the pass is open. You found '+n+' of '+STORY_N_V124+' pages. Somebody lights the tower lamps every night, and you still do not know who.';});
+ return r;
+})(showEndingV109);
+function cluesHtmlV128(){
+ const S=TALE_V128,n=clueCountV128();if(!n&&!S.radio&&!S.met)return '';
+ let h='<div class="h124 h126"><b>\u{1F463} SOMEBODY IS HERE</b><span>'+n+(n===1?' sign':' signs')+'</span></div>';
+ for(const k in TEXT_V128.traces)if(S.seen[k]){const T=TEXT_V128.traces[k];h+='<div class="fn126"><b>'+T[0]+' '+T[1]+'</b>'+T[2]+'</div>';}
+ if(S.radio)h+='<div class="fn126"><b>\u{1F4FB} The radio</b>'+(S.radio==='call'?'You called for help.':'You kept the secret.')+'</div>';
+ if(S.met)h+='<div class="fn126"><b>\u{1F3EE} Henry</b>He is alive. He has lit the lamps every night for thirty years.</div>';
+ return h;
+}
+openBookV57=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV128('book',()=>{const el=document.getElementById('story124');if(el)el.insertAdjacentHTML('beforeend',cluesHtmlV128());});
+ return r;
+})(openBookV57);
+
+/* ---------- 9) Save ---------- */
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);safeV128('save',()=>{const S=TALE_V128;if(d)d.storyV128={pre:S.pre,wreck:S.wreck,seen:Object.keys(S.seen).filter(k=>S.seen[k]),radio:S.radio,met:S.met,camp:S.camp,dark:S.dark};});return d;})(snapshotV42);
+restoreV42=(c=>async function(d){
+ const r=await c.apply(this,arguments);
+ safeV128('restore',()=>{
+  const S=TALE_V128,s=d&&d.storyV128,F=Number.isFinite;
+  if(S.wreckObj)unstageV128(S.wreckObj);if(S.tr)unstageV128(S.tr.root);if(S.campObj)unstageV128(S.campObj.root);
+  Object.assign(S,{pre:true,wreck:null,wreckObj:null,seen:{},tr:null,cd:12,radio:'',met:false,camp:null,campObj:null,dark:-1,lamp:null,last:-1,step0:true});
+  if(s&&typeof s==='object'){
+   S.pre=!!s.pre;if(Array.isArray(s.seen))for(const k of s.seen)if(TEXT_V128.traces[k])S.seen[k]=true;
+   if(s.radio==='call'||s.radio==='quiet')S.radio=s.radio;S.met=!!s.met;if(Number.isInteger(s.dark))S.dark=s.dark;
+   const w=s.wreck;if(w&&F(w.x)&&F(w.z))setWreckV128({x:w.x,z:w.z,ry:F(w.ry)?w.ry:0});
+   const c=s.camp;if(c&&F(c.x)&&F(c.z))setCampV128(F(c.hx)&&F(c.hz)?{x:c.x,z:c.z,hx:c.hx,hz:c.hz}:{x:c.x,z:c.z});
+  }
+  endingsV128();
+ });
+ return r;
+})(restoreV42);
+
+safeV128('ui',talkUiV128);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v128={
+ S:TALE_V128,
+ state:()=>{const S=TALE_V128,p=camHolder.position,d=o=>o?+Math.hypot(o.x-p.x,o.z-p.z).toFixed(1):null;return {errs:[...errOnceV128,...errOnceV124,...errOnceV126],pre:S.pre,wreck:d(S.wreck),seen:Object.keys(S.seen),tr:S.tr?[S.tr.kind,d(S.tr),S.tr.done,S.tr.root.visible]:null,cd:+S.cd.toFixed(1),radio:S.radio,met:S.met,camp:d(S.camp),henry:!!(S.campObj&&S.campObj.henry),dark:S.dark,lamp:!!S.lamp,talk:TALK_V128.on?TALK_V128.el.innerText:null,open:STORY_V124.open,paused:flowV42.paused,ch:chapterV124(),step:flowV42.step,night:nightsSurvived};},
+ show:(k,r=5)=>{const p=camHolder.position,x=p.x-Math.sin(yaw)*r,z=p.z-Math.cos(yaw)*r;let o;if(k==='henry'){o=henryV128();o.rotation.y=yaw;}else if(k==='camp')o=campV128();else if(k==='wreck'){o=wreckV128();o.rotation.y=yaw+.95;}else if(typeof k==='number'){o=new THREE.Group();const m=propV128(k);if(m)o.add(m);const c=buildMarkerV124();o.add(c);}else o=traceObjV128(k,x,z);o.position.set(x,terrainHeightAt(x,z),z);stageV128(o);return o;},
+ drop:o=>unstageV128(o)};
+/* /V128 */
 
 
 
