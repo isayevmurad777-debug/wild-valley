@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V130</title>
+<title>Wild Valley — Survival · V131</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -1059,13 +1059,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V130</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V131</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V130</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V131</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30357,7 +30357,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V130'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V131'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30399,7 +30399,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V130 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V131 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -37535,6 +37535,297 @@ setDifficultyV92=(c=>function(mode){const r=c.apply(this,arguments);if(mode==='p
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v130={H:HUNT_V130,spawn:k=>spawnHunterV130(k),put:(k,x,z)=>{const K=k==='jackal'?{list:[],turn:null,gap:1,age:0,made:1}:null,a=makeV130(k,x,z,K);if(K){K.list.push(a);a.idx130=0;HUNT_V130.packs.push(K);}return a;},clear:clearHuntersV130,poison:poisonV130,pool:poolV130,
  state:()=>({errs:[...errOnceV130],lull:+HUNT_V130.lull.toFixed(1),need:+HUNT_V130.need.toFixed(1),why:HUNT_V130.why,count:HUNT_V130.count,bites:HUNT_V130.bites,stolen:HUNT_V130.stolen,returned:HUNT_V130.returned,stuns:HUNT_V130.stuns,stared:HUNT_V130.stared,boosted:HUNT_V130.boosted,poison:HUNT_V130.poison.n,live:animals.filter(a=>a.hunterV130).map(a=>[a.hunterV130,a.H130.m,a.hp,+Math.hypot(a.root.position.x-camHolder.position.x,a.root.position.z-camHolder.position.z).toFixed(1)])})};
 /* /V130 */
+
+/* ============================================================
+   V131 — FIRTINA VƏ HENRY: HAVA HEKAYƏYƏ BAĞLANIR.
+   Ölçü (V130): hər gün bir hadisə, demək olar həmişə eyni saatda; evi olmayana heç nə gəlmirdi;
+   hekayənin izləri 15–45-ci günlərdə susurdu.
+   1) VAXT: hadisə hər gün başqa saatda başlayır, üfüqdən gəlməsi 36–72 s; 10-cu gündən bəzi günlər iki hadisəlidir.
+      Evi olmayan oyunçuya da hava gəlir (yağış, külək, duman, 8-ci gündən tufan, qışda qısa çovğun).
+   2) FIRTINA TAPINTISI: hadisə vaxtı çöldə vaxtı məhdud bir mükafat yaranır — ildırım daşı, küləyin atdığı yeşik,
+      buzda donmuş ov, yağış çiçəyi. Risk edən qazanır, evdə oturan təhlükəsiz qalır.
+   3) HENRY-NİN FƏNƏRİ: evdən uzaqda güclü havaya düşəndə yaxında fənərli çardaq görünür. İçi qurudur və istidir.
+   4) Zədələnmiş evi kimsə təmir edir; dağılmış evin yerində qırmızı parçalı bağlama qalır.
+   5) SEÇİM (25-ci gündən): fənər sönüb, dirəkdə qan var. Yandır, ya keç. Cavabı 4 gün sonra izdə, sonda Henry-nin sözündə.
+   ============================================================ */
+const errOnceV131=new Set();
+function safeV131(name,fn){try{return fn();}catch(e){if(!errOnceV131.has(name)){errOnceV131.add(name);console.warn('V131 '+name,e);try{logErrV98('V131 '+name,e);}catch(_){}}}}
+const STORM_V131={day:-1,start:.1,front:60,second:false,n:0,find:null,findT:0,findKind:'',ref:null,refT:0,lan:0,vis:0,mend:0,ml:-9,away:0,cloth:null,col:null,
+ choice:'',cn:-1,tr:null,ended:0,notes:[],hint:{},t:0,cd:10,got:0,missed:0,log:[],pins:null,warmed:false};
+const SEVERE_V131=new Set(['storm','megaStorm','megaLightning','hail','blizzard','tornado','megaTornado','hurricane']);
+const FIND_V131={
+ spark:{icon:'\u26A1',color:0x9FE8FF,name:'THUNDERSTONE',say:'\u26A1 Lightning hit the ground close by \u00B7 a THUNDERSTONE is glowing there. Take it before it goes cold'},
+ crate:{icon:'\u{1F4E6}',color:0xFFD08A,name:'WIND-THROWN CRATE',say:'\u{1F4E6} The wind threw a CRATE out of the sky \u00B7 reach it before the storm drags it on'},
+ ice:{icon:'\u{1F9CA}',color:0xC8F2FF,name:'FROZEN CATCH',say:'\u{1F9CA} Something froze solid out there \u00B7 a FROZEN CATCH. Take it before the snow buries it'},
+ bloom:{icon:'\u{1F33A}',color:0xFFA8D8,name:'RAIN BLOOM',say:'\u{1F33A} A RAIN BLOOM opens only while it rains \u00B7 pick it for healing herbs'}};
+
+/* ---------- 1) Mətn ---------- */
+safeV131('text',()=>{Object.assign(TEXT_V128.traces,{
+ lantern:['\u{1F3EE}','A lantern in the storm','Somebody hung a lantern here and propped a roof against the wind. The rope is freshly tied.'],
+ cups:['\u2615','Two cups','Two tin cups on the log. One has been empty for years. The other is still warm.'],
+ mended:['\u{1F9F0}','A mended wall','New planks, straight nails, a strip of red cloth on the corner post. You did not do this.'],
+ bundle:['\u{1F381}','A red bundle','Wood, reeds and stone, tied with red cloth, where your house stood. The note says: \u201CStart again. I did.\u201D'],
+ broken:['\u{1FA78}','The broken lantern','The lantern was out, and there was blood on the pole. One boot had dragged a line through the mud, toward the hills.'],
+ crutch:['\u{1FA7C}','A crutch','A crutch leans on the stone, not needed any more. The note says: \u201CI saw your light. I had forgotten what that is like.\u201D'],
+ drag:['\u{1F463}','Half a footprint','One boot print, then a long scrape, then one boot print. Somebody climbed to the lamps alone. It took all night.']});});
+const SAY_V131={
+ broken:'The lantern is out and its glass is broken. There is blood on the pole. One boot has dragged a line through the mud, toward the hills.',
+ lit:'It burns. For a long time nothing happens. Then, far up on the slope, another light answers: once, twice.',
+ dark:'You walk on. That night the towers stay dark.',
+ henryLit:['HENRY','That storm in the middle of it all, I fell from the north ladder and broke my leg. I lay there looking for one light in the whole valley. Then you lit one.'],
+ henryDark:['HENRY','That storm in the middle of it all, I fell from the north ladder and broke my leg. I saw you stop at my lantern, and I saw you walk on. Three nights without lamps. The only three in thirty years.']};
+openTalkV128=(c=>function(lines,end,target){
+ const H=TEXT_V128.henry,i=Array.isArray(lines)?lines.indexOf(H[3]):-1;
+ if(i>=0)safeV131('henry',()=>{const S=STORM_V131;lines=lines.slice();
+  if(S.vis||S.mend){const did=S.vis&&S.mend?'I hung a lantern when the sky turned bad, and I mended a wall while you were away.':S.vis?'I hung a lantern when the sky turned bad.':'I mended a wall while you were away.';
+   lines[i]=['HENRY',did+' Nothing more. If I had shown myself, you would have leaned on me. This valley breaks whoever leans.'];}
+  if(S.choice)lines.splice(i,0,S.choice==='lit'?SAY_V131.henryLit:SAY_V131.henryDark);});
+ return c.call(this,lines,end,target);
+})(openTalkV128);
+
+/* ---------- 2) Modellər ---------- */
+const BEAM_V131={geo:null,mats:{}};
+function beamV131(color,h=22){
+ if(!BEAM_V131.geo)BEAM_V131.geo=new THREE.CylinderGeometry(.42,.2,1,9,1,true);
+ const M=BEAM_V131.mats,m=M[color]||(M[color]=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.24,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));
+ const b=new THREE.Mesh(BEAM_V131.geo,m);b.scale.y=h;b.position.y=h/2;b.castShadow=false;return b;
+}
+function glowV131(color){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:campPuffTexV35,color,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));s.userData.ownMat=true;s.scale.setScalar(1.7);return s;}
+function findObjV131(k){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,root=new THREE.Group(),P=[];
+ if(k==='spark'){for(let i=0;i<7;i++){const a=i*.9;P.push([G.rock(.2+i%3*.05),0x2E3338,[Math.cos(a)*.75,.06,Math.sin(a)*.75]]);}P.push([G.cyl(.7,.8,.05,10),0x1C1A18,[0,.03,0]]);for(const [x,h,z,r] of [[0,.95,0,0],[.2,.6,.08,.4],[-.18,.68,-.08,-.35],[.02,.5,.24,.2]])P.push([G.cone(.13,h,5),0xA8ECFF,[x,h/2,z],[0,r,-r]]);}
+ else if(k==='crate')P.push([G.box(1.05,.85,.8),C.pale,[0,.38,0],[.12,.4,.2]],...[-1,1].map(s=>[G.box(1.1,.08,.84),C.wood,[-s*.07,.38+s*.33,0],[.12,.4,.2]]),[G.box(.1,.9,.84),C.iron,[.03,.39,0],[.12,.4,.2]],[G.box(.9,.05,.16),C.wood,[1,.06,.5],[0,.7,.1]],[G.box(.7,.05,.14),C.pale,[-.95,.05,-.3],[0,-.5,0]]);
+ else if(k==='ice')P.push([G.box(1,.66,.66),0xBFE6F4,[0,.33,0],[0,.3,0]],[G.box(.62,.5,.5),0xDDF6FF,[.45,.25,.5],[0,.9,.1]],[G.box(.62,.16,.2),0xD98A4A,[0,.7,.02],[.1,.5,.06]],[G.cone(.14,.24,4),0xD98A4A,[-.36,.7,.2],[0,.5,H]],[G.box(.05,.05,.05),C.dark,[.24,.74,-.02]]);
+ else{P.push([G.cyl(.04,.06,.9,6),0x4E8A3C,[0,.45,0],[0,0,.08]]);for(let i=0;i<6;i++){const a=i*1.047;P.push([G.ball(.2),i%2?0xFF86C4:0xFFB6DC,[Math.cos(a)*.25,.98,Math.sin(a)*.25],[0,-a,.5],[1.25,.4,.8]]);}P.push([G.ball(.13),0xFFE27A,[0,1.05,0]]);for(let i=0;i<4;i++){const a=i*H+.4;P.push([G.ball(.24),0x5E9E48,[Math.cos(a)*.3,.12,Math.sin(a)*.3],[0,-a,.3],[1.3,.2,.6]]);}}
+ root.add(meshV128(P));root.add(beamV131(FIND_V131[k].color));const g=glowV131(FIND_V131[k].color);g.position.y=.7;g.scale.setScalar(2.2);root.add(g);root.userData.glow=g;return root;
+}
+const LAMP_V131={x:1.95,y:2.72,z:1.9};
+function leantoV131(lit){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,P=[],root=new THREE.Group(),L=LAMP_V131;
+ for(const s of [-1,1]){P.push([G.cyl(.08,.1,2.55,6),C.wood,[s*1.62,1.27,1.3]],[G.cyl(.08,.1,1.6,6),C.wood,[s*1.62,.8,-1.3]]);}
+ for(let i=0;i<7;i++){const z=-1.52+i*.52;P.push([G.box(3.9,.09,.5),i%2?C.wood:C.pale,[(i%3-1)*.06,2.06+z*.37,z],[-.355,0,(i%2?.012:-.012)]]);}
+ for(let i=0;i<5;i++)P.push([G.box(3.34,.26,.08),i%2?C.pale:C.wood,[0,.2+i*.28,-1.36]]);
+ for(let i=0;i<4;i++)P.push([G.box(.08,.26,2.55),i%2?C.wood:C.pale,[-1.66,.2+i*.29,0]]);
+ P.push([G.cyl(.2,.22,2.3,8),C.wood,[.1,.22,-.85],[0,0,H]],[G.cyl(.05,.045,.11,8),C.iron,[-.35,.49,-.85]],[G.cyl(.05,.045,.11,8),C.iron,[-.12,.49,-.8]],[G.box(.9,.03,.5),C.red,[.75,.44,-.85],[.1,.1,0]],[G.cyl(.018,.018,1.1,4),C.rope,[1.62,2.1,1.38],[.2,0,.3]],
+  [G.cyl(.07,.09,3.3,6),C.wood,[L.x,1.65,1.45]],[G.box(.07,.07,.62),C.wood,[L.x,3.15,1.7]],[G.cyl(.01,.01,.24,4),C.rope,[L.x,3.02,L.z]],[G.cyl(.13,.16,.05,8),C.iron,[L.x,L.y+.19,L.z]],[G.cyl(.15,.15,.05,8),C.iron,[L.x,L.y-.17,L.z]],...[0,1,2,3].map(k=>[G.box(.02,.34,.02),C.iron,[L.x+Math.cos(k*H+.8)*.12,L.y,L.z+Math.sin(k*H+.8)*.12]]));
+ if(!lit){P.push([G.box(.16,.3,.02),0x7A1E18,[L.x-.02,1.35,1.55]],[G.box(.1,.16,.02),0x7A1E18,[L.x+.02,1.02,1.555]]);for(let i=0;i<9;i++)P.push([G.box(.16,.03,.5),C.mud,[L.x+.3+i*.34,.03,2+i*.3],[0,.85,0]]);for(let i=0;i<5;i++)P.push([G.box(.2,.03,.28),C.mud,[L.x+.1+i*.66,.035,2.6+i*.56],[0,.85,0]]);P.push([G.box(.09,.02,.07),C.glass,[L.x+.2,.03,L.z]],[G.box(.06,.02,.08),C.glass,[L.x-.15,.03,L.z+.2]]);}
+ root.add(meshV128(P));
+ if(lit){const f=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,.24,7),campEmberV35);f.position.set(L.x,L.y,L.z);root.add(f);const g=glowV131(0xFFB347);g.position.set(L.x,L.y,L.z);root.add(g);root.userData.glow=g;}
+ return root;
+}
+function propV131(k){
+ const G=GEO_V128,C=C_V128,H=Math.PI/2,P=[],root=new THREE.Group();
+ if(k==='cloth')P.push([G.cyl(.07,.09,1.5,6),C.pale,[0,.75,0]],[G.box(.3,.14,.2),C.red,[0,1.25,0],[0,.4,0]],[G.box(.1,.5,.03),C.red,[.12,1,.1],[.15,0,.2]],[G.box(.2,1.5,.06),C.pale,[.45,.7,-.05],[0,.1,.28]],[G.box(.2,1.3,.06),C.wood,[.68,.6,0],[0,-.1,.34]],[G.cyl(.02,.025,.42,5),C.wood,[-.4,.05,.25],[H,0,.6]],[G.box(.2,.08,.08),C.iron,[-.52,.07,.42],[0,.6,0]]);
+ else if(k==='bundle'){for(let i=0;i<6;i++)P.push([G.cyl(.09,.09,1.3,7),i%2?C.wood:C.pale,[(i%3-1)*.19,.1+Math.floor(i/3)*.18,0],[H,0,(i-2.5)*.03]]);P.push([G.box(.64,.42,.14),C.red,[0,.2,.3]],[G.box(.64,.42,.14),C.red,[0,.2,-.3]],[G.box(.26,.02,.18),C.paper,[0,.43,0],[0,.3,0]],[G.rock(.2),C.stone,[.6,.13,.3]],[G.rock(.17),C.stone,[.66,.12,-.1]]);}
+ else if(k==='crutch')P.push([G.rock(.55),C.stone,[0,.24,0],null,[1.3,.7,1]],[G.cyl(.035,.04,1.5,6),C.pale,[.55,.74,.15],[0,0,.32]],[G.box(.42,.08,.09),C.wood,[.31,1.46,.15],[0,0,.32]],[G.box(.44,.05,.13),C.red,[.3,1.51,.15],[0,0,.32]],[G.box(.3,.2,.24),C.leather,[-.1,.66,0],[0,.3,0]],[G.box(.32,.05,.26),C.red,[-.1,.72,0],[0,.3,0]],[G.box(.24,.02,.17),C.paper,[.2,.6,.22],[.2,.4,0]]);
+ else for(let i=0;i<7;i++){const z=-i*.62;P.push([G.box(.2,.03,.3),C.mud,[-.16,.035,z]],[G.box(.17,.03,.13),C.mud,[-.16,.035,z+.25]],[G.box(.15,.03,.52),C.mud,[.18+(i%2)*.03,.033,z-.2]]);}
+ root.add(meshV128(P));return root;
+}
+function putV131(root,x,z,ry){root.position.set(x,terrainHeightAt(x,z),z);root.rotation.y=ry||0;return stageV128(root);}
+
+/* ---------- 3) Nişanlar ---------- */
+function pinMakeV131(icon){const e=document.createElement('div');e.className='pin131';e.hidden=true;e.innerHTML='<div class="a131"><i></i></div><div class="b131">'+icon+'</div><div class="d131"></div>';document.body.appendChild(e);return {e,a:e.children[0],b:e.children[1],d:e.children[2]};}
+safeV131('ui',()=>{
+ const st=document.createElement('style');st.textContent='.pin131{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:29}.pin131[hidden]{display:none!important}'+
+ '.b131{position:absolute;left:-19px;top:-19px;width:38px;height:38px;box-sizing:border-box;border-radius:11px;background:#16281fe6;border:2px solid #9fe0c0;display:grid;place-items:center;font-size:19px;line-height:1;box-shadow:0 2px 8px #000a}'+
+ '.a131{position:absolute;left:-8px;top:-7px;width:16px;height:14px}.a131 i{display:block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid #9fe0c0;filter:drop-shadow(0 1px 2px #000)}'+
+ '.d131{position:absolute;left:-60px;width:120px;top:-37px;text-align:center;font:800 11px system-ui,sans-serif;color:#e6fff2;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap}.pin131.low .b131{border-color:#ffb36b}.pin131.low .d131{color:#ffd0a0}';
+ document.head.appendChild(st);STORM_V131.pins={find:pinMakeV131('\u26A1'),lamp:pinMakeV131('\u{1F3EE}')};
+});
+const vecV131=new THREE.Vector3();
+function pinV131(P,x,y,z,txt,icon,low){
+ const p=camHolder.position,W=innerWidth,H=innerHeight,dx=x-p.x,dz=z-p.z;camera.updateWorldMatrix(true,false);
+ const v=vecV131.set(x,y,z).project(camera),on=v.z>-1&&v.z<1&&Math.abs(v.x)<.84&&Math.abs(v.y)<.72;let sx,sy,th;
+ if(on){sx=(v.x+1)*W/2;sy=Math.max(66,(1-v.y)*H/2-34);th=Math.PI;}else{th=-(Math.atan2(-dx,-dz)-yaw);sx=W/2+Math.sin(th)*W*.24;sy=H*.5-Math.cos(th)*H*.2;}
+ P.e.style.transform='translate('+Math.round(sx)+'px,'+Math.round(sy)+'px)';P.a.style.transform='rotate('+th.toFixed(3)+'rad) translateY(-32px)';P.d.style.top=Math.cos(th)>.2?'23px':'-37px';
+ if(P.b.textContent!==icon)P.b.textContent=icon;if(P.d.textContent!==txt)P.d.textContent=txt;P.e.classList.toggle('low',!!low);if(P.e.hidden)P.e.hidden=false;
+}
+function pinOffV131(P){if(P&&!P.e.hidden)P.e.hidden=true;}
+
+/* ---------- 4) Hadisələrin vaxtı ---------- */
+function homeV131(){const h=playerHomeV36||starterV42;return h?houseCenterV45(h):null;}
+function planV131(){const S=STORM_V131;if(S.day===nightsSurvived)return;S.day=nightsSurvived;S.n=0;S.start=.07+Math.random()*.25;S.front=Math.round(32+Math.random()*30);S.second=campaignDay()>=10&&Math.random()<.35;if(S.second)S.start=.06+Math.random()*.06;}
+stormFrontStartV51=(c=>function(e){
+ const S=STORM_V131,n=S.front,se=showEvent;let r;
+ showEvent=function(t,ms){return se.call(this,typeof t==='string'?t.replace(/about \d+ seconds away/,'about '+n+' seconds away'):t,ms);};
+ try{r=c.apply(this,arguments);}finally{showEvent=se;}
+ if(r&&!volcanoLandV109()){stormFrontV51.total=n;stormFrontV51.eta=n;}return r;
+})(stormFrontStartV51);
+// Soyuğun hər saniyə vurduğu zərər (və ya xırda cızıq) bütün günün havasını ləğv etməsin.
+function calmEnoughV131(){return flowV42.sinceDamage>=10||flowV42.sinceDamage>=3&&playerHealth>=55||tempV67.value<0&&playerHealth>=70;}
+function homelessV131(){                                          // evi olmayana da hava gəlir
+ const S=STORM_V131,D=directorV42;
+ if(starterV42||playerHomeV36||S.n>=1||dayT<S.start||dayT>.55||flowV42.step<9||flowV42.seconds<300||combatNearV42()||!calmEnoughV131()||TALK_V128.on)return;
+ const r=Math.random(),k=season==='winter'?'blizzard':campaignDay()>=10&&!calmV92()&&r<.24?'storm':r<.56?'rain':r<.8?'gale':'fog';
+ D.pending={kind:k,duration:k==='blizzard'?18:k==='storm'?24:20,left:12};showEvent('\u26A0 '+eventLabelV42(k)+' approaching \u00B7 12 seconds to prepare.',4500);
+}
+updateDirectorV42=(c=>function(dt){
+ const S=STORM_V131,D=directorV42,was=D.active,free=!was&&!D.pending&&D.recovery<=0&&!stormFrontV51.active,ours=!volcanoLandV109()&&!isNight();
+ if(dt>0&&ours)safeV131('plan',()=>{planV131();if(!free)return;
+  if(D.cycle>=2){if(S.n>=(S.second?2:1)||dayT<S.start)D.wait=Math.max(D.wait,3);else D.wait=Math.min(D.wait,2.5);}
+  homelessV131();});
+ const sd=flowV42.sinceDamage,lift=dt>0&&ours&&free&&D.cycle>=2&&S.n===0&&dayT>=S.start&&sd<10&&!combatNearV42()&&calmEnoughV131();if(lift)flowV42.sinceDamage=10;
+ const se=showEvent,more=ours&&S.second&&S.n===1&&dayT<.49;
+ if(was&&more)showEvent=function(t,ms){return se.call(this,typeof t==='string'&&t.includes('Danger passed')?'\u2713 It passed \u00B7 but the sky has not cleared. Another front is on its way.':t,ms);};
+ let r;try{r=c.apply(this,arguments);}finally{showEvent=se;if(lift)flowV42.sinceDamage=sd;}
+ if(!was&&D.active){S.n++;safeV131('begin',()=>beginV131(D.active));}
+ else if(was&&!D.active){S.ended++;if(more){D.recovery=11;S.start=Math.max(S.start,dayT+.01);S.front=24;}}
+ return r;
+})(updateDirectorV42);
+function beginV131(e){
+ const S=STORM_V131,snow=season==='winter'&&['storm','megaStorm','hail','gale','blizzard','megaLightning'].includes(e.kind),k=e.kind;
+ S.log.push([campaignDay(),k,+dayT.toFixed(2)]);if(S.log.length>40)S.log.shift();
+ S.findKind=snow||k==='hail'?'ice':k==='storm'||k==='megaStorm'||k==='megaLightning'?'spark':['tornado','megaTornado','hurricane','gale'].includes(k)?'crate':k==='rain'?'bloom':'';S.findT=S.findKind?3.5+Math.random()*3:0;
+ S.refT=SEVERE_V131.has(k)||snow?2:0;
+}
+
+/* ---------- 5) Fırtına tapıntısı ---------- */
+function spotV131(r0,r1,gap,ahead,dy=9){
+ const p=camHolder.position,h=homeV131();
+ for(let i=0;i<46;i++){const a=ahead!==undefined&&i<24?ahead+(Math.random()-.5)*(.8+i*.09):Math.random()*6.283,r=r0+Math.random()*(r1-r0),x=p.x+Math.sin(a)*r,z=p.z+Math.cos(a)*r;
+  if(Math.max(Math.abs(x),Math.abs(z))>WORLD_V48.edge-45||!campaignAllowsPosition(x,z)||!dryV128(x,z)||treeGapV128(x,z)<gap||Math.abs(terrainHeightAt(x,z)-p.y)>dy||h&&Math.hypot(x-h.x,z-h.z)<h.r+14)continue;return {x:+x.toFixed(2),z:+z.toFixed(2)};}
+ return null;
+}
+function dropFindV131(){const S=STORM_V131;if(S.find){unstageV128(S.find.root);S.find=null;}pinOffV131(S.pins&&S.pins.find);}
+function makeFindV131(k){
+ const S=STORM_V131;dropFindV131();const s=spotV131(26,44,1.7)||spotV131(18,54,1.1,undefined,18);if(!s)return false;const F=FIND_V131[k],root=putV131(findObjV131(k),s.x,s.z,Math.random()*6.283);
+ const left=Math.max(30,Math.min(75,(directorV42.active?directorV42.active.left:20)+12));S.find={k,x:s.x,z:s.z,root,left,fall:k==='crate'?1:0};
+ if(k==='spark')safeV131('bolt',()=>{const y=terrainHeightAt(s.x,s.z);boltTreeV60(new THREE.Vector3(s.x+6,y+95,s.z-5),new THREE.Vector3(s.x,y+.2,s.z),.14,.4,false,2);thunderV54(.9);});
+ if(!S.hint['f_'+k]){S.hint['f_'+k]=1;showEvent(F.say,5200);}else showEvent(F.icon+' '+F.name+' \u00B7 '+Math.round(Math.hypot(s.x-camHolder.position.x,s.z-camHolder.position.z))+' m away, '+Math.round(left)+' seconds',3200);
+ return true;
+}
+function takeFindV131(){
+ const S=STORM_V131,k=S.find.k;S.got++;dropFindV131();let t='';
+ if(k==='spark'){addLightning(1);t=giveV128({stone:3})+' \u00B7 +1 lightning stone';}
+ else if(k==='crate')t=giveV128({wood:14,stone:6,cooked:2});
+ else if(k==='ice'){inv.ice=(inv.ice||0)+6;inv.meat=(inv.meat||0)+3;const e=document.getElementById('n-ice');if(e)e.textContent=inv.ice;updateMeatHud();if(typeof updateHouseHud==='function')updateHouseHud();t='+6 ice \u00B7 +3 raw meat';}
+ else{inv.herbV53=Math.min(9,(inv.herbV53||0)+2);t='+2 healing herbs';}
+ flowV42.saveDue=1;sPick(880);showEvent(FIND_V131[k].icon+' '+t,3000);
+}
+function findTickV131(dt){
+ const S=STORM_V131;if(S.findT>0&&directorV42.active){S.findT-=dt;if(S.findT<=0&&!gameOver&&!makeFindV131(S.findKind)&&directorV42.active.left>8)S.findT=1.5;}   // yer tapılmadısa, bir azdan yenidən
+ const F=S.find;if(!F)return;F.left-=dt;const p=camHolder.position,d=Math.hypot(F.x-p.x,F.z-p.z);
+ if(F.left<=0||d>130){S.missed++;const near=d<60;dropFindV131();if(near)showEvent('\u{1F4A8} Too late \u00B7 the storm took it',1800);return;}
+ const y=terrainHeightAt(F.x,F.z);if(F.fall>0){F.fall=Math.max(0,F.fall-dt*.8);if(F.fall===0){sBreak();rockDustV40(F.x,y+.2,F.z,3);}}F.root.position.y=y+F.fall*F.fall*34;
+ const g=F.root.userData.glow,bl=F.left<8?(Math.sin(elapsed*12)>0?1:.25):1;g.material.opacity=(.5+.2*Math.sin(elapsed*5))*bl;
+ if(d<2.4&&F.fall===0&&actionAllowedV42()){takeFindV131();return;}
+ if(S.pins&&actionAllowedV42())pinV131(S.pins.find,F.x,y+2,F.z,Math.round(d)+' m \u00B7 '+Math.ceil(F.left)+' s',FIND_V131[F.k].icon,F.left<12);else pinOffV131(S.pins&&S.pins.find);
+}
+
+/* ---------- 6) Henry-nin fənəri ---------- */
+function inRefugeV131(){const R=STORM_V131.ref;if(!R||!R.lit)return false;const p=camHolder.position,dx=p.x-R.x,dz=p.z-R.z;if(dx*dx+dz*dz>7)return false;const c=Math.cos(R.ry),s=Math.sin(R.ry),lx=dx*c-dz*s,lz=dx*s+dz*c;return Math.abs(lx)<1.75&&lz>-1.45&&lz<1.6;}
+protectedByShelter=(c=>function(){return inRefugeV131()||c.apply(this,arguments);})(protectedByShelter);
+protectedFromHazard=(c=>function(){return inRefugeV131()||c.apply(this,arguments);})(protectedFromHazard);
+warmthV67=(c=>function(){const w=c.apply(this,arguments);return inRefugeV131()?Math.max(w,24):w;})(warmthV67);
+nearestFireDist=(c=>function(){const d=c.apply(this,arguments);return inRefugeV131()?Math.min(d,5):d;})(nearestFireDist);
+// Fənər işığı heyvanı saxlayır: çardaqda oturana kərgədan da yaxınlaşmır.
+function holdBackV131(R,dt){
+ for(const L of [animals,enemies])for(const a of L){if(!a||!a.root||a.hp<=0||a.boss||a.tier!==undefined&&WOLF_TIERS[a.tier]&&WOLF_TIERS[a.tier].boss)continue;
+  const q=a.root.position,dx=q.x-R.x,dz=q.z-R.z,d=Math.hypot(dx,dz)||.01;if(d>7)continue;const st=Math.min(7-d,9*dt),x=q.x+dx/d*st,z=q.z+dz/d*st;if(!onWaterAt(x,z)){q.x=x;q.z=z;}}
+}
+function dropRefV131(){const S=STORM_V131;if(S.ref){unstageV128(S.ref.root);S.ref=null;}pinOffV131(S.pins&&S.pins.lamp);}
+function makeRefV131(s,lit,why){
+ const S=STORM_V131,p=camHolder.position;dropRefV131();const ry=Math.atan2(p.x-s.x,p.z-s.z);S.ref={x:s.x,z:s.z,ry,lit,why,seen:false,idle:0,root:putV131(leantoV131(lit),s.x,s.z,ry)};return S.ref;
+}
+function lanternChanceV131(){const S=STORM_V131;return S.vis<2?1:S.choice==='lit'?.85:S.choice==='dark'?.35:.65;}
+function refTickV131(dt){
+ const S=STORM_V131,p=camHolder.position;
+ if(S.refT>0&&directorV42.active){S.refT-=dt;
+  if(S.refT<=0&&!S.ref&&campaignDay()>=5&&!protectedByShelter()&&!mountedV49&&!volcanoLandV109()){const h=homeV131();
+   if((!h||Math.hypot(h.x-p.x,h.z-p.z)>42)&&Math.random()<lanternChanceV131()){const s=spotV131(24,38,2.9,Math.PI+yaw)||spotV131(20,46,2.4,undefined,16);if(s){makeRefV131(s,true,'storm');S.lan++;showEvent('\u{1F3EE} A light is burning in the storm \u00B7 '+Math.round(Math.hypot(s.x-p.x,s.z-p.z))+' m away',4200);}}}}
+ const R=S.ref;if(!R)return;const d=Math.hypot(R.x-p.x,R.z-p.z),storm=!!directorV42.active,inside=inRefugeV131();
+ R.root.position.y=terrainHeightAt(R.x,R.z);
+ const g=R.root.userData.glow;if(g){g.scale.setScalar(Math.max(1.5,d*.085));g.material.opacity=.72+Math.sin(elapsed*8)*.07+Math.sin(elapsed*19)*.05;}
+ if(R.why==='broken'){if(!S.choice){brokenTickV131(R,d);return;}}
+ if(inside)holdBackV131(R,dt);
+ if(inside&&!R.seen){R.seen=true;S.vis++;flowV42.saveDue=1;const T=TALE_V128;
+  if(!T.met&&!T.seen.lantern)S.notes.push('lantern');else if(!T.met&&!T.seen.cups&&T.seen.lantern&&campaignDay()>=14)S.notes.push('cups');else showEvent('\u{1F3EE} Dry, warm and out of the wind',2600);}
+ if(!storm&&!inside){R.idle+=dt;if(R.idle>25&&d>30||d>90){dropRefV131();return;}}else R.idle=0;
+ if(storm&&!inside&&!R.seen&&S.pins&&actionAllowedV42())pinV131(S.pins.lamp,R.x,R.root.position.y+3.2,R.z,Math.round(d)+' m','\u{1F3EE}',false);else pinOffV131(S.pins&&S.pins.lamp);
+}
+
+/* ---------- 7) Təmir olunmuş ev, qırmızı bağlama ---------- */
+collapseHouseV45=(c=>function(h,cause){const at=safeV131('col',()=>houseCenterV45(h)),r=c.apply(this,arguments);if(at)safeV131('cloth',dropClothV131);if(at&&!TALE_V128.met)STORM_V131.col={x:at.x,z:at.z,t:0,root:null};return r;})(collapseHouseV45);
+function dropClothV131(){const S=STORM_V131;if(S.cloth){unstageV128(S.cloth.root);S.cloth=null;}}
+function dropColV131(){const S=STORM_V131;if(S.col&&S.col.root)unstageV128(S.col.root);S.col=null;}
+function helpTickV131(dt){
+ const S=STORM_V131,T=TALE_V128,p=camHolder.position;if(T.met)return;
+ const h=playerHomeV36||starterV42,c=h&&houseCenterV45(h);
+ if(c&&!directorV42.active){houseStateV45(h);const d=Math.hypot(c.x-p.x,c.z-p.z);S.away=d>36?S.away+dt:0;
+  if(h.hpV45<h.maxV45*.8&&S.away>14&&S.mend<5&&nightsSurvived-S.ml>=3&&campaignDay()>=5){
+   h.hpV45=h.maxV45;S.mend++;S.ml=nightsSurvived;flowV42.saveDue=1;dropClothV131();
+   const a=Math.atan2(p.x-c.x,p.z-c.z);for(const k of [0,.5,-.5,1,-1,1.8,-1.8]){const x=c.x+Math.sin(a+k)*(c.r+1.3),z=c.z+Math.cos(a+k)*(c.r+1.3);if(onWaterAt(x,z)||treeGapV128(x,z)<1)continue;S.cloth={x,z,done:false,root:putV131(propV131('cloth'),x,z,a+k)};break;}
+  }}
+ const K=S.cloth;if(K){const d=Math.hypot(K.x-p.x,K.z-p.z);if(!K.done&&d<8&&freeV128()&&flowV42.sinceDamage>3){K.done=true;if(!T.seen.mended)S.notes.push('mended');else showEvent('\u{1F9F0} Somebody mended your house again',3000);}if(K.done&&d>70)dropClothV131();}
+ const C=S.col;if(C){C.t+=dt;const d=Math.hypot(C.x-p.x,C.z-p.z);
+  if(!C.root&&C.t>18&&!directorV42.active&&(d>24&&!inViewV77({x:C.x,z:C.z})||C.t>70&&d>9)){C.root=putV131(propV131('bundle'),C.x,C.z,1);}
+  if(C.root&&d<3&&freeV128()&&!combatNearV42()){const first=!T.seen.bundle;dropColV131();const g=giveV128({wood:16,reed:8,stone:6});sPick(700);if(first)S.notes.push('bundle');showEvent('\u{1F381} '+g,3600);}}
+}
+
+/* ---------- 8) Sönmüş fənər: seçim və cavabı ---------- */
+// Yandıranda yamacdan cavab gəlir: uzaq işıq iki dəfə yanıb-sönür.
+function answerV131(x,z,ry){
+ const S=STORM_V131,p=camera.getWorldPosition(new THREE.Vector3()),c=Math.cos(ry),s=Math.sin(ry),L=LAMP_V131,lx=x+L.x*c+L.z*s,lz=z-L.x*s+L.z*c,b=Math.atan2(lx-p.x,lz-p.z),e=Math.atan2(x-p.x,z-p.z)-b,a=b-(Math.sin(e)>0?1:-1)*.26;   // çardağın əks tərəfində, açıq səmada
+ if(S.ans)unstageV128(S.ans.o);const o=new THREE.Group(),g=glowV131(0xFFC061);g.material.opacity=0;g.material.depthTest=false;g.scale.setScalar(15);o.add(g);o.position.set(p.x+Math.sin(a)*120,p.y+37,p.z+Math.cos(a)*120);o.userData.glow=g;stageV128(o);o.visible=true;S.ans={o,t:0,at:performance.now()};
+}
+function answerTickV131(){const S=STORM_V131,A=S.ans;if(!A)return;const now=performance.now(),dt=Math.min(.1,(now-A.at)/1000);A.at=now;A.t+=dt;A.o.visible=true;const on=A.t>1.4&&A.t<2.5||A.t>3.3&&A.t<4.6;const m=A.o.userData.glow.material;m.opacity+=((on?1:0)-m.opacity)*Math.min(1,dt*9);if(A.t>6){unstageV128(A.o);S.ans=null;}}
+talkFrameV128=(c=>function(){safeV131('ans',answerTickV131);return c.apply(this,arguments);})(talkFrameV128);   // söhbətdə oyun dayanır, işıq isə yanmalıdır
+function brokenTickV131(R,d){
+ const S=STORM_V131;if(d>62){dropRefV131();S.cd=4;return;}
+ if(d<17&&!R.told&&freeV128()){R.told=true;showEvent('\u{1F3EE} A lean-to \u00B7 its lantern is out',3000);}
+ if(d<4.6&&freeV128()&&!battleV99.on&&flowV42.sinceDamage>3&&R.root.visible){
+  const n=Math.min(8,inv.wood|0),pick=v=>()=>{S.choice=v;S.cn=nightsSurvived;TALE_V128.seen.broken=true;flowV42.saveDue=1;TALK_V128.lines.push(['',SAY_V131[v]]);
+   if(v==='lit'){inv.wood-=n;syncHudV42();const x=R.x,z=R.z,ry=R.ry;dropRefV131();S.ref={x,z,ry,lit:true,why:'mine',seen:true,idle:0,root:putV131(leantoV131(true),x,z,ry)};S.ref.root.visible=true;answerV131(x,z,ry);}};
+  const c=Math.cos(R.ry),s=Math.sin(R.ry),L=LAMP_V131;
+  openTalkV128([['',SAY_V131.broken,[['LIGHT IT AGAIN',n?'Burn '+n+' wood. Somebody may see it.':'You have no wood, but one dry board is left.',pick('lit')],['LEAVE IT DARK','Keep your wood. This is not your blood.',pick('dark')]]]],null,{x:R.x+L.x*c+L.z*s,y:R.root.position.y+2.1,z:R.z-L.x*s+L.z*c});
+ }
+}
+function dropTrV131(){const S=STORM_V131;if(S.tr){unstageV128(S.tr.root);S.tr=null;}}
+function storyTickV131(ch){
+ const S=STORM_V131,T=TALE_V128,p=camHolder.position;
+ if(S.tr){const A=S.tr,d=Math.hypot(A.x-p.x,A.z-p.z);if(A.done){if(d>38)dropTrV131();return;}if(d>62){dropTrV131();S.cd=3;return;}
+  if(d<3.4&&freeV128()&&!battleV99.on&&flowV42.sinceDamage>3&&A.root.visible){A.done=true;traceSeenV128(A.k);if(A.k==='crutch'){const g=giveV128({cooked:4,reed:12});addLightning(1);showEvent('\u{1F381} '+g+' \u00B7 +1 lightning stone',3800);}}
+  return;}
+ if(T.met||S.cd>0||T.tr&&!T.tr.done||flowV42.step<9||directorV42.active||directorV42.pending||!freeV128()||ch>12)return;
+ if(!S.choice){if(ch<6||S.ref||!S.ended&&ch<7)return;const s=spotV131(18,26,3.6,Math.PI+yaw)||traceSpotV128('crate');if(!s){S.cd=4;return;}makeRefV131(s,false,'broken');return;}
+ const k=S.choice==='lit'?'crutch':'drag';if(T.seen[k]||nightsSurvived<S.cn+4)return;
+ const s=traceSpotV128('gift');if(!s){S.cd=4;return;}S.tr={k,x:s.x,z:s.z,done:false,root:putV131(propV131(k),s.x,s.z,Math.atan2(p.x-s.x,p.z-s.z))};
+}
+// "Qaranlıq burax" seçimindən sonra üç gecə qüllələr yanmır.
+renderer.render=(c=>function(){
+ const S=STORM_V131;if(S.choice!=='dark'||nightsSurvived-S.cn>2||!isNight())return c.apply(this,arguments);
+ const off=[];for(const t of towersV117.list)if(L_visV128(t))off.push(t.fire);for(const f of off)f.visible=false;try{return c.apply(this,arguments);}finally{for(const f of off)f.visible=true;}
+})(renderer.render);
+cluesHtmlV128=(c=>function(){let h=c.apply(this,arguments);const S=STORM_V131;if(h&&S.choice)h+='<div class="fn126"><b>\u{1F3EE} The lantern</b>'+(S.choice==='lit'?'You lit it again.':'You left it dark.')+'</div>';return h;})(cluesHtmlV128);
+
+/* ---------- 9) Hər kadr, save ---------- */
+function stormTickV131(dt){
+ const S=STORM_V131;S.cd=Math.max(0,S.cd-dt);
+ if(journeying||flowV42.restoring){if(S.find)dropFindV131();if(S.ref)dropRefV131();return;}
+ if(gameOver){pinOffV131(S.pins&&S.pins.find);pinOffV131(S.pins&&S.pins.lamp);return;}
+ safeV131('find',()=>findTickV131(dt));safeV131('ref',()=>refTickV131(dt));safeV131('ans',answerTickV131);
+ if(S.notes.length&&freeV128())safeV131('note',()=>traceSeenV128(S.notes.shift()));
+ S.t-=dt;if(S.t>0)return;const st=.25-S.t;S.t=.25;
+ safeV131('help',()=>helpTickV131(st));safeV131('story',()=>storyTickV131(chapterV124()));
+ if(!S.warmed&&flowV42.started&&flowV42.step>=6&&!BOOT_V127.queue.length){S.warmed=true;safeV131('warm',()=>{const r=new THREE.Group();r.add(beamV131(0xFFD08A));r.add(glowV131(0xFFB347));warmV129(r);});}
+}
+updateFlowV42=(c=>function(dt){const r=c.apply(this,arguments);safeV131('tick',()=>stormTickV131(dt));return r;})(updateFlowV42);
+setInterval(()=>safeV131('watch',()=>{const P=STORM_V131.pins;if(P&&!actionAllowedV42()){pinOffV131(P.find);pinOffV131(P.lamp);}}),300);
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);safeV131('save',()=>{const S=STORM_V131;if(d)d.stormV131={lan:S.lan,vis:S.vis,mend:S.mend,ml:S.ml,choice:S.choice,cn:S.cn,got:S.got,day:S.day,n:S.n,hint:Object.keys(S.hint)};});return d;})(snapshotV42);
+restoreV42=(c=>async function(d){
+ const r=await c.apply(this,arguments);
+ safeV131('restore',()=>{const S=STORM_V131,s=d&&d.stormV131,I=(v,a,b)=>Number.isInteger(v)?Math.max(a,Math.min(b,v)):a;
+  dropFindV131();dropRefV131();dropClothV131();dropColV131();dropTrV131();
+  Object.assign(S,{day:-1,n:0,findT:0,refT:0,lan:0,vis:0,mend:0,ml:-9,away:0,choice:'',cn:-1,ended:0,notes:[],hint:{},cd:10,got:0});
+  if(s&&typeof s==='object'){S.lan=I(s.lan,0,999);S.vis=I(s.vis,0,999);S.mend=I(s.mend,0,5);S.ml=I(s.ml,-9,9999);S.got=I(s.got,0,9999);if(s.choice==='lit'||s.choice==='dark'){S.choice=s.choice;S.cn=I(s.cn,0,9999);}
+   if(Array.isArray(s.hint))for(const k of s.hint)if(typeof k==='string'&&k.length<12)S.hint[k]=1;
+   if(s.day===nightsSurvived){planV131();S.n=I(s.n,0,2);}}});
+ return r;
+})(restoreV42);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v131={S:STORM_V131,find:makeFindV131,ref:(lit=true,why='storm')=>{const s=spotV131(14,22,2.9,Math.PI+yaw);return s&&makeRefV131(s,lit,why);},
+ event:(k,s=40)=>{directorV42.recovery=0;directorV42.active=null;stormFrontV51.active=false;directorV42.pending={kind:k,duration:s,left:.1};},
+ state:()=>{const S=STORM_V131,p=camHolder.position,d=o=>o?+Math.hypot(o.x-p.x,o.z-p.z).toFixed(1):null;return {errs:[...errOnceV131,...errOnceV128],day:S.day,start:+S.start.toFixed(2),front:S.front,second:S.second,n:S.n,find:S.find&&[S.find.k,d(S.find),+S.find.left.toFixed(1)],ref:S.ref&&[S.ref.why,S.ref.lit,d(S.ref),S.ref.seen],inside:inRefugeV131(),lan:S.lan,vis:S.vis,mend:S.mend,cloth:d(S.cloth),col:S.col&&[d(S.col),!!S.col.root],choice:S.choice,cn:S.cn,tr:S.tr&&[S.tr.k,d(S.tr),S.tr.done],notes:S.notes.slice(),got:S.got,missed:S.missed,log:S.log.slice(-12)};}};
+/* /V131 */
 
 
 
