@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V131</title>
+<title>Wild Valley — Survival · V132</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -1059,13 +1059,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V131</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V132</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V131</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V132</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30357,7 +30357,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V131'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V132'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30399,7 +30399,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V131 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V132 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -37826,6 +37826,151 @@ if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v131={S:STOR
  event:(k,s=40)=>{directorV42.recovery=0;directorV42.active=null;stormFrontV51.active=false;directorV42.pending={kind:k,duration:s,left:.1};},
  state:()=>{const S=STORM_V131,p=camHolder.position,d=o=>o?+Math.hypot(o.x-p.x,o.z-p.z).toFixed(1):null;return {errs:[...errOnceV131,...errOnceV128],day:S.day,start:+S.start.toFixed(2),front:S.front,second:S.second,n:S.n,find:S.find&&[S.find.k,d(S.find),+S.find.left.toFixed(1)],ref:S.ref&&[S.ref.why,S.ref.lit,d(S.ref),S.ref.seen],inside:inRefugeV131(),lan:S.lan,vis:S.vis,mend:S.mend,cloth:d(S.cloth),col:S.col&&[d(S.col),!!S.col.root],choice:S.choice,cn:S.cn,tr:S.tr&&[S.tr.k,d(S.tr),S.tr.done],notes:S.notes.slice(),got:S.got,missed:S.missed,log:S.log.slice(-12)};}};
 /* /V131 */
+
+/* ============================================================
+   V132 — EV HEYVANLARI YERİNƏ VƏHŞİ HEYVANLAR.
+   Toyuq, cücə və qoyun vəhşi vadiyə yaraşmırdı.
+   · Toyuq/xoruz → QIRQOVUL: erkəyi yaşılbaş, uzun zolaqlı quyruq; dişisi qonur naxışlı. Hürkəndə havaya qalxıb uçur.
+   · Cücə → qırqovul balası (zolaqlı qonur). Qışda sürü AĞ QAR KƏKLİYİ olur, balasız.
+   · Qoyun → MUFLON (vəhşi dağ qoyunu): erkəyi burma buynuzlu, yəhər ləkəli. Yaxınlaşanda sürü başını
+     qaldırıb baxır, bir addım da atsan qaçır. Arabir iki erkək kəllə-kəlləyə gəlir.
+   V121-in sürü AI-si qalır; daxili açarlar ("hen", "sheep") dəyişmir, ona görə köhnə kod işləyir.
+   ============================================================ */
+const errOnceV132=new Set();
+function safeV132(name,fn){try{return fn();}catch(e){if(!errOnceV132.has(name)){errOnceV132.add(name);console.warn('V132 '+name,e);try{logErrV98('V132 '+name,e);}catch(_){}}}}
+
+Object.assign(SPEC_V121.hen,{name:'Pheasant',icon:'\u{1F426}',n:[4,5],walk:1.2,run:6.2,fear:7.5,scale:1.15,r:.4,leg:.05});
+Object.assign(SPEC_V121.sheep,{name:'Mouflon',icon:'\u{1F40F}',n:[4,6],meat:3,walk:1.35,run:6.4,fear:10.5,spread:5,r:.58,leg:.12});
+safeV132('book',()=>{const b=BOOK_V57.find(q=>q[0]==='guinea');if(b)b[1]='\u{1F426}';});      // firəng toyuğunun xoruz nişanı
+
+/* ---------- 1) Modellər ---------- */
+// Uçuş qanadları: yerdə gizlidir, yalnız havada açılır.
+function flyWingsV132(root,key,c,tip,bar){return [-1,1].map(s=>{const m=partV121(root,key+(s<0?'l':'r'),[[.34,.035,.28,s*.17,0,0,c],[.2,.03,.24,s*.43,0,.02,tip],[.5,.038,.05,s*.26,0,.11,bar]],s*.12,.47,-.02);m.visible=false;return m;});}
+BUILD_V121.hen=function(root,v){
+ // 0–2 dişi (qonur tonlar) · 3 erkək · 4 bala · 5 qar kəkliyi · 6 qar kəkliyi, erkək
+ const ink=INK_V123;
+ if(v===4){
+  const c=0xC49A62,d=0x4A3424,cr=0xEAD6AC,body=partV121(root,'phChick',[[.18,.16,.23,0,.2,0,c],[.19,.05,.16,0,.15,0,cr],[.04,.02,.24,0,.285,.005,d],[.03,.02,.2,-.065,.283,.01,d],[.03,.02,.2,.065,.283,.01,d],
+   [.13,.12,.13,0,.33,-.1,cr],[.05,.03,.135,0,.395,-.1,d],[.04,.03,.05,0,.32,-.185,0xB79B78],[.136,.03,.03,0,.34,-.125,ink],[.025,.11,.025,-.045,.055,0,0xB08A66],[.025,.11,.025,.045,.055,0,0xB08A66]]);
+  return {body};
+ }
+ const leg=(x,c,snow)=>[[snow?.07:.035,.2,snow?.07:.035,x,.1,0,c],[.09,.02,.11,x,.01,-.03,c]];
+ if(v>4){
+  const w=0xF6F7F8,w2=0xDDE3E8,k=0x24262A,m=v===6,list=[[.28,.25,.38,0,.33,0,w],[.24,.1,.3,0,.45,.02,w2],[.2,.18,.1,0,.31,-.21,w],[.13,.12,.12,0,.47,-.2,w],[.15,.14,.16,0,.56,-.23,w],[.05,.04,.07,0,.545,-.33,k],[.156,.035,.035,0,.58,-.26,ink],
+   [.16,.06,.16,0,.36,.25,w],[.13,.03,.2,0,.325,.27,k]];
+  if(m)list.push([.16,.03,.07,0,.625,-.25,0xC8362B],[.156,.03,.07,0,.56,-.3,k]);
+  const body=partV121(root,'ptB'+v,list),wings=partV121(root,'ptW',[[.05,.15,.28,-.155,.35,.02,w2],[.05,.15,.28,.155,.35,.02,w2]]);
+  return {body,wings,fly:flyWingsV132(root,'ptF',w,w,w2),legs:[partV121(root,'ptLa',leg(-.07,w2,1)),partV121(root,'ptLb',leg(.07,w2,1))]};
+ }
+ if(v===3){
+  const cop=0xB4581E,deep=0x7C2F12,gold=0xD99A3E,grn=0x14573F,blue=0x1D3F66,red=0xCB2B22,tan=0xC9A063,bar=0x40291A;
+  const list=[[.28,.25,.4,0,.37,0,cop],[.24,.2,.1,0,.36,-.22,deep],[.18,.06,.1,0,.27,-.18,bar],[.2,.04,.34,0,.505,.02,gold],[.1,.022,.06,-.05,.53,-.06,bar],[.1,.022,.06,.05,.53,.05,bar],[.1,.022,.06,-.04,.53,.14,bar],[.22,.12,.12,0,.4,.22,0x8FA08A],
+   [.15,.045,.15,0,.52,-.19,0xF4F1E6],[.13,.12,.13,0,.6,-.19,blue],[.15,.15,.17,0,.71,-.21,grn],[.165,.085,.1,0,.705,-.235,red],[.03,.05,.04,-.05,.8,-.16,grn],[.03,.05,.04,.05,.8,-.16,grn],[.055,.045,.09,0,.69,-.335,0xD9CFA8],[.172,.035,.035,0,.725,-.24,0xF2D24B],[.178,.022,.022,0,.725,-.24,ink]];
+  for(let i=0;i<9;i++){const z=.31+i*.1;list.push([.15-i*.012,.04,.1,0,.44+i*.02+(i>5?(i-5)*-.012:0),z,i%2?bar:tan]);}
+  const body=partV121(root,'phM',list),wings=partV121(root,'phMw',[[.05,.16,.28,-.158,.38,.02,deep],[.05,.16,.28,.158,.38,.02,deep],[.053,.05,.2,-.158,.42,.05,gold],[.053,.05,.2,.158,.42,.05,gold],[.052,.05,.1,-.158,.34,.14,tan],[.052,.05,.1,.158,.34,.14,tan]]);
+  return {body,wings,fly:flyWingsV132(root,'phMf',deep,tan,gold),legs:[partV121(root,'phLa',leg(-.07,0x8A7D6C)),partV121(root,'phLb',leg(.07,0x8A7D6C))]};
+ }
+ const b=[0xB48E5E,0xA07C50,0xC6A272][v],d=[0x5B4128,0x4E3722,0x6E5233][v],l=[0xD9BF93,0xC7A97A,0xE3CDA4][v];
+ const list=[[.26,.23,.37,0,.35,0,b],[.2,.06,.32,0,.25,0,l],[.2,.17,.09,0,.34,-.2,l],[.12,.12,.12,0,.5,-.18,b],[.13,.13,.15,0,.6,-.2,b],[.1,.03,.13,0,.675,-.19,d],[.045,.04,.08,0,.585,-.31,0x9A8A70],[.136,.035,.035,0,.615,-.23,ink],
+  [.08,.02,.06,-.06,.47,-.07,d],[.08,.02,.06,.06,.47,0,d],[.08,.02,.06,-.05,.47,.08,d],[.08,.02,.06,.05,.47,.14,d]];
+ for(let i=0;i<5;i++)list.push([.13-i*.016,.035,.09,0,.41+i*.016,.24+i*.09,i%2?d:b]);
+ const body=partV121(root,'phF'+v,list),wings=partV121(root,'phFw'+v,[[.05,.15,.27,-.148,.36,.02,b],[.05,.15,.27,.148,.36,.02,b],[.053,.04,.08,-.148,.38,-.04,d],[.053,.04,.08,.148,.38,-.04,d],[.053,.04,.08,-.148,.33,.08,d],[.053,.04,.08,.148,.33,.08,d]]);
+ return {body,wings,fly:flyWingsV132(root,'phFf'+v,b,l,d),legs:[partV121(root,'phLa',leg(-.07,0x8A7D6C)),partV121(root,'phLb',leg(.07,0x8A7D6C))]};
+};
+BUILD_V121.sheep=function(root,v){
+ // 0 dişi · 1 açıq dişi · 2 cavan erkək · 3 yaşlı erkək (burma buynuz) · 4 bala
+ const c=[0x9A6B42,0xAC7D51,0x7E4E2C,0x6E3F22,0xB98A5C][v],dk=[0x6E4A2C,0x7E5836,0x4A2C19,0x35200F,0x94693F][v],w=0xF0E8D8,face=[0xB08A62,0xC09A70,0x86583A,0x6B4226,0xC9A177][v],ram=v===2||v===3;
+ const W=ram?.44:.39,body=partV121(root,'moB'+v,[[W,.4,.9,0,.9,0,c],[W-.07,.07,.78,0,.69,.02,w],[W+.01,.07,.84,0,.75,0,dk],[W+.03,.38,.28,0,.92,-.32,dk],[W-.12,.05,.84,0,1.11,.02,dk],[W-.1,.3,.04,0,.9,.455,w],[.07,.15,.05,0,.98,.485,dk]].concat(ram?[[W+.015,.22,.24,0,.95,.07,v===3?0xE9DEC8:0xB79A78],[.24,.24,.1,0,.76,-.47,0x2A1A10]]:[]));
+ const h=[[.24,.42,.26,0,-.08,.05,ram?dk:c],[.23,.23,.3,0,.14,-.14,face],[.17,.15,.14,0,.1,-.34,w],[.1,.05,.03,0,.13,-.415,0x2A1E18],[.236,.045,.05,0,.19,-.19,INK_V123],[.12,.06,.05,-.17,.2,-.02,face],[.12,.06,.05,.17,.2,-.02,face]];
+ if(v===3){const a=0xCDB48A,b=0xA98D62;for(const s of [-1,1])h.push([.13,.17,.16,s*.09,.3,-.09,a],[.15,.16,.17,s*.15,.38,.04,b],[.16,.17,.17,s*.22,.37,.18,a],[.16,.19,.16,s*.27,.24,.28,b],[.15,.18,.16,s*.3,.08,.27,a],[.14,.15,.16,s*.32,-.04,.17,b],[.12,.12,.16,s*.33,-.07,.04,a],[.09,.09,.12,s*.34,-.02,-.07,0x6B563A]);}
+ else if(v===2){const a=0xB99E74,b=0x8E7550;for(const s of [-1,1])h.push([.09,.12,.12,s*.08,.3,-.08,a],[.1,.12,.12,s*.14,.34,.03,b],[.09,.12,.1,s*.19,.29,.12,a]);}
+ else if(v<2)for(const s of [-1,1])h.push([.04,.1,.05,s*.06,.29,-.07,0x8E7550]);
+ const head=partV121(root,'moH'+v,h,0,1.1,-.42);if(v===4)head.scale.setScalar(1.15);
+ // ayaqlar: yuxarısı tünd, aşağısı ağ "corab"
+ const one=(x,z)=>[[.12,.34,.14,x,.56,z,dk],[.085,.32,.09,x,.23,z,w],[.1,.07,.11,x,.035,z,0x2A1E18]],X=.13,Z=.33;
+ return {body,head,legs:[partV121(root,'moL'+v+'A',one(-X,-Z).concat(one(X,Z))),partV121(root,'moL'+v+'B',one(X,-Z).concat(one(-X,Z)))]};
+};
+
+/* ---------- 2) Növ seçimi: qışda qar kəkliyi, sürüdə ikinci erkək ---------- */
+makeCritV121=(c=>function(G,x,z,ox,oz,baby){
+ const k=G.kind,pick=k==='hen'||k==='sheep';if(!pick)return c.apply(this,arguments);
+ const i=G.madeV123|0,core=BUILD_V121[k];let want=null;
+ if(!baby&&k==='hen')want=season==='winter'?(i===0||i===3?6:5):null;
+ if(!baby&&k==='sheep')want=i===0?3:i===1?2:Math.random()<.45?1:0;
+ if(want===null)return c.apply(this,arguments);
+ BUILD_V121[k]=(root,v)=>core(root,want);let a;try{a=c.apply(this,arguments);}finally{BUILD_V121[k]=core;}
+ a.varV123=want;return a;
+})(makeCritV121);
+spawnGroupV121=(c=>function(kind){const b=BABIES_V123.hen;if(season==='winter')BABIES_V123.hen=0;try{return c.apply(this,arguments);}finally{BABIES_V123.hen=b;}})(spawnGroupV121);
+const snowBirdV132=a=>!!a&&a.critV121==='hen'&&a.varV123>4;
+animalNameV42=(c=>function(a){return snowBirdV132(a)?'Snow grouse':a&&a.babyV123&&a.critV121==='hen'?'Pheasant chick':a&&a.babyV123&&a.critV121==='sheep'?'Mouflon lamb':c.apply(this,arguments);})(animalNameV42);
+
+/* ---------- 3) Vəhşi davranış ---------- */
+function flapSoundV132(d){if(d>32)return;const k=Math.max(.1,1-d/32);safeV132('flap',()=>{for(let i=0;i<5;i++)setTimeout(()=>safeV132('flap1',()=>{if(k>.35||i%2===0)sRustle();}),i*75);});}
+function rutTickV132(G,dt){                                         // iki erkəyin döyüşü
+ const R=G.rutV132,pd=Math.hypot(G.cx-camHolder.position.x,G.cz-camHolder.position.z);
+ if(!R){G.rutT=(G.rutT===undefined?10+Math.random()*16:G.rutT)-dt;if(G.rutT>0||G.state!=='graze'||pd<15||pd>60)return;
+  const m=G.members.filter(a=>a.hp>0&&!a.babyV123&&(a.varV123===3||a.varV123===2));G.rutT=28+Math.random()*30;if(m.length<2)return;
+  const a=m[0],b=m[1],mx=(a.oxV121+b.oxV121)/2,mz=(a.ozV121+b.ozV121)/2,an=Math.random()*3.14;G.t=Math.max(G.t,14);
+  G.rutV132={a,b,mx,mz,dx:Math.cos(an),dz:Math.sin(an),t:0,ph:0,n:0,keep:[a.oxV121,a.ozV121,b.oxV121,b.ozV121]};return;}
+ R.t+=dt;const end=()=>{[R.a.oxV121,R.a.ozV121,R.b.oxV121,R.b.ozV121]=R.keep;G.rutV132=null;};
+ if(G.state!=='graze'||R.a.hp<=0||R.b.hp<=0||!G.members.includes(R.a)||!G.members.includes(R.b)){end();return;}
+ const w=R.ph===0?1.9:R.ph===1?.62:1.15;R.a.oxV121=R.mx+R.dx*w;R.a.ozV121=R.mz+R.dz*w;R.b.oxV121=R.mx-R.dx*w;R.b.ozV121=R.mz-R.dz*w;
+ const A=R.a.root.position,B=R.b.root.position,gap=Math.hypot(A.x-B.x,A.z-B.z);
+ if(R.ph===0){if(gap>2.75&&R.t>1.6||R.t>5){R.ph=1;R.t=0;}}
+ else if(R.ph===1){if(gap<1.75||R.t>2.5){R.ph=2;R.t=0;R.n++;if(gap<2.3&&pd<48){sChop();rockDustV40((A.x+B.x)/2,(A.y+B.y)/2+.7,(A.z+B.z)/2,2);}}}
+ else if(R.t>1.1){if(R.n>=3)end();else{R.ph=0;R.t=0;}}
+}
+updateCritV121=(c=>function(a,dt){
+ const k=a&&a.critV121;if(k!=='hen'&&k!=='sheep')return c.apply(this,arguments);
+ const q=a.root.position,r=c.apply(this,arguments);
+ if(dt>0&&a.hp>0&&a.root.visible)safeV132('move',()=>{
+  const G=a.grpV121,P=a.partsV121,p=camHolder.position,flee=G.state==='flee',moving=a.speed>0,d=Math.hypot(q.x-p.x,q.z-p.z),t=elapsed+a.phase;
+  if(k==='hen'){
+   if(a.babyV123)return;
+   // Havaya qalxış: hər quş bir az fərqli anda
+   if(flee&&!a.fleeV132){a.fleeV132=true;a.delayV132=Math.random()*.45;if(G.flapAt===undefined||elapsed-G.flapAt>3){G.flapAt=elapsed;flapSoundV132(d);}}
+   if(!flee)a.fleeV132=false;
+   a.delayV132=Math.max(0,(a.delayV132||0)-dt);
+   const want=flee&&a.delayV132<=0&&G.alarm>.7?1:0;a.flyV132=THREE.MathUtils.clamp((a.flyV132||0)+(want?dt*1.9:-dt*.95),0,1);
+   const f=a.flyV132,e=f*f*(3-2*f);
+   if(f>0){q.y+=e*(2.5+Math.sin(a.phase)*.6)+(f>.9?Math.sin(t*3)*.1:0);a.root.rotation.x+=((want?.3:-.14)*e-a.root.rotation.x)*Math.min(1,dt*9);
+const beat=Math.sin(t*(want?30:13));for(let n=0;n<2;n++){const w=P.fly[n],sd=n?1:-1;w.rotation.z=sd*(.18+beat*(want?.85:.3));w.scale.x=.35+.65*e;}}
+   const air=f>.12;if(P.fly[0].visible!==air){P.fly[0].visible=P.fly[1].visible=air;P.wings.visible=!air;}
+   if(P.legs)for(const l of P.legs)l.visible=f<.35;
+   return;
+  }
+  // muflon
+  const S=G.spec,near=d<S.fear*1.75&&!flee,watch=!a.babyV123&&near;
+  let hy=0;if(watch){const yawTo=Math.atan2(-(p.x-q.x),-(p.z-q.z));hy=THREE.MathUtils.clamp(Math.atan2(Math.sin(yawTo-a.root.rotation.y),Math.cos(yawTo-a.root.rotation.y)),-1.1,1.1);a.actV121=0;a.idleV121=Math.max(a.idleV121,1.5);P.head.rotation.x+=(-.1-P.head.rotation.x)*Math.min(1,dt*8);}
+  P.head.rotation.y+=(hy-P.head.rotation.y)*Math.min(1,dt*6);
+  const down=!moving&&!flee&&a.actV121>0;P.head.position.y+=((down?.86:1.1)-P.head.position.y)*Math.min(1,dt*5);if(down)P.head.rotation.x+=(.95-P.head.rotation.x)*Math.min(1,dt*6);
+  const R=G.rutV132;
+  if(R&&(R.a===a||R.b===a)){
+   const o=R.a===a?R.b:R.a,ox=o.root.position.x-q.x,oz=o.root.position.z-q.z;
+   if(R.ph===1){const st=Math.min(3.9*dt,Math.max(0,Math.hypot(ox,oz)-1.6)/2),l=Math.hypot(ox,oz)||1,nx=q.x+ox/l*st,nz=q.z+oz/l*st;if(!wildlifeBlockedV39(a,nx,nz)){q.x=nx;q.z=nz;}a.walkV121+=dt*22;}
+   if(R.ph>0||!moving)turnCreatureToward(a.root,ox,oz,dt,10);
+   const hx=R.ph===1?.75:R.ph===2&&R.t<.3?.55:-.12;P.head.rotation.x+=(hx-P.head.rotation.x)*Math.min(1,dt*11);P.head.rotation.y*=.8;
+   if(R.ph===2&&R.t<.25)q.y+=Math.sin(R.t/.25*Math.PI)*.12;
+  }
+ });
+ return r;
+})(updateCritV121);
+critTickV121=(c=>function(dt){const r=c.apply(this,arguments);if(dt>0)for(const G of CRIT_V121.groups)if(G.kind==='sheep')safeV132('rut',()=>rutTickV132(G,dt));return r;})(critTickV121);
+
+/* ---------- 4) İlk görüş bildirişi: "yeni kub heyvan" əvəzinə faydalı söz ---------- */
+showEvent=(c=>function(t,ms){
+ if(typeof t==='string'&&t.includes('a new blocky animal')){
+  const snow=season==='winter';
+  t=t.includes('PHEASANT')?(snow?'\u{1F426} SNOW GROUSE \u00B7 white on white. They burst into the air when you come too close':'\u{1F426} PHEASANT \u00B7 it bursts into the air when you come too close. Use the bow from a distance'):
+   t.includes('MOUFLON')?'\u{1F40F} MOUFLON \u00B7 wild mountain sheep. When the heads go up, stop, or the herd runs':t.replace(' \u00B7 a new blocky animal','');
+  if(/MOUFLON|PHEASANT|GROUSE/.test(t))ms=4200;return c.call(this,t,ms);
+ }
+ return c.apply(this,arguments);
+})(showEvent);
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v132={state:()=>({errs:[...errOnceV132,...errOnceV123,...errOnceV121],groups:CRIT_V121.groups.map(G=>({k:G.kind,st:G.state,near:+G.near.toFixed(1),vars:G.members.map(a=>a.varV123).join(''),names:[...new Set(G.members.map(a=>animalNameV42(a)))],fly:Math.max(0,...G.members.map(a=>a.flyV132||0)),rut:G.rutV132?[G.rutV132.ph,G.rutV132.n]:null}))})};
+/* /V132 */
 
 
 
