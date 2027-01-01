@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V132</title>
+<title>Wild Valley — Survival · V133</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -920,6 +920,17 @@ body.wet-hud #raindrops { opacity:1; }
  window.addEventListener('load',function(){setTimeout(function(){if(!B.done&&!B.failed)B.fail(window.THREE?'error':'net','no start');},30000);});
 })();
 </script>
+<script>
+/* V133: textures are drawn on hidden canvases. When Android takes the graphics back (the player leaves the game),
+   canvases kept in graphics memory come back empty: leaves vanish and rocks turn black. Hidden 2D canvases stay in normal memory. */
+(function(){
+ var P=HTMLCanvasElement.prototype,g=P.getContext;
+ P.getContext=function(t,o){
+  if(t==='2d'&&!o&&!this.isConnected)return g.call(this,'2d',{willReadFrequently:true});
+  return arguments.length>1?g.call(this,t,o):g.call(this,t);
+ };
+})();
+</script>
 <div id="errbox"></div>
 <div id="swampwarning" role="status" hidden></div>
 <script>
@@ -1059,13 +1070,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V132</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V133</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V132</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V133</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30357,7 +30368,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V132'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V133'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30399,7 +30410,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V132 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V133 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -37971,6 +37982,320 @@ showEvent=(c=>function(t,ms){
 
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v132={state:()=>({errs:[...errOnceV132,...errOnceV123,...errOnceV121],groups:CRIT_V121.groups.map(G=>({k:G.kind,st:G.state,near:+G.near.toFixed(1),vars:G.members.map(a=>a.varV123).join(''),names:[...new Set(G.members.map(a=>animalNameV42(a)))],fly:Math.max(0,...G.members.map(a=>a.flyV132||0)),rut:G.rutV132?[G.rutV132.ph,G.rutV132.n]:null}))})};
 /* /V132 */
+
+/* ============================================================
+   V133 — OYUNÇUNUN 7 QEYDİ (telefon sınağından).
+   1) Qüllənin yanında ev tikiləndə qüllə yoxa çıxıb oyunçunu 12 m aşağı salırdı.
+   2) Oyundan çıxıb qayıdanda yarpaqlar və daşlar qara qalırdı (kətan toxumaları, baş skriptdən əvvəlki yamaq) və
+      telefon arxa fonda olanda belə "qrafika dayandı" ekranı açılırdı.
+   3) Ox dəyən heyvan titrəmir, hamar istiqamətlə qaçır.
+   4) Pişiklər ox dəyəndən sonra arxa-arxaya sürünmür, maneəni dolanıb qaçır.
+   5) Hər ölüm ehtiyatın üçdə birini aparır.
+   6) Çaqqal hər dəfə ətin dörddə birini oğurlayır.
+   7) Qırmızı gözlü duman canavarları yalnız gecə çıxır, sübh açılanda qaçıb yox olur.
+   ============================================================ */
+const errOnceV133=new Set();
+function safeV133(name,fn){try{return fn();}catch(e){if(!errOnceV133.has(name)){errOnceV133.add(name);console.warn('V133 '+name,e);}}}
+const stV133={runs:0,cats:0,crit:0,bears:0,fogDay:0,fogNight:0,keep:0,deny:0,stolen:0,lost:null,rocks:0,around:0,chase:0};
+
+/* ---------- 1) Qüllə ---------- */
+function towerSiteV133(x,z){for(const t of towersV117.list)if(!t.off&&Math.hypot(x-t.x,z-t.z)<(t.i>0?26:16))return t;return null;}
+buildHouse=(c=>function(){
+ const p=camHolder.position;
+ if(!gameOver&&safeV133('site',()=>towerSiteV133(p.x,p.z))){closeHouseMenu();stV133.deny++;showEvent('\u{1F3F0} Too close to the tower \u00B7 walk a little further away to build your home',3000);return;}
+ return c.apply(this,arguments);
+})(buildHouse);
+towersTickV117=(c=>function(dt){
+ const was=towersV117.list.map(t=>!!t.off),r=c.apply(this,arguments);
+ safeV133('tower',()=>{const p=camHolder.position,W=TW_V117;
+  for(let i=0;i<was.length;i++){const t=towersV117.list[i];if(t.off&&!was[i]&&t.root)keep(t);}
+  function keep(t){
+   // Oyunçu hələ qüllənin üstündə və ya pilləkəndədirsə, qüllə o enənə qədər yerində qalır.
+   if(Math.hypot(p.x-t.x,p.z-t.z)<W.terrace+1&&playerGroundY>t.base+.6){t.off=false;t.root.visible=true;stV133.keep++;}
+  }
+ });
+ return r;
+})(towersTickV117);
+// Qüllənin meydançasına düşən dərə daşları pilləkəni bağlamasın (Valley Keep-də 11-ci pillə bağlı idi).
+valleyStoneBlockedV37=(c=>function(x,z){if(towersV117.list.length&&towerNearV117(x,z,TW_V117.terrace+.6))return false;return c.apply(this,arguments);})(valleyStoneBlockedV37);
+sweepTowerSitesV117=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV133('rocks',()=>{for(const root of valleyRootsV37||[]){let n=0;for(const a of root.userData.rocksV37||[])if(a.sx>.01&&towerNearV117(a.x,a.z,TW_V117.terrace+a.sx*.8)){a.sx=a.sy=a.sz=.001;a.lift=-.5;n++;}
+  if(n){stV133.rocks+=n;refreshValleysV37(root);}}});
+ return r;
+})(sweepTowerSitesV117);
+
+/* ---------- 2) Telefon 3D qrafikanı geri alanda ---------- */
+renderer.domElement.addEventListener('webglcontextlost',()=>{
+ const B=BOOT_V127;clearTimeout(B.lostTimer);clearInterval(B.lostV133);let left=9;
+ // Geri sayım yalnız oyun ekranda olanda gedir: arxa fonda telefon qrafikanı qaytarmır, bu xəta deyil.
+ B.lostV133=setInterval(()=>{if(!B.lost){clearInterval(B.lostV133);return;}if(document.hidden)return;left-=.5;if(left<=0){clearInterval(B.lostV133);B.g.done=false;B.g.fail('lost','context');}},500);
+});
+renderer.domElement.addEventListener('webglcontextrestored',()=>{
+ const B=BOOT_V127;clearInterval(B.lostV133);
+ safeV133('back',()=>{
+  if(B.g.failed==='lost'){B.g.failed='';B.g.done=true;const e=document.getElementById('boot127');if(e){e.className='out';e.style.display='none';}}
+  const t=document.getElementById('pauseText42');if(t&&/Restoring/.test(t.textContent))t.textContent='Ready again \u00B7 tap RESUME.';
+ });
+});
+
+/* ---------- 3) Hamar qaçış: seçilmiş istiqamət yadda qalır, maneə qabaqcadan görünür ---------- */
+const PROBE_V133=[.7,1.6,2.8,4.2];
+function clearV133(a,x,z,ux,uz){
+ let h=terrainHeightAt(x,z),r0=0;
+ for(let i=0;i<PROBE_V133.length;i++){const r=PROBE_V133[i],nx=x+ux*r,nz=z+uz*r;if(wildlifeBlockedV39(a,nx,nz))return i/PROBE_V133.length;const h2=terrainHeightAt(nx,nz);if(Math.abs(h2-h)>.3+(r-r0)*1.25)return i/PROBE_V133.length;h=h2;r0=r;}
+ return 1;
+}
+// Ağacların arasında dar cibdə qalıbsa: ətrafdakı ən yaxın açıq nöqtə (arxası da boş olan).
+function pocketV133(a,x,z,gx,gz){
+ for(const r of [1.3,1.9,2.6,3.4,4.5]){let b=null,bs=-9;for(let k=0;k<16;k++){const A=k*.3927,ux=Math.cos(A),uz=Math.sin(A),nx=x+ux*r,nz=z+uz*r;if(!freeSpotV77(a,nx,nz)||Math.abs(terrainHeightAt(nx,nz)-terrainHeightAt(x,z))>.5+r*.8)continue;const c=clearV133(a,nx,nz,ux,uz);if(c<.5)continue;const s=ux*gx+uz*gz+c;if(s>bs){bs=s;b={x:nx,z:nz};}}if(b)return b;}
+ return null;
+}
+function steerV133(a,gx,gz,speed,dt){
+ const q=a.root.position,gl=Math.hypot(gx,gz)||1;gx/=gl;gz/=gl;
+ let E=a.st133;if(!E||elapsed-E.last>.5)E=a.st133={ang:Math.atan2(-Math.cos(a.root.rotation.y),-Math.sin(a.root.rotation.y)),want:0,t:0,last:0,out:null};
+ E.last=elapsed;E.t-=dt;
+ const dist=speed*dt;let hx,hz;
+ const jam=(E.jam||0)>.25&&!E.out;if(jam)E.out=pocketV133(a,q.x,q.z,gx,gz);
+ if(E.out&&E.jam>0||wildlifeBlockedV39(a,q.x,q.z)){
+  // Maneənin içindədir: ən yaxın boş yerə birbaşa çıxır.
+  if(!E.out||!freeSpotV77(a,E.out.x,E.out.z))E.out=nearestFreeV77(a,q.x,q.z,gx,gz,38);
+  if(E.out){hx=E.out.x-q.x;hz=E.out.z-q.z;const l=Math.hypot(hx,hz)||1;hx/=l;hz/=l;const s=Math.min(l,dist);q.x+=hx*s;q.z+=hz*s;E.ang=Math.atan2(hz,hx);E.t=0;if(l<=dist+.05){E.out=null;E.jam=0;}}else E.jam=0;
+ }else{
+  E.out=null;
+  const step=(x,z)=>{const nx=q.x+x*dist,nz=q.z+z*dist;return !wildlifeBlockedV39(a,nx,nz);};
+  const cx=Math.cos(E.ang),cz=Math.sin(E.ang);
+  if(E.t<=0||clearV133(a,q.x,q.z,cx,cz)<.5){
+   let best=-9,ba=E.ang;
+   for(let k=0;k<16;k++){const A=k*.3927,x=Math.cos(A),z=Math.sin(A),s=(x*gx+z*gz)*.95+(x*cx+z*cz)*.5+(k=>k<.01?-4:k*1.5)(clearV133(a,q.x,q.z,x,z));if(s>best){best=s;ba=A;}}
+   if((cx*gx+cz*gz)*.95+.5+clearV133(a,q.x,q.z,cx,cz)*1.5<best-.15||E.t<-9)E.want=ba;else E.want=E.ang;
+   E.t=.24;
+  }
+  const d=Math.atan2(Math.sin(E.want-E.ang),Math.cos(E.want-E.ang));E.ang+=Math.sign(d)*Math.min(Math.abs(d),dt*7);
+  hx=Math.cos(E.ang);hz=Math.sin(E.ang);
+  if(!step(hx,hz)){const wx=Math.cos(E.want),wz=Math.sin(E.want);if(step(wx,wz)){hx=wx;hz=wz;E.ang=E.want;}else{E.t=0;hx=hz=0;}}
+  E.jam=hx||hz?0:(E.jam||0)+dt;
+  q.x+=hx*dist;q.z+=hz*dist;
+ }
+ if(hx||hz){const w=Math.atan2(-hx,-hz),d=Math.atan2(Math.sin(w-a.root.rotation.y),Math.cos(w-a.root.rotation.y));a.root.rotation.y+=d*Math.min(1,dt*10);return dist;}
+ return 0;
+}
+
+/* ---------- 4) Pişiklər: ox dəyəndə dönüb qaçır, sonra yenidən hücum qurur ---------- */
+function runnerCatV133(a){return isAttackingCatV62(a)&&!a.alphaLionV77&&!a.bossTigerV84&&!a.bossRetreatV84&&!a.hunterV130;}
+hitAnimal=(c=>function(a,dmg,source){
+ const alive=!!(a&&a.hp>0),r=c.apply(this,arguments);
+ if(alive&&a.hp>0&&a.root)safeV133('hit',()=>{
+  a.hit133=elapsed;const q=a.root.position,p=camHolder.position,d=Math.hypot(q.x-p.x,q.z-p.z),b=a.baseScale||1;
+  if(Math.abs(a.root.scale.x-b*.86)<.002)a.root.scale.setScalar(b*.95);               // kəskin sıxılma titrəmə kimi görünürdü
+  if(source!=='melee'&&d>4&&runnerCatV133(a)&&!(a.pcV63&&isPumaChargeV63(a)&&a.pcV63.mode==='flee')){a.run133=THREE.MathUtils.clamp(2.2-d*.045,.95,2)+Math.random()*.3;a.app133=0;stV133.cats++;}
+  if(a.dayBear&&!a.brownV69&&!a.youngBearV108&&source!=='lightning'){if(!a.home133)a.home133=a.homeV38||null;a.mad133=elapsed+11;stV133.bears++;}
+ });
+ return r;
+})(hitAnimal);
+updateCatAttackV62=(c=>function(a,dt){
+ if(a&&a.run133>0&&dt>0&&!gameOver&&!journeying&&a.hp>0&&runnerCatV133(a)){
+  const ok=safeV133('cat',()=>{
+   const q=a.root.position,p=camHolder.position,puma=isPumaChargeV63(a);a.run133-=dt;a.hunting=true;
+   const sp=puma?8.2:Math.max(6.6,Math.min(8,(a.speed||4)*1.5)),m=steerV133(a,q.x-p.x,q.z-p.z,sp,dt)>0?sp:0;
+   if(puma){const S=a.pcV63||(a.pcV63={gait:0,crouch:0,side:1,cd:1,back:0});a.ownYV63=true;q.y=THREE.MathUtils.lerp(q.y,wildlifeSurfaceHeightAt(q.x,q.z)+.02,Math.min(1,dt*14));pumaPoseV63(a,dt,m,'charge');
+    if(a.run133<=0){S.mode='stalk';S.t=.9+Math.random();S.back=0;}}
+   else{const S=a.catAttackV62||(a.catAttackV62={});S.mode='retreat';S.t=0;S.hit=false;a.catFrightV62=0;settleCatV62(a,dt);catPoseV62(a,dt,m,'idle');
+    if(a.run133<=0){S.mode='approach';S.t=0;}}
+   return true;});
+  if(ok)return true;a.run133=0;
+ }
+ const live=a&&dt>0&&a.hp>0&&!gameOver&&!journeying&&a.hunting&&runnerCatV133(a);
+ if(live&&a.app133>0){
+  // Ağac, daş və ya yamac yolu kəsib: maneəni dolanıb oyunçuya yaxınlaşır.
+  const ok=safeV133('around',()=>{
+   const q=a.root.position,p=camHolder.position,d=Math.hypot(p.x-q.x,p.z-q.z),puma=isPumaChargeV63(a);a.app133-=dt;if(d<6.5){a.app133=0;return false;}
+   const sp=Math.max(3.8,Math.min(6,a.speed||4)),m=steerV133(a,p.x-q.x,p.z-q.z,sp,dt)>0?sp:0;
+   if(puma){a.ownYV63=true;q.y=THREE.MathUtils.lerp(q.y,wildlifeSurfaceHeightAt(q.x,q.z)+.02,Math.min(1,dt*14));pumaPoseV63(a,dt,m,'stalk');}
+   else{settleCatV62(a,dt);catPoseV62(a,dt,m,'idle');}
+   return true;});
+  if(ok)return true;
+ }
+ const x=live?a.root.position.x:0,z=live?a.root.position.z:0,r=c.apply(this,arguments);
+ if(live)safeV133('block',()=>{
+  const q=a.root.position,M=a.catAttackV62&&a.catAttackV62.mode,d=Math.hypot(q.x-camHolder.position.x,q.z-camHolder.position.z),go=isPumaChargeV63(a)?a.pcV63&&a.pcV63.mode==='stalk':M==='approach';
+  a.block133=go&&d>7&&Math.hypot(q.x-x,q.z-z)<.6*dt?(a.block133||0)+dt:0;if(a.block133>.35){a.block133=0;a.app133=1.4;stV133.around++;}
+ });
+ return r;
+})(updateCatAttackV62);
+// Qonur ayı həmlələr arasında yerində durmur: oyunçunun ətrafında addımlayır; vurulanda dərhal yeni həmləyə hazırlaşır.
+updateBearChargeV73=(c=>function(b,dt){
+ const yaw=b.root.rotation.y,r=c.apply(this,arguments),C=b.chargeV73;
+ if(dt>0&&C&&C.mode==='recover'&&C.t<1.15)safeV133('bear',()=>{
+  const q=b.root.position,p=camHolder.position,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||1,s=(b.phase||0)>3?1:-1,k=d>11?.7:d<6?-.7:0;
+  if(b.hit133!==undefined&&elapsed-b.hit133<.1){C.mode='windup';C.t=.9;return;}
+  b.root.rotation.y=yaw;steerV133(b,-dz/d*s+dx/d*k,dx/d*s+dz/d*k,2.6,dt);q.y=terrainHeightAt(q.x,q.z);
+ });
+ return r;
+})(updateBearChargeV73);
+// Yaralı heyvan uzaqda da hər kadr yenilənir: seyrək yenilənmə qaçışı kəsik-kəsik göstərirdi.
+lodExemptV90=(c=>function(a){return !!(a&&a.hit133!==undefined&&elapsed-a.hit133<7)||c.apply(this,arguments);})(lodExemptV90);
+
+/* ---------- 5) Qorxan ot yeyənlər: ilişən və ya istiqaməti çırpınan heyvanı hamar qaçış götürür ---------- */
+const watchV133=[];
+// Sürü başçısı və bizon hücumda ikən maneəyə dirənirsə.
+function chasingV133(a){return a.hp>0&&a.root&&a.hit133!==undefined&&elapsed-a.hit133<9&&(a.alphaDeer&&(a.guardT||0)>0&&!a.antlerStrikeV39||a.bison&&a.enraged)&&!rescueSkipV77(a)&&!a.stampedeV69;}
+function fleeingV133(a){return a.spooked&&a.hp>0&&a.root&&!a.critV121&&!a.alphaDeer&&!a.hunting&&!a.enraged&&!a.hunterV130&&!a.stampedeV69&&!rescueSkipV77(a);}
+updateAnimals=(c=>function(dt){
+ watchV133.length=0;
+ if(dt>0&&!journeying&&!flowV42.restoring)safeV133('pre',()=>{
+  const p=camHolder.position;
+  for(const a of animals){
+   if(a.mad133){const q=a.root.position,on=elapsed<a.mad133&&a.hp>0&&Math.hypot(q.x-p.x,q.z-p.z)<60&&!protectedByShelter();
+    // Yuvasından kənardan vurulan ayı yerində donmur: bir müddət oyunçunun üstünə gəlir.
+    if(on){a.homeV38={x:q.x,z:q.z,r:95,kind:'bear'};a.returningV38=false;a.enraged=true;}else{a.mad133=0;if(a.home133)a.homeV38=a.home133;a.home133=null;a.enraged=false;}}
+   const ch=chasingV133(a);if(!ch&&!fleeingV133(a)){if(a.w133)a.w133=null;continue;}
+   const q=a.root.position,d=Math.hypot(q.x-p.x,q.z-p.z);if(d>46){if(a.w133)a.w133.run=0;continue;}
+   const W=a.w133||(a.w133={still:0,fl:0,pd:0,vx:0,vz:0,run:0,x:0,z:0,yaw:0});W.ch=ch;W.x=q.x;W.z=q.z;W.yaw=a.root.rotation.y;watchV133.push(a);
+  }
+ });
+ const r=c.apply(this,arguments);
+ if(watchV133.length)safeV133('post',()=>{
+  const p=camHolder.position;
+  for(const a of watchV133){
+   const W=a.w133;if(!W||!animals.includes(a)||!(W.ch?chasingV133(a):fleeingV133(a)))continue;const q=a.root.position;if(W.ch&&Math.hypot(p.x-q.x,p.z-q.z)<5.5){W.run=W.still=W.fl=0;continue;}
+   if(W.run<=0){
+    const vx=q.x-W.x,vz=q.z-W.z,l=Math.hypot(vx,vz),dy=Math.atan2(Math.sin(a.root.rotation.y-W.yaw),Math.cos(a.root.rotation.y-W.yaw));
+    W.still=l<1.2*dt?W.still+dt:Math.max(0,W.still-dt*2);W.fl=Math.max(0,W.fl-dt*1.5);
+    if(Math.abs(dy)>.05){if(W.pd*dy<0)W.fl++;W.pd=dy;}
+    if(l>.01){if(vx*W.vx+vz*W.vz<0)W.fl+=1.2;W.vx=vx;W.vz=vz;}
+    if(W.still>(W.ch?a.bison?1.25:.45:.22)||W.fl>=(W.ch?3.5:2.6)){W.run=W.ch?1.3:1.8;W.still=W.fl=0;if(W.ch)stV133.chase++;else stV133.runs++;}else continue;
+   }
+   W.run-=dt;const gy=q.y-terrainHeightAt(q.x,q.z);q.x=W.x;q.z=W.z;a.root.rotation.y=W.yaw;
+   const s=W.ch?-1:1,m=steerV133(a,(q.x-p.x)*s,(q.z-p.z)*s,W.ch?Math.max(3.4,Math.min(6,(a.speed||3)*1.1)):Math.max(4.8,Math.min(8,(a.speed||4)*1.25)),dt);
+   if(W.ch&&m>0&&Array.isArray(a.legs))for(let i=0;i<a.legs.length;i++)if(a.legs[i].rotation)a.legs[i].rotation.x=Math.sin(elapsed*10+(i===0||i===3?0:Math.PI))*.5;
+   q.y=terrainHeightAt(q.x,q.z)+THREE.MathUtils.clamp(gy,0,.3);W.vx=q.x-W.x;W.vz=q.z-W.z;
+  }
+ });
+ return r;
+})(updateAnimals);
+// Muflon, tülkü, qırqovul: hər biri öz yolunu tapır, sürünün mərkəzi onların ardınca gedir; ayaqlar həddən artıq sürətlə titrəmir.
+const GAIT_V133={sheep:[7.5,15],cow:[5.4,13],fox:[9,18],hen:[9,20],penguin:[9,18]};
+updateCritV121=(c=>function(a,dt){
+ const G=a&&a.grpV121;
+ if(!G||!(dt>0)||a.hp<=0||G.state!=='flee'||G.water||G.spec.water||G.rutV132&&(G.rutV132.a===a||G.rutV132.b===a))return c.apply(this,arguments);
+ const q=a.root.position,p=camHolder.position,d=Math.hypot(q.x-p.x,q.z-p.z);if(d>70)return c.apply(this,arguments);
+ const x0=q.x,z0=q.z,ox=a.oxV121,oz=a.ozV121,S=G.spec;
+ const m=safeV133('crit',()=>{const cx=G.cx-q.x,cz=G.cz-q.z,cd=Math.hypot(cx,cz),k=cd>S.spread?.35:0;return steerV133(a,(q.x-p.x)/(d||1)+(k?cx/cd*k:0),(q.z-p.z)/(d||1)+(k?cz/cd*k:0),S.run,dt);})||0;
+ const x1=q.x,z1=q.z,yaw=a.root.rotation.y,l=Math.hypot(x1-x0,z1-z0);q.x=x0;q.z=z0;
+ const ux=l>1e-5?(x1-x0)/l:0,uz=l>1e-5?(z1-z0)/l:0;a.oxV121=x0+ux-G.cx;a.ozV121=z0+uz-G.cz;
+ const g=GAIT_V133[a.critV121],w0=a.walkV121,rate=g?S.run*g[0]:0;if(g&&m>0&&rate>g[1])a.walkV121-=dt*(rate-g[1]);
+ const r=c.apply(this,arguments);
+ if(a.walkV121<w0)a.walkV121=w0;
+ a.oxV121=ox;a.ozV121=oz;q.y+=terrainHeightAt(x1,z1)-terrainHeightAt(q.x,q.z);q.x=x1;q.z=z1;a.root.rotation.y=yaw;stV133.crit++;
+ return r;
+})(updateCritV121);
+groupTickV121=(c=>function(G,dt){
+ const was=G.state,r=c.apply(this,arguments);
+ if(!G.spec.water&&(was==='flee'||G.state==='flee')&&G.members.length)safeV133('grp',()=>{
+  let x=0,z=0;for(const a of G.members){x+=a.root.position.x;z+=a.root.position.z;}x/=G.members.length;z/=G.members.length;
+  G.cx=G.tx=x;G.cz=G.tz=z;
+  if(G.state!=='flee')for(const a of G.members){const s=G.spec.spread;a.oxV121=THREE.MathUtils.clamp(a.root.position.x-x,-s,s);a.ozV121=THREE.MathUtils.clamp(a.root.position.z-z,-s,s);}
+ });
+ return r;
+})(groupTickV121);
+
+/* ---------- 6) Ölüm ehtiyatın üçdə birini aparır ---------- */
+const DEATH_V133='wvDeath133';
+const SUPPLY_V133={wood:'\u{1FAB5}',stone:'\u{1FAA8}',reed:'\u{1F33E}',meat:'\u{1F969}',cooked:'\u{1F356}',fish:'\u{1F41F}',herbV53:'\u{1F33F}',applesV73:'\u{1F34E}',honeyV75:'\u{1F36F}',ice:'\u{1F9CA}',fang:'\u{1F9B7}',flintV68:'\u{1F525}',meteor:'\u2604\uFE0F',lightning:'\u26A1',crystalV75:'\u{1F48E}',peltV48:'\u{1F9E5}',fireArrowV50:'\u{1F3F9}',fireBombV76:'\u{1F4A3}',emberV88:'\u2728'};
+function lossV133(v){const L=[];if(v)for(const k in SUPPLY_V133){const n=Math.floor(+v[k]||0),x=n>=2?Math.max(1,Math.floor(n/3)):0;if(x>0)L.push([k,x]);}return L;}
+function lossTextV133(L){return L.slice().sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>SUPPLY_V133[e[0]]+' \u2212'+e[1]).join('  ');}
+function deathFlagV133(v){try{if(v===undefined)return localStorage.getItem(DEATH_V133)==='1';if(v)localStorage.setItem(DEATH_V133,'1');else localStorage.removeItem(DEATH_V133);}catch(e){stV133.mem=!!v;}return !!stV133.mem;}
+// Davam edəndə nə bərpa olunacaq: yoxlama nöqtəsi, ondan yeni yüngül qeyd varsa onun çantası (V82).
+function willRestoreV133(d){let L=null;try{L=JSON.parse(localStorage.getItem(SAVE_PREFIX_V42+'light')||'null');}catch(e){}return L&&L.inv&&L.seed===d.seed&&L.savedAt>(d.savedAt||0)+50?L.inv:d.inv;}
+endGame=(c=>function(){
+ const r=c.apply(this,arguments);
+ safeV133('death',()=>{
+  const d=readSaveV42('safe');if(!flowV42.started||!d||!(d.flow&&d.flow.step>=6))return;
+  deathFlagV133(true);const L=lossV133(willRestoreV133(d)),t=document.getElementById('gameoverText');
+  if(t&&L.length)t.textContent+=' Each death costs one third of your supplies: '+lossTextV133(L).replace(/ \u2212/g,'\u00A0\u2212');
+ });
+ return r;
+})(endGame);
+beginV42=(c=>async function(saved){
+ if(flowV42.restoring)return c.apply(this,arguments);
+ if(!saved)deathFlagV133(false);
+ const r=await c.apply(this,arguments);
+ if(saved&&flowV42.started&&!restoringErrorV42&&deathFlagV133()){
+  deathFlagV133(false);
+  if(flowV42.step>=6)safeV133('pay',()=>{
+   const L=lossV133(inv);for(const [k,x] of L)inv[k]-=x;stV133.lost=L;syncHudV42();safeV133('bag',()=>updateBagV68(true));saveGameV42('Game restored');
+   // Yoxlama nöqtəsi də azalır: ard-arda ölümlər hər dəfə qalanın üçdə birini aparır.
+   const s=readSaveV42('safe');if(s&&s.inv){for(const [k] of L)if(s.inv[k]>inv[k])s.inv[k]=inv[k];localStorage.setItem(SAVE_PREFIX_V42+'safe',encodeSaveV42(s));}
+   if(L.length)setTimeout(()=>showEvent('\u{1F480} You lost a third of your supplies \u00B7 '+lossTextV133(L),4600),1500);
+  });
+ }
+ return r;
+})(beginV42);
+
+/* ---------- 7) Çaqqal: ətin dörddə biri ---------- */
+AI_V130.jackal=(c=>function(a,S){
+ const before=inv.meat|0,carry=S.carry|0,r=c.apply(this,arguments);
+ if(!carry&&(S.carry|0)>0&&before>0)safeV133('theft',()=>{
+  const want=Math.max(1,Math.round(before/4)),took=S.carry;inv.meat=before-want;S.carry=want;HUNT_V130.stolen+=want-took;stV133.stolen+=want;updateMeatHud();
+  showEvent('\u{1F43E} A jackal stole '+want+(before>=3?' meat, a quarter of your stock':' meat')+'! \u00B7 hit the thief before it gets away',3600);
+ });
+ return r;
+})(AI_V130.jackal);
+// Böyük oğurluq geri alınanda yerə ən çox 6 parça düşür, qalanı birbaşa çantaya qayıdır.
+hitAnimal=(c=>function(a){
+ const S=a&&a.hunterV130==='jackal'&&a.hp>0?a.H130:null,extra=S&&S.carry>6?S.carry-6:0;
+ if(extra){S.carry=6;inv.meat+=extra;HUNT_V130.returned+=extra;updateMeatHud();}
+ return c.apply(this,arguments);
+})(hitAnimal);
+
+/* ---------- 8) Qırmızı gözlü canavarlar gündüz olmur ---------- */
+const fogV133={owed:0,night:-1,wait:25};
+function fogDayV133(){return !isNight();}
+updateDirectorV42=(c=>function(dt){
+ safeV133('fogSwap',()=>{
+  const D=directorV42;if(!fogDayV133())return;
+  const calm=()=>season==='winter'?'blizzard':'rain';
+  for(const e of D.queue)if(e&&e.kind==='fogHunt'){e.kind=calm();fogV133.owed++;}
+  if(D.pending&&D.pending.kind==='fogHunt'){D.pending.kind=calm();fogV133.owed++;}
+  if(D.active&&D.active.kind==='fogHunt')D.active.left=Math.min(D.active.left,0);
+  if(!D.active&&!D.pending&&!(D.recovery>0)&&!D.queue.length&&D.cycle>=2&&D.wait-dt<=0){
+   const w=season==='winter',n=w?6:8;if((w||campaignStageIndex()>=2)&&(D.cycle-2)%n===1){D.queue.push({kind:calm(),duration:24});fogV133.owed++;stV133.fogDay++;}
+  }
+ });
+ return c.apply(this,arguments);
+})(updateDirectorV42);
+// Gündüz növbəsi çatan duman ovu gecəyə saxlanılır: yalnız adi canavar gecəsində, oyunçu döyüşdə deyilkən.
+function fogNightV133(dt){
+ const D=directorV42,n=nightsSurvived;if(!fogV133.owed||!isNight()||fogV133.night===n||D.active||D.pending||D.recovery>0||flowV42.step<6||journeying||gameOver)return;
+ if(quietNightV107()||leopardNightV107()||combatNearV42()||enemies.length>2||enemies.some(e=>WOLF_TIERS[e.tier]&&WOLF_TIERS[e.tier].boss)||protectedByShelter())return;
+ fogV133.wait-=dt;if(fogV133.wait>0)return;fogV133.wait=25;fogV133.night=n;fogV133.owed=0;stV133.fogNight++;
+ D.active={kind:'fogHunt',left:38};D.launching=true;try{clearFogWolvesV43();setWeatherV41('fog',38,true);}finally{D.launching=false;}D.cycle++;
+}
+updateFogWolfV43=(c=>function(a,dt){
+ if(!(dt>0)||!fogDayV133())return c.apply(this,arguments);
+ // Sübh: dönüb qaçır, kiçilir, toz içində yox olur.
+ a.dawn133=(a.dawn133||0)+dt;a.hunting=false;const q=a.root.position,p=camHolder.position;
+ safeV133('dawn',()=>steerV133(a,q.x-p.x,q.z-p.z,7.5,dt));q.y=terrainHeightAt(q.x,q.z)+.55;
+ a.root.scale.setScalar(Math.max(.05,(a.baseScale||1)*(1-a.dawn133/1.8)));
+ for(let i=0;i<(a.legs||[]).length;i++)a.legs[i].rotation.x=Math.sin(elapsed*14+i*1.6)*.6;
+ if(a.dawn133>1.7)a.gone133=true;
+})(updateFogWolfV43);
+clearFogWolvesV43=(c=>function(){if(fogDayV133()&&!flowV42.restoring&&!journeying){threatsV43.fogWait=6;threatsV43.fogNotice=false;return;}return c.apply(this,arguments);})(clearFogWolvesV43);
+spawnFogWolfV43=(c=>function(){return fogDayV133()?null:c.apply(this,arguments);})(spawnFogWolfV43);
+spawnFogPredatorsV70=(c=>function(){const r=c.apply(this,arguments);if(fogDayV133())for(const a of [...animals])if(a.fogWolfV43)removeAnimal(a);return r;})(spawnFogPredatorsV70);
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0&&!flowV42.restoring)safeV133('fog',()=>{for(let i=animals.length-1;i>=0;i--){const a=animals[i];if(a&&a.gone133){const q=a.root.position;rockDustV40(q.x,q.y+.4,q.z,2);removeAnimal(a);}}fogNightV133(dt);});
+ return r;
+})(updateAnimals);
+showEvent=(c=>function(t,ms){
+ if(typeof t==='string'&&t.includes('Wolves and the saber tiger hunt in the fog!')&&fogDayV133())return c.call(this,t.replace('Wolves and the saber tiger hunt in the fog!','A saber tiger may hunt in the fog!'),ms);
+ return c.apply(this,arguments);
+})(showEvent);
+
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v133={st:()=>({...stV133,owed:fogV133.owed,errs:[...errOnceV133,...errOnceV130,...errOnceV117]}),fog:fogV133,loss:lossV133,flag:deathFlagV133};
+/* /V133 */
 
 
 
