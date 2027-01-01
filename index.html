@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<title>Wild Valley — Survival · V129</title>
+<title>Wild Valley — Survival · V130</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
   html,body { height:100%; overflow:hidden; background:#12101a; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -1059,13 +1059,13 @@ body.wet-hud #raindrops { opacity:1; }
 <div id="worldPin42" hidden><span>TARGET</span><b>↓</b></div><div id="controlCue42" hidden><span></span><b>↓</b></div><div id="swipeCue42" hidden><span>↔</span><b>SWIPE TO LOOK</b></div>
 <div id="hazard42" role="status" hidden></div><div id="noise42" role="status" hidden></div>
 <div id="pausePanel42" role="dialog" aria-modal="true" aria-labelledby="pauseTitle42" hidden>
- <div class="panel42"><span class="eyebrow42">WILD VALLEY · V129</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
+ <div class="panel42"><span class="eyebrow42">WILD VALLEY · V130</span><h2 id="pauseTitle42">Paused</h2><p id="pauseText42">Game time and dangers are paused.</p>
  <button id="resume42">CONTINUE</button><button id="saveButton42" class="secondary42">SAVE GAME</button>
  <button id="export42" class="secondary42">EXPORT SAVE FILE</button><button id="pauseNew42" class="secondary42">NEW GAME</button>
  <small>Esc / Ⅱ to pause. Progress is saved in this browser. Export your save to move to another device.</small></div>
 </div>
 <div id="start">
- <span class="eyebrow42">60 DAYS OF SURVIVAL · V129</span><h1>Wild Valley</h1>
+ <span class="eyebrow42">60 DAYS OF SURVIVAL · V130</span><h1>Wild Valley</h1>
  <p class="intro42">First wood. First shelter. First night.<br>Learn a new skill with every step.</p>
  <button id="continue42" hidden>CONTINUE</button><button id="new42">NEW GAME</button>
  <button id="import42" class="secondary42">IMPORT SAVE FILE</button>
@@ -30357,7 +30357,7 @@ function logErrV98(stage,e){
  let it=L.list.find(x=>x.stage===stage&&x.msg===msg&&!x.old);
  if(!it){
   let pos=[0,0];try{pos=[Math.round(camHolder.position.x),Math.round(camHolder.position.z)];}catch(_){}
-  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V129'};
+  it={stage,msg,stack:String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\/\/[^)\s]*\//g,'')).join(' | ').slice(0,260),n:0,v:'V130'};
   try{it.day=campaignDay();it.hour=+gameHourFloat().toFixed(1);it.pos=pos;it.season=season;it.step=flowV42.step;it.diff=diffV92.mode;it.gfx=gfxV80.level;}catch(_){}
   L.list.push(it);if(L.list.length>12)L.list.shift();console.warn('V98 stage '+stage,e);L.saveCd=0;
  }
@@ -30399,7 +30399,7 @@ function buildDiagV98(){
   box=document.createElement('div');box.id='diag98';box.innerHTML='<div class="t"><span>DIAGNOSTICS</span><button type="button" id="diagCopy98">COPY</button><button type="button" id="diagClear98">CLEAR</button></div><pre></pre>';
   panel.insertBefore(box,panel.querySelector('small'));
   for(const ev of ['pointerdown','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V129 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
+  document.getElementById('diagCopy98').addEventListener('click',()=>{const t='Wild Valley V130 diagnostics\n'+diagTextV98();const done=()=>{document.getElementById('diagCopy98').textContent='COPIED';setTimeout(()=>{const b=document.getElementById('diagCopy98');if(b)b.textContent='COPY';},1600);};
    try{navigator.clipboard.writeText(t).then(done,()=>{});}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){}}});
   document.getElementById('diagClear98').addEventListener('click',()=>{errLogV98.list.length=0;try{localStorage.removeItem('wvErrLogV98');}catch(_){ }buildDiagV98();});
  }
@@ -37157,6 +37157,384 @@ function remodelTickV129(){
 updateAnimals=(c=>function(dt){const r=c.apply(this,arguments);safeV129('landTick',()=>landTickV129(dt||0));safeV129('wonder',()=>wonderTickV129(dt||0));remodelTickV129();return r;})(updateAnimals);
 if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v129={L:LAND_V129,S:SNOW_V129,W:WONDER_V129,A:REMODEL_V129,start:k=>{endWonderV129();return startWonderV129(k);},stop:endWonderV129,state:()=>({errs:[...errOnceV129],runs:LAND_V129.runs,job:LAND_V129.job&&LAND_V129.job.ph,snow:+SNOW_V129.k.toFixed(2),patched:LAND_V129.patched,wonder:WONDER_V129.cur?[WONDER_V129.cur.kind,+WONDER_V129.cur.t.toFixed(1),WONDER_V129.cur.ready,WONDER_V129.cur.f]:null,models:REMODEL_V129.kinds,modelFail:REMODEL_V129.fail,seen:WONDER_V129.count,cd:+WONDER_V129.cd.toFixed(1)})};
 /* /V129 */
+
+/* ============================================================
+   V130 — VƏHŞİ OVÇULAR: DAHA SIX VƏ DAHA ÇƏTİN RASTLAŞMALAR.
+   Ölçü (V129): gündüzlərin yarıdan çoxunda oyunçuya heç bir yırtıcı yaxınlaşmırdı.
+   1) OV RİTMİ: oyunçu uzun müddət təhlükəsiz gəzəndə növbəti ovçu gəlir. Fasilə günlə qısalır
+      (3-cü gün ~72 s, 25-ci gündən ~38 s), Hard-da daha qısa. 1–2-ci gün, Peaceful, sakit gecə, ev/ocaq
+      yanı, can az olanda, böyük hadisə və söhbət vaxtı gəlmir.
+   2) Dörd yeni heyvan — hər birinin öz həlli var (hamısı "qaç və vur" deyil):
+      · ÇAQQAL dəstəsi: növbə ilə şığıyır, çiy əti OĞURLAYIB qaçır. Oğrunu vur — ət qayıdır. Ocaqdan qorxur.
+      · GÜRZƏ: yolda qıvrılıb yatır, əvvəl zınqırovunu çalır. Geri çəkil — toxunmur. Sancsa zəhər (🌿 ot sağaldır).
+      · SIĞIN: xəbərdarlıq edir, sonra düz xətlə şığıyır. Ağaca və ya qayaya çırpılsa gicəllənir — 2 qat zərbə.
+      · KÖLGƏ PANTER: baxanda donur, arxanı çevirəndə yaxınlaşır. Gözünü çəkmə — çəkilib gedir.
+      Kub görünüşlüdürlər, ona görə yalnız Blocky rejimində; Normal rejimdə ritm puma və leopardla işləyir.
+   3) Mövcud gündüz pişikləri (puma, leopard, vaşaq) 9-cu gündən sonra tədricən güclənir.
+   ============================================================ */
+const errOnceV130=new Set();
+function safeV130(name,fn){try{return fn();}catch(e){if(!errOnceV130.has(name)){errOnceV130.add(name);console.warn('V130 '+name,e);try{logErrV98('V130 '+name,e);}catch(_){}}}}
+
+const HUNT_V130={lull:0,need:0,chk:0,last:'',hint:{},count:{},packs:[],warmed:false,boosted:0,stolen:0,returned:0,stuns:0,stared:0,bites:0,poison:{n:0,t:0,el:null},why:''};
+const SPEC_V130={
+ jackal:{name:'Jackal',icon:'\u{1F43E}',r:.5,meat:2,walk:3.2,run:8.6},
+ viper:{name:'Rattle viper',icon:'\u{1F40D}',r:.38,meat:1,walk:1.5,run:3.4},
+ moose:{name:'Bull moose',icon:'\u{1F98C}',r:1.05,meat:7,walk:2.1,run:10.4},
+ panther:{name:'Shadow panther',icon:'\u{1F441}\uFE0F',r:.72,meat:4,walk:3.4,run:6.4}
+};
+const hardV130=()=>diffV92.mode==='hard';
+function statV130(kind){
+ const d=campaignDay(),k=hardV130()?1.25:1,f=(b,s,m)=>Math.round(Math.min(m,b+d*s)*k);
+ return kind==='jackal'?{hp:f(3,.06,7),dmg:Math.round(Math.min(10,5+d*.12))}:kind==='viper'?{hp:f(2,.04,4),dmg:Math.round(Math.min(11,6+d*.1))}:
+  kind==='moose'?{hp:f(14,.3,30),dmg:Math.round(Math.min(30,17+d*.25))}:{hp:f(8,.2,18),dmg:Math.round(Math.min(28,16+d*.25))};
+}
+
+/* ---------- 1) Modellər (V129 qutuları) ---------- */
+const EYE_V130={mat:null};
+function eyeMatV130(){if(!EYE_V130.mat){EYE_V130.mat=new THREE.MeshBasicMaterial({color:0xC8FF4A,fog:false});EYE_V130.mat.userData.shared=true;EYE_V130.mat.userData.pixV86=true;}return EYE_V130.mat;}
+function addV130(parent,key,list,x,y,z){const m=boxesV129(list,'h130:'+key);m.position.set(x||0,y||0,z||0);parent.add(m);return m;}
+const BUILD_V130={
+ jackal(root){
+  const w=season==='winter',C=w?0xCFC4AE:0xC08A4E,S=w?0x8E8678:0x40342B,L=w?0xF1ECDF:0xE8D2A8,K=0x17110D,v=w?'w':'';
+  addV130(root,'jB'+v,[[.3,.34,.5,0,.63,-.2,C],[.26,.28,.5,0,.61,.2,C],[.32,.1,.86,0,.78,.02,S],[.2,.07,.72,0,.47,0,L],[.22,.3,.3,0,.77,-.46,C,[.5]],[.14,.24,.08,0,.66,-.5,L,[.2]]]);
+  const head=addV130(root,'jH'+v,[[.25,.22,.26,0,0,-.08,C],[.14,.11,.26,0,-.045,-.3,L],[.12,.05,.22,0,.025,-.28,C],[.07,.055,.04,0,0,-.44,K],[.2,.08,.1,0,-.09,-.12,L],
+   ...mirV129([[.1,.27,.05,.09,.22,0,C,[0,0,-.2]],[.055,.18,.02,.09,.2,-.03,0x8A5A4A,[0,0,-.2]],[.055,.045,.02,.075,.04,-.215,0xFFC93E],[.026,.045,.02,.068,.04,-.222,K],[.02,.05,.02,.045,-.11,-.4,0xF8F4E8]])],0,.92,-.58);
+  const loot=addV130(head,'jLoot',[[.24,.13,.15,0,-.1,-.38,0xB23A30],[.06,.07,.3,.06,-.09,-.38,0xF2E8D6,[0,.9]]]);loot.visible=false;
+  const tail=addV130(root,'jT'+v,[[.1,.1,.32,0,-.07,.13,C,[-.5]],[.13,.13,.2,0,-.2,.32,S,[-.5]]],0,.7,.44);
+  const leg=f=>mirV129([[.09,.3,.12,.1,-.13,0,C],[.07,.26,.08,.1,-.36,f?0:.02,S],[.09,.06,.13,.1,-.47,-.02,K]]);
+  return {head,tail,loot,legs:[addV130(root,'jF'+v,leg(1),0,.5,-.3),addV130(root,'jR'+v,leg(0),0,.5,.34)]};
+ },
+ panther(root){
+  const C=0x16151C,H=0x2B2936,R=0x0B0A0F,W=0xE9E4DA;
+  addV130(root,'pB',[[.4,.44,.72,0,.74,-.24,C],[.37,.4,.72,0,.74,.36,C],[.43,.14,.4,0,.96,-.34,H],[.3,.07,1.04,0,.52,.06,H],[.3,.34,.34,0,.88,-.64,C,[.4]],[.12,.04,1.1,0,.98,.1,R],
+   ...mirV129([[.02,.1,.14,.203,.82,-.36,H],[.02,.08,.1,.203,.66,-.14,H],[.02,.09,.13,.188,.82,.2,H],[.02,.1,.1,.188,.66,.42,H],[.02,.07,.1,.188,.86,.52,H]])]);
+  const head=addV130(root,'pH',[[.34,.3,.32,0,0,-.1,C],[.21,.15,.17,0,-.065,-.32,H],[.1,.05,.03,0,0,-.41,0x4A3038],[.16,.05,.1,0,-.15,-.3,R],...mirV129([[.1,.12,.06,.12,.2,-.02,C],[.055,.07,.02,.12,.19,-.055,0x4A3038],[.12,.035,.05,.095,.085,-.26,R,[0,0,.2]],[.026,.09,.026,.06,-.16,-.37,W]])],0,1.02,-.82);
+  const eg=boxGeoV129(mirV129([[.085,.05,.02,.092,.035,-.268,0xffffff]]),'h130:pE'),eyes=new THREE.Mesh(eg,eyeMatV130());eyes.castShadow=false;eyes.userData.eyeV130=true;head.add(eyes);
+  const tail=addV130(root,'pT',[[.09,.09,.56,0,-.08,.25,C,[-.3]],[.085,.085,.5,0,-.1,.72,C,[.25]],[.1,.1,.14,0,.02,1,R]],0,.9,.68);
+  const leg=f=>mirV129([[.15,.36,.2,.125,-.14,0,C],[.11,.3,.13,.125,-.42,f?-.01:.03,C],[.15,.08,.21,.125,-.56,-.04,H]]);
+  return {head,tail,eyes,legs:[addV130(root,'pF',leg(1),0,.6,-.42),addV130(root,'pR',leg(0),0,.6,.52)]};
+ },
+ moose(root){
+  const C=0x5B3E2A,D=0x3E2A1D,D2=0x2A1C14,L=0x9A8468,A=0xCDB58A,A2=0xE6D6B4,K=0x120E0B;
+  addV130(root,'mB',[[.8,.9,1,0,1.52,-.42,C],[.7,.74,1.14,0,1.47,.5,C],[.54,.32,.7,0,2.06,-.44,D],[.5,.14,1.2,0,1.88,.42,D],[.6,.12,1.7,0,1.06,.05,D2],[.5,.62,.84,0,1.82,-1.04,D,[.36]],[.82,.4,.5,0,1.2,-.5,D2],[.16,.22,.08,0,1.56,1.1,D2]]);
+  const head=addV130(root,'mH',[[.36,.4,.42,0,0,-.14,D],[.29,.33,.52,0,-.11,-.52,C],[.33,.31,.27,0,-.17,-.86,D],[.25,.08,.2,0,-.33,-.8,L],[.1,.44,.18,0,-.44,-.14,D2],[.3,.1,.3,0,.22,-.1,D2],
+   ...mirV129([[.03,.1,.1,.18,.07,-.25,0xF0DCA8],[.03,.06,.06,.19,.065,-.26,K],[.03,.07,.08,.16,-.14,-.95,K],[.1,.24,.07,.25,.2,.08,C,[0,0,-.9]],[.4,.1,.12,.34,.3,-.04,A,[0,0,.25]],[.56,.08,.54,.76,.5,.04,A,[0,0,.5]],[.5,.03,.48,.75,.545,.04,A2,[0,0,.5]],
+    [.08,.3,.08,1,.82,-.2,A2,[0,0,-.15]],[.08,.34,.08,1.04,.86,.04,A2,[0,0,-.2]],[.08,.28,.08,.98,.8,.28,A2,[0,0,-.15]],[.08,.24,.08,.72,.68,-.26,A2,[-.5]],[.08,.08,.34,.5,.38,-.3,A2,[.35]]])],0,2.02,-1.42);
+  const h=1.12,leg=legV129(h,.2,D,L,K,{fh:.14}),at=(x,z,i)=>addV130(root,'mL',leg,x,h,z);
+  return {head,legs4:[at(-.26,-.62),at(.26,-.62),at(-.25,.8),at(.25,.8)]};
+ },
+ viper(root){
+  const C=0x9C8A4A,D=0x4E3B22,L=0xD9CB92,K=0x14100A,coil=[],long=[];
+  for(let i=0;i<9;i++){const a=i/9*6.283;coil.push([.2,.17,.3,Math.cos(a)*.36,.085,Math.sin(a)*.36,i%2?D:C,[0,-a,0]]);}
+  for(let i=0;i<6;i++){const a=i/6*6.283+.4;coil.push([.17,.15,.26,Math.cos(a)*.19,.23,Math.sin(a)*.19,i%2?C:D,[0,-a,0]]);}
+  for(let i=0;i<10;i++){const t=i/9,w=.15-.09*Math.max(0,t-.45);long.push([w,w*.8,.25,Math.sin(i*1.25)*.17,.07,-.55+i*.2,i%2?D:C,[0,Math.cos(i*1.25)*.7,0]]);}
+  const B=addV130(root,'vC',coil),S=addV130(root,'vS',long);S.visible=false;
+  const neck=addV130(root,'vN',[[.12,.12,1,0,0,.5,C],[.07,.125,1,0,-.004,.5,L]],0,.3,0);
+  const head=addV130(root,'vH',[[.24,.11,.18,0,.01,-.02,D],[.19,.1,.28,0,0,-.14,C],[.13,.03,.26,0,.06,-.12,D],[.17,.03,.24,0,-.06,-.13,L],[.015,.01,.16,0,-.03,-.34,0xC4302B],...mirV129([[.03,.045,.06,.1,.035,-.16,0xFFC93E],[.032,.045,.016,.1,.035,-.165,K],[.018,.06,.018,.05,-.08,-.25,0xF8F4E8]])],0,.52,-.1);
+  const tail=addV130(root,'vT',[[.06,.26,.06,0,.11,0,C],[.085,.06,.085,0,.25,0,L],[.07,.05,.07,0,.305,0,D],[.06,.05,.06,0,.355,0,L]],.3,.1,.34);
+  return {coil:B,long:S,neck,head,tail};
+ }
+};
+function makeV130(kind,x,z,pack){
+ const root=new THREE.Group(),p=camHolder.position,S=SPEC_V130[kind],T=statV130(kind);root.userData.noOptV78=true;root.userData.blockyV85=true;
+ const P=BUILD_V130[kind](root),s=kind==='moose'?1:kind==='panther'?1.18:kind==='viper'?1.12:.98+Math.random()*.14;
+ root.userData.meshCountV85=meshCountV121(root);root.scale.setScalar(s);root.position.set(x,terrainHeightAt(x,z),z);root.rotation.y=Math.atan2(-(p.x-x),-(p.z-z));scene.add(root);
+ const a={root,hp:T.hp,maxHp:T.hp,damage:T.dmg,meat:S.meat,speed:S.run,attackCd:0,hunterV130:kind,P130:P,H130:{m:'approach',t:.6+Math.random(),cd:0,side:Math.random()<.5?1:-1,age:0,seen:0,fails:0,gait:Math.random()*6,x:0,z:0,left:0,hit:false,ping:0,carry:0,lift:0,ext:0},
+  packV130:pack||null,nightStay:true,ownYV63:true,optimizedV43:true,sizedV55:true,plumpedV66:true,baseScale:s,phase:Math.random()*6.283,wander:0};
+ animals.push(a);HUNT_V130.count[kind]=(HUNT_V130.count[kind]||0)+1;return a;
+}
+
+/* ---------- 2) Səslər ---------- */
+function sYipV130(v=.3){safeV130('yip',()=>{const a=actx(),out=sfxOutV54();for(let i=0;i<4;i++){const t=a.currentTime+i*.13,o=a.createOscillator(),g=a.createGain();o.type='triangle';const f=680+Math.random()*240;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.7,t+.05);o.frequency.exponentialRampToValueAtTime(f*.8,t+.11);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(out);o.start(t);o.stop(t+.14);}});}
+function sRattleV130(v=.25){safeV130('rattle',()=>{const a=actx(),t=a.currentTime,s=noiseSrcV54('white',1.4),f=a.createBiquadFilter(),g=a.createGain(),m=a.createGain(),l=a.createOscillator(),lg=a.createGain();f.type='bandpass';f.frequency.value=5200;f.Q.value=1.6;m.gain.value=.5;l.type='square';l.frequency.value=34;lg.gain.value=.5;l.connect(lg).connect(m.gain);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+.7);g.gain.exponentialRampToValueAtTime(.0001,t+.95);s.connect(f).connect(m).connect(g).connect(sfxOutV54());s.start(t,Math.random()*.5);l.start(t);s.stop(t+1);l.stop(t+1);});}
+function sTwigV130(){safeV130('twig',()=>{const a=actx(),t=a.currentTime,s=noiseSrcV54('white',1),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=1500;f.Q.value=2;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);s.connect(f).connect(g).connect(sfxOutV54());s.start(t,Math.random()*.5);s.stop(t+.1);});}
+
+/* ---------- 3) Ortaq köməkçilər ---------- */
+function hintV130(k,text,ms){const H=HUNT_V130.hint,n=H[k]|0;H[k]=n+1;if(n<2||elapsed-(H['t_'+k]||-999)>240){H['t_'+k]=elapsed;showEvent(text,ms||4200);return true;}return false;}
+function pingV130(a,label,dt){const S=a.H130;S.ping-=dt;if(S.ping>0)return;S.ping=.2;const q=a.root.position;threatPingV44(label,q.x,q.z,.35);}
+function safeSpotV130(){return protectedByShelter()||nearestFireDist()<FIRE.radius*.75;}
+function seenV130(q,d){if(d>46)return false;camera.getWorldDirection(fwd);const l=Math.hypot(fwd.x,fwd.z)||1,p=camHolder.position;return ((q.x-p.x)*fwd.x+(q.z-p.z)*fwd.z)/(l*Math.max(.01,d))>.66;}
+function setV130(a,m,t){a.H130.m=m;a.H130.t=t||0;}
+function lockV130(a,lead,over){const q=a.root.position,p=camHolder.position,S=a.H130,tx=p.x+playerVelV44.x*lead-q.x,tz=p.z+playerVelV44.z*lead-q.z,l=Math.hypot(tx,tz)||1;S.x=tx/l;S.z=tz/l;S.left=l+over;S.hit=false;}
+// Kilidlənmiş düz xətt: yol axtarışı istiqaməti dəyişmir. 0 — sərbəst, 1 — bərk maneə, 2 — su/uçurum.
+function rushV130(a,sp,dt){
+ const q=a.root.position,S=a.H130,nx=q.x+S.x*sp*dt,nz=q.z+S.z*sp*dt;
+ if(onWaterAt(nx,nz)||Math.abs(terrainHeightAt(nx,nz)-terrainHeightAt(q.x,q.z))>.3+sp*dt*1.3)return 2;
+ if(wildlifeBlockedV39(a,nx,nz))return 1;
+ q.x=nx;q.z=nz;S.left-=sp*dt;turnCreatureToward(a.root,S.x,S.z,dt,20);return 0;
+}
+function touchV130(a,ox,oz,reach){const q=a.root.position,p=camHolder.position,sx=q.x-ox,sz=q.z-oz,sl=sx*sx+sz*sz||1e-6,t=THREE.MathUtils.clamp(((p.x-ox)*sx+(p.z-oz)*sz)/sl,0,1);return Math.hypot(p.x-(ox+sx*t),p.z-(oz+sz*t))<reach&&Math.abs(p.y-terrainHeightAt(q.x,q.z))<2.8&&!gameOver;}
+function biteV130(a,cause,knock){HUNT_V130.bites++;const S=a.H130;S.hit=true;hurtPlayer(protectedByShelter()?Math.ceil(a.damage*.3):a.damage,cause);knockPlayerV44(S.x,S.z,knock);shake=Math.max(shake,.3);}
+
+/* ---------- 4) Zəhər ---------- */
+function poisonV130(n){const Z=HUNT_V130.poison;Z.n=Math.max(Z.n,n);Z.t=1.3;
+ if(!Z.el){const e=Z.el=document.createElement('div');e.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(96,160,40,.5) 100%)';document.body.appendChild(e);}
+ showEvent('\u2620\uFE0F POISONED \u00B7 '+((inv.herbV53||0)>0?'eat a \u{1F33F} herb to cure it':'it wears off in a few seconds \u2014 a \u{1F33F} herb cures it at once'),3200);}
+function poisonTickV130(dt){
+ const Z=HUNT_V130.poison;if(Z.n<=0){if(Z.el&&Z.el.style.opacity!=='0')Z.el.style.opacity='0';return;}
+ if(gameOver||journeying){Z.n=0;return;}
+ if(Z.el.style.opacity!=='1')Z.el.style.opacity='1';
+ Z.t-=dt;if(Z.t>0)return;Z.t=1.3;Z.n--;
+ if(playerHealth>9){playerHealth=Math.max(8,playerHealth-Math.max(1,Math.round(2*diffCfgV92().taken)));flowV42.sinceDamage=0;updateHealth();}   // zəhər tək başına öldürmür
+}
+eatHerbV53=(c=>function(){const n=inv.herbV53|0,r=c.apply(this,arguments);if((inv.herbV53|0)<n&&HUNT_V130.poison.n>0){HUNT_V130.poison.n=0;showEvent('\u{1F33F} Poison cured',1800);}return r;})(eatHerbV53);
+
+/* ---------- 5) Davranışlar ---------- */
+function leaveV130(a,dt,d,dx,dz,sp){const v=wildlifeStepV39(a,-dx,-dz,sp,dt)>0?sp:0;if(d>75||d>32&&!inViewV77(a.root.position))a.goneV130=true;return v;}
+const AI_V130={
+ jackal(a,S,dt,d,dx,dz){
+  const K=a.packV130,q=a.root.position,run=a.speed;let v=0;const safe=safeSpotV130();
+  if(S.m==='leave')return leaveV130(a,dt,d,dx,dz,S.carry?run*.86:run);
+  if(S.m==='rush'){
+   const ox=q.x,oz=q.z,b=rushV130(a,run*1.28,dt);v=run*1.28;
+   if(!S.hit&&touchV130(a,ox,oz,1.35)){
+    biteV130(a,'Jackal bite',.35);const n=Math.min(2,inv.meat|0);
+    if(n>0){inv.meat-=n;updateMeatHud();S.carry=n;a.P130.loot.visible=true;HUNT_V130.stolen+=n;K.turn=null;setV130(a,'leave');sYipV130(.34);showEvent('\u{1F43E} A jackal stole '+n+' meat! \u00B7 hit the thief before it gets away',3400);return v;}
+   }
+   if(b||S.left<=0||S.hit){K.turn=null;K.gap=hardV130()||campaignDay()>=20?.5:.95;setV130(a,'back',1.1+Math.random()*.6);S.cd=1.6+Math.random();}
+   return v;
+  }
+  if(S.m==='wind'){turnCreatureToward(a.root,dx,dz,dt,12);pingV130(a,'JACKAL',dt);if(safe){K.turn=null;setV130(a,'approach');}else if(S.t<=0){lockV130(a,.22,3.6);setV130(a,'rush');}return 0;}
+  if(S.m==='back'){v=wildlifeStepV39(a,-dx-dz*S.side*.6,-dz+dx*S.side*.6,run*.72,dt)>0?run*.72:0;if(S.t<=0)setV130(a,'approach',.2);return v;}
+  const want=safe?FIRE.radius*.75+5:9+a.idx130%2*1.6;
+  if(d>want+7){const s=S.side*Math.min(6,d*.25);return wildlifeStepV39(a,dx-dz/d*s,dz+dx/d*s,run*(d>30?1:.8),dt)>0?run*.8:0;}
+  const rad=d<want-1.5?-.9:d>want+1.5?.8:0;v=wildlifeStepV39(a,-dz/d*S.side+dx/d*rad,dx/d*S.side+dz/d*rad,run*.5,dt)>0?run*.5:0;if(!v)S.side*=-1;
+  if(!safe&&!K.turn&&K.gap<=0&&S.cd<=0&&d<13){K.turn=a;setV130(a,'wind',.46);if(Math.random()<.6)sYipV130(.2);}
+  return v;
+ },
+ viper(a,S,dt,d,dx,dz){
+  const q=a.root.position,day=campaignDay();let v=0;S.ext=Math.max(0,S.ext-dt*3.2);
+  if(S.m==='leave')return leaveV130(a,dt,d,dx,dz,a.speed);
+  if(S.m==='strike'){
+   S.ext=Math.min(1,S.ext+dt*13);
+   if(!S.hit&&S.ext>.55){const fx=-Math.sin(a.root.rotation.y),fz=-Math.cos(a.root.rotation.y),al=dx*fx+dz*fz,lt=Math.abs(-dx*fz+dz*fx);
+    if(al>0&&al<2.45&&lt<.62&&Math.abs(camHolder.position.y-q.y)<2.4){S.x=fx;S.z=fz;biteV130(a,'Viper bite',.5);if(!protectedByShelter())poisonV130(hardV130()?7:5);S.hit=true;}}
+   if(S.t<=0){S.cd=1.7+Math.random()*.6;S.fails++;setV130(a,S.hit||S.fails>=3?'leave':'rattle',0);}
+   return 0;
+  }
+  if(S.m==='wind'){if(S.t>.14)turnCreatureToward(a.root,dx,dz,dt,14);if(S.t<=0){S.hit=false;setV130(a,'strike',.3);}pingV130(a,'VIPER',dt);return 0;}
+  if(S.m==='rattle'){
+   turnCreatureToward(a.root,dx,dz,dt,9);pingV130(a,'VIPER',dt);S.rat=(S.rat||0)-dt;if(S.rat<=0){S.rat=.95;sRattleV130(.12+.2*Math.max(0,1-d/8));}
+   if(d>9.5){setV130(a,'approach');S.fails=0;return 0;}
+   if(d<2.5&&S.cd<=0){setV130(a,'wind',hardV130()?.34:.46);return 0;}
+   // 14-cü gündən çox yaxında qalana doğru sürünür.
+   if(day>=14&&d>2.2&&d<6&&S.age>3)v=wildlifeStepV39(a,dx,dz,1.5,dt)>0?1.5:0;
+   S.age+=dt;return v;
+  }
+  if(d<7){setV130(a,'rattle');S.age=0;S.cd=Math.max(S.cd,.5);hintV130('viper','\u{1F40D} RATTLE VIPER \u00B7 it warns before it bites. Step back and it lets you go \u2014 or use your bow',4400);}
+  else if(d>95)a.goneV130=true;
+  return 0;
+ },
+ moose(a,S,dt,d,dx,dz){
+  const q=a.root.position;let v=0;const head=a.P130.head;
+  if(S.m==='leave')return leaveV130(a,dt,d,dx,dz,5.2);
+  if(S.m==='stun'){head.rotation.z=Math.sin(elapsed*9)*.16;head.rotation.x=-.35;if(S.t<=0){head.rotation.z=0;if(a.hp<a.maxHp*.35||S.fails>=4)setV130(a,'leave');else setV130(a,'rest',1.2);}return 0;}
+  if(S.m==='rush'){
+   const ox=q.x,oz=q.z,b=rushV130(a,a.speed,dt);pingV130(a,'MOOSE',dt);
+   if(!S.hit&&touchV130(a,ox,oz,1.95)){biteV130(a,'Moose charge',2.4);sBreak();S.left=Math.min(S.left,2.5);}
+   if(b===1&&!S.hit){HUNT_V130.stuns++;S.fails++;sBreak();shake=Math.max(shake,.25);rockDustV40(q.x+S.x*1.4,q.y+1.4,q.z+S.z*1.4,5);setV130(a,'stun',3.3);showEvent('\u{1F4AB} The moose is stunned \u00B7 double damage now!',2400);return 0;}
+   if(b||S.left<=0){S.fails++;setV130(a,S.fails>=4?'leave':'rest',1.5+Math.random()*.8);}
+   return a.speed;
+  }
+  if(S.m==='rest'){                                                  // dibdən vurmur: əvvəl məsafə açır, sonra dönür
+   if(S.t<=0&&(d>8.5||S.t<-2.5)){setV130(a,d<30?'warn':'approach',1.05);return 0;}
+   if(d<11)return wildlifeStepV39(a,-dx-dz*S.side*.5,-dz+dx*S.side*.5,5.4,dt)>0?5.4:0;return 0;}
+  if(S.m==='warn'){
+   turnCreatureToward(a.root,dx,dz,dt,6);head.rotation.x+=(-.5-head.rotation.x)*Math.min(1,dt*7);pingV130(a,'MOOSE',dt);
+   if(d>27){setV130(a,'approach');S.mad=0;return 0;}
+   if(S.t<=0){if(protectedByShelter()){setV130(a,'leave');return 0;}lockV130(a,.3,8);setV130(a,'rush');sGrowl();}
+   return 0;
+  }
+  // gəzinti: oyunçunun yoluna tərəf ağır-ağır gəlir; ~14 m-də hirslənir
+  head.rotation.x+=((d>20?-.25+Math.sin(elapsed*.7+a.phase)*.2:0)-head.rotation.x)*Math.min(1,dt*3);
+  if(d<(S.mad?26:hardV130()?17:14)){S.mad=1;setV130(a,'warn',1.5);sGrowl();rockDustV40(q.x,q.y+.2,q.z,2);hintV130('moose','\u{1F98C} BULL MOOSE \u00B7 back away while it stamps, or stand before a tree and sidestep \u2014 it will ram the trunk',4800);return 0;}
+  S.age+=dt;if(S.age>70||d>110){setV130(a,'leave');return 0;}
+  const s=S.side*Math.min(9,d*.3);v=wildlifeStepV39(a,dx-dz/d*s,dz+dx/d*s,d>34?4.4:SPEC_V130.moose.walk,dt)>0?(d>34?4.4:2.1):0;return v;
+ },
+ panther(a,S,dt,d,dx,dz){
+  const q=a.root.position,vis=seenV130(q,d),safe=safeSpotV130();let v=0;S.cd=Math.max(0,S.cd-dt*.0);
+  if(S.m==='leave')return leaveV130(a,dt,d,dx,dz,8);
+  if(S.m==='rush'){
+   const ox=q.x,oz=q.z,b=rushV130(a,12.5,dt);S.lift=Math.sin(Math.min(1,(S.age+=dt)/.42)*Math.PI)*.75;
+   if(!S.hit&&touchV130(a,ox,oz,1.55)){biteV130(a,'Shadow panther',1.3);sGrowl();}
+   if(b||S.left<=0){S.lift=0;S.fails++;if(S.fails>=3)setV130(a,'leave');else{setV130(a,'slink',2.6);S.cd=3;}}
+   return 12.5;
+  }
+  if(S.m==='wind'){
+   turnCreatureToward(a.root,dx,dz,dt,16);pingV130(a,'BEHIND YOU',dt);
+   if(vis&&S.t<.3){HUNT_V130.stared++;S.cd=3.4;S.fails+=.7;setV130(a,S.fails>=2?'leave':'slink',2.8);hintV130('stare','\u{1F441}\uFE0F You caught its eyes \u00B7 the panther slips away',2400);return 0;}
+   if(S.t<=0){lockV130(a,.12,1.6);S.age=0;setV130(a,'rush');}
+   return 0;
+  }
+  if(S.m==='slink'){v=wildlifeStepV39(a,-dx-dz*S.side*.9,-dz+dx*S.side*.9,7,dt)>0?7:0;if(S.t<=0||d>26)setV130(a,'approach');return v;}
+  S.cd=Math.max(0,S.cd);S.age+=dt;if(S.age>75||!S.night&&!isNight()&&dayT<.5){setV130(a,'leave');return 0;}
+  if(vis&&d<34){                                                     // baxılanda donur
+   S.seen+=dt;turnCreatureToward(a.root,dx,dz,dt,3);
+   if(d<20&&!S.told){S.told=true;hintV130('panther','\u{1F441}\uFE0F SHADOW PANTHER \u00B7 it freezes while you watch it. Keep your eyes on it, strike first, or go to a fire',4800);}
+   if(S.seen>(hardV130()?8:5.5)){S.seen=0;S.fails++;HUNT_V130.stared++;if(S.fails>=3)setV130(a,'leave');else setV130(a,'slink',3);}
+   return 0;
+  }
+  if(safe){const w=FIRE.radius*.75+7,r=d<w?-1:d>w+5?.8:0;return wildlifeStepV39(a,-dz/d*S.side+dx/d*r,dx/d*S.side+dz/d*r,2.6,dt)>0?2.6:0;}
+  const sp=d>24?a.speed:d>9?4.6:3.6;S.step=(S.step||0)+sp*dt;if(d<15&&S.step>5){S.step=0;sTwigV130();}
+  if(d<4.9&&S.cd<=0){setV130(a,'wind',hardV130()?.55:.75);try{growlV54(.9);}catch(e){}return 0;}
+  const side=d>12?S.side*Math.min(7,d*.35):0;return d>4.2?(wildlifeStepV39(a,dx-dz/d*side,dz+dx/d*side,sp,dt)>0?sp:0):0;
+ }
+};
+function animV130(a,S,dt,v){
+ const P=a.P130,k=a.hunterV130,e=Math.min(1,dt*10);S.gait+=dt*(v>6?13:v>.3?4+v*1.1:0);const g=Math.sin(S.gait),amp=v>.3?Math.min(.75,.22+v*.055):0;
+ a.root.position.y=terrainHeightAt(a.root.position.x,a.root.position.z)+(S.lift||0)+(v>.3&&k!=='viper'?Math.abs(g)*(v>6?.09:.03):0);
+ if(k==='viper'){
+  const mv=v>.3;P.coil.visible=!mv;P.long.visible=mv;P.tail.visible=!mv;
+  if(mv)P.long.rotation.y=Math.sin(elapsed*9+a.phase)*.16;
+  const up=S.m==='rattle'||S.m==='wind'||S.m==='strike'?1:0,wd=S.m==='wind'?1:0;S.up=(S.up||0)+(up-(S.up||0))*e;S.wd=(S.wd||0)+(wd-(S.wd||0))*e;
+  const hz=mv?-.72:-.1+S.wd*.16-S.ext*1.85,hy=mv?.1:.34+S.up*.24-S.ext*.06+Math.sin(elapsed*3+a.phase)*.012;P.head.position.set(mv?0:Math.sin(elapsed*2.1+a.phase)*.05*(1-S.ext),hy,hz);
+  P.neck.visible=!mv;const by=.24,bz=.06,L=Math.hypot(hy-by,hz-bz);P.neck.position.copy(P.head.position);P.neck.scale.z=Math.max(.05,L);P.neck.rotation.x=Math.atan2(hy-by,bz-hz);
+  P.tail.rotation.z=up?Math.sin(elapsed*70)*.22:.5;P.tail.rotation.x=up?0:.9;return;
+ }
+ if(P.legs4)for(let i=0;i<4;i++)P.legs4[i].rotation.x=v>6?Math.sin(S.gait+(i<2?0:2.4)+(i%2)*.35)*amp:S.m==='warn'&&i===0?-.35-Math.sin(elapsed*9)*.3:Math.sin(S.gait+(i===0||i===3?0:Math.PI))*amp;
+ else{const c=k==='panther'&&(S.m==='wind'||v<.3&&S.m==='approach')?1:0;S.cr=(S.cr||0)+(c-(S.cr||0))*e;
+  P.legs[0].rotation.x=S.lift>.05?.9:g*amp;P.legs[1].rotation.x=S.lift>.05?-.8:Math.sin(S.gait+(v>5?2.5:Math.PI))*amp;
+  if(k==='panther'){a.root.scale.y=a.baseScale*(1-S.cr*.2);P.head.rotation.x=S.cr*.1;}
+  else P.head.rotation.x+=((S.m==='wind'?-.3:0)-P.head.rotation.x)*e;
+  P.tail.rotation.y=Math.sin(elapsed*(S.m==='wind'?11:3)+a.phase)*.35;}
+}
+function updateHunterV130(a,dt){
+ if(dt<=0||a.hp<=0)return true;
+ const S=a.H130,q=a.root.position,p=camHolder.position,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.001;
+ S.t-=dt;S.cd=Math.max(0,S.cd-dt);a.hunting=S.m!=='leave'&&!(a.hunterV130==='viper'&&S.m==='approach')&&!(a.hunterV130==='moose'&&S.m==='approach')&&!(a.hunterV130==='panther'&&!S.told);a.spooked=false;
+ if((quietNightV107()||gameOver||journeying)&&S.m!=='leave')setV130(a,'leave');
+ if(d>150)a.goneV130=true;
+ const v=AI_V130[a.hunterV130](a,S,dt,d,dx,dz)||0;animV130(a,S,dt,v);return true;
+}
+function packTickV130(dt){
+ const H=HUNT_V130;
+ for(let i=animals.length-1;i>=0;i--)if(animals[i]&&animals[i].goneV130)removeAnimal(animals[i]);
+ for(let i=H.packs.length-1;i>=0;i--){const K=H.packs[i];K.gap-=dt;K.list=K.list.filter(a=>a.hp>0&&animals.includes(a));if(!K.list.length){H.packs.splice(i,1);continue;}
+  if(K.turn&&(!K.list.includes(K.turn)||!['wind','rush'].includes(K.turn.H130.m)))K.turn=null;
+  K.age+=dt;if((K.list.length<=1&&K.made>1||K.age>80)&&!K.fled){K.fled=true;for(const a of K.list)if(a.H130.m!=='leave')setV130(a,'leave');if(K.age<=80)showEvent('\u{1F43E} The last jackal runs for it',1800);}
+ }
+}
+
+/* ---------- 6) Doğulma ---------- */
+function spotV130(r0,r1,test){
+ const p=camHolder.position,probe={};for(let i=0;i<34;i++){const an=Math.random()*6.283,r=r0+Math.random()*(r1-r0),x=p.x+Math.cos(an)*r,z=p.z+Math.sin(an)*r;
+  if(Math.max(Math.abs(x),Math.abs(z))>WORLD_V48.edge-45||onWaterAt(x,z)||Math.abs(terrainHeightAt(x,z)-p.y)>10||Math.abs(terrainHeightAt(x+1.5,z)-terrainHeightAt(x-1.5,z))>1.8||wildlifeBlockedV39(probe,x,z)||!campaignAllowsPosition(x,z)||test&&!test(x,z))continue;return {x,z};}
+ return null;
+}
+function roomV130(n){for(let g=0;g<8&&animals.length+n>ECOLOGY.maxAnimals+3;g++){const c=animals.find(a=>farRemovableV48(a)&&!inViewV77(a.root.position));if(!c)break;removeAnimal(c);}return animals.length+n<=ECOLOGY.maxAnimals+4;}
+function spawnHunterV130(kind){
+ const p=camHolder.position,out=(x,z)=>!inViewV77({x,z});
+ if(kind==='puma')return spawnForestPumasV61(true,1).length>0;
+ if(kind==='leopards'){const n=animals.length;spawnLeopardPackV52();return animals.length>n;}
+ if(!roomV130(kind==='jackal'?3:1))return false;
+ if(kind==='jackal'){
+  const c=spotV130(38,54,out);if(!c)return false;const n=LOW_POWER?3:campaignDay()>=18?4:3,K={list:[],turn:null,gap:1,age:0,made:n};
+  for(let i=0;i<n;i++){const a=i/n*6.283,x=c.x+Math.cos(a)*1.9,z=c.z+Math.sin(a)*1.9,ok=!onWaterAt(x,z)&&!wildlifeBlockedV39({},x,z),j=makeV130('jackal',ok?x:c.x+i*.3,ok?z:c.z,K);j.idx130=i;j.H130.side=i%2?1:-1;K.list.push(j);}
+  HUNT_V130.packs.push(K);sYipV130(.26);hintV130('jackal','\u{1F43E} JACKALS \u00B7 they dash in one by one to steal your raw meat. Hit the thief to get it back; fire keeps them off',4600);return true;
+ }
+ if(kind==='viper'){
+  // gedilən istiqamətdə, yolun üstündə
+  const sp=Math.hypot(playerVelV44.x,playerVelV44.z);camera.getWorldDirection(fwd);const ux=sp>1?playerVelV44.x/sp:fwd.x,uz=sp>1?playerVelV44.z/sp:fwd.z;
+  const c=spotV130(17,27,(x,z)=>{const d=Math.hypot(x-p.x,z-p.z);return ((x-p.x)*ux+(z-p.z)*uz)/d>.93;});if(!c)return false;makeV130('viper',c.x,c.z);return true;
+ }
+ const c=spotV130(kind==='moose'?40:34,kind==='moose'?56:48,out);if(!c)return false;const a=makeV130(kind,c.x,c.z);a.H130.night=isNight();
+ if(kind==='panther'){sTwigV130();a.H130.age=0;}
+ return true;
+}
+function poolV130(){
+ const p=camHolder.position,reg=regionAtV48(p.x,p.z),d=campaignDay(),win=season==='winter',night=isNight(),dusk=dayT>.55||night,o=[],add=(k,w)=>{if(w>0)o.push([k,k===HUNT_V130.last?w*.25:w]);};
+ if(['mountain','plateau','mammoth','border'].includes(reg)||volcanoLandV109())return o;
+ const open=['prairie','plains','river','home','bloom'].includes(reg),wood=['northwood','foothills','river','home'].includes(reg),sav=/avanna/.test(activeBiome);
+ if(blockyV85.on){
+  if(!night&&open&&d>=3)add('jackal',reg==='home'&&!sav?2:3.4);
+  if(!night&&!win&&d>=4&&!mountedV49&&activeBiome!=='tundra')add('viper',reg==='prairie'||reg==='bloom'||sav?3:1.8);
+  if(!night&&wood&&d>=6)add('moose',reg==='home'?1.5:3.2);
+  if(dusk&&wood&&d>=8&&!mountedV49&&!(night&&leopardNightV107()))add('panther',night?3:4);
+ }
+ if(!night&&d>=9&&pumaCountV61()<2)add('puma',1.5);
+ if(!night&&d>=10&&reg!=='home'&&!animals.some(a=>a.leopardV52))add('leopards',1.1);
+ return o;
+}
+// Əsl təhlükə: ovlayan heyvan 34 m-də, sakit yırtıcı 20 m-də. Uzaqda otlayan sürü və gəzən ayı ritmi dayandırmır.
+function dangerNearV130(){
+ const p=camHolder.position,far=q=>Math.hypot(q.x-p.x,q.z-p.z);
+ for(const e of enemies)if(e.state!=='fleeing'&&far(e.root.position)<40)return true;
+ for(const a of animals){if(!(a.hp>0)||!a.root)continue;const d=far(a.root.position);if(d>75)continue;
+  if(a.hunterV130){const S=a.H130;if(S.m!=='leave'&&d<(a.hunterV130==='viper'&&S.m==='approach'?15:70))return true;continue;}
+  if(a.critV121||isHerbivore(a)&&!a.enraged)continue;
+  const pred=a.puma||a.leopardV52||a.lynxV55||a.dayBear||a.fogBearV64||a.raptorV55||a.wildOstrichV44||a.youngBearV108||a.nightSaberV39||a.packQuillV50||a.quillV42||a.lion;
+  if((a.hunting||a.enraged||a.catAttackV62)&&d<34||pred&&d<20)return true;}
+ return false;
+}
+function needV130(){
+ const d=campaignDay();let n=d<6?72:d<12?56:d<25?46:38;if(hardV130())n*=.68;if(isNight())n*=1.25;
+ const t=aiV53.mode==='off'?0:aiV53.tension;n*=t<-.4?1.5:t>.5?.85:1;return n*(.8+Math.random()*.4);
+}
+// Niyə gəlmir: boş sətir — gələ bilər.
+function blockV130(){
+ if(campaignDay()<3||flowV42.step<6)return 'early';if(calmV92())return 'peaceful';if(!actionAllowedV42()||gameOver||journeying)return 'paused';
+ if(quietNightV107())return 'quiet';if(directorV42.active||directorV42.pending||fogV70.active||stampedeV69.active||worldEvent.active)return 'event';if(TALK_V128.on)return 'talk';if(WONDER_V129.cur)return 'wonder';
+ if(playerHealth<35)return 'hurt';if(aiV53.calmT>0)return 'calm';if(protectedByShelter()||nearestFireDist()<FIRE.radius+3)return 'camp';return '';
+}
+function rhythmV130(dt){
+ const H=HUNT_V130;H.chk-=dt;if(H.chk>0)return;const st=.5-H.chk;H.chk=.5;
+ if(!H.need)H.need=needV130();
+ H.why=blockV130();if(H.why==='early'||H.why==='peaceful'||H.why==='paused'||H.why==='quiet')return;
+ if(dangerNearV130()){H.lull=Math.max(0,H.lull-st*.6);H.why='danger';if(H.lull<H.need*.5)H.lull=Math.min(H.lull,H.need*.25);return;}
+ if(H.why){H.lull=Math.min(H.need*.85,H.lull+st*.7);return;}
+ H.lull+=st;if(H.lull<H.need)return;
+ const L=poolV130();if(!L.length){H.lull=H.need*.8;return;}
+ let s=0;for(const k of L)s+=k[1];let r=Math.random()*s,k=L[0][0];for(const c of L){r-=c[1];if(r<=0){k=c[0];break;}}
+ if(spawnHunterV130(k)){H.last=k;H.lull=0;H.need=needV130();}else H.lull=H.need-4;
+}
+// Köhnə gündüz pişikləri günlə güclənir (bir heyvana bir dəfə).
+function boostV130(){const d=campaignDay(),k=(1+Math.min(.6,Math.max(0,d-9)*.02))*(hardV130()?1.2:1);if(k<=1)return;
+ for(const a of animals){if(a.boostV130||!(a.hp>0)||!(a.puma||a.leopardV52||a.lynxV55)||a.mountainV107||a.nightSaberV39||a.tiger||a.lion||a.boss)continue;a.boostV130=true;const f=a.hp/(a.maxHp||a.hp);a.maxHp=Math.round((a.maxHp||a.hp)*k);a.hp=Math.max(1,Math.round(a.maxHp*f));a.damage=Math.round((a.damage||14)*(1+(k-1)*.5));HUNT_V130.boosted++;}}
+
+/* ---------- 7) Bağlantılar ---------- */
+updateWildOstrichV44=(c=>function(a,dt){if(a&&a.hunterV130){safeV130('ai-'+a.hunterV130,()=>updateHunterV130(a,dt));return true;}return c.apply(this,arguments);})(updateWildOstrichV44);
+let boostT_V130=0;
+updateAnimals=(c=>function(dt){
+ const r=c.apply(this,arguments);
+ if(dt>0&&!flowV42.restoring){safeV130('pack',()=>packTickV130(dt));safeV130('poison',()=>poisonTickV130(dt));if(!journeying)safeV130('rhythm',()=>rhythmV130(dt));
+  boostT_V130-=dt;if(boostT_V130<=0){boostT_V130=.6;safeV130('boost',boostV130);}
+  if(!HUNT_V130.warmed&&flowV42.started&&flowV42.step>=6&&!BOOT_V127.queue.length){HUNT_V130.warmed=true;safeV130('warm',()=>{const g=new THREE.Group(),m=new THREE.Mesh(boxGeoV129([[.1,.1,.1,0,0,0,0xffffff]],'h130:warm'),eyeMatV130());g.add(m);warmV129(g);});}}
+ return r;
+})(updateAnimals);
+hitAnimal=(c=>function(a,dmg,source){
+ if(!a||!a.hunterV130||!(a.hp>0))return c.apply(this,arguments);
+ const k=a.hunterV130,S=a.H130,base=dmg||AXE_TIERS[axeTier].dmg,args=[...arguments];
+ if(k==='moose'&&S.m==='stun')args[1]=base*2;
+ if(S.carry>0){const n=S.carry;S.carry=0;a.P130.loot.visible=false;HUNT_V130.returned+=n;spawnMeat(a.root.position,n);showEvent('\u{1F43E} The thief dropped your meat!',1900);}
+ const r=c.apply(this,args);
+ if(a.hp>0){
+  if(k==='jackal'){if(a.packV130&&a.packV130.turn===a)a.packV130.turn=null;if(S.m!=='leave')setV130(a,'back',1.5);S.cd=Math.max(S.cd,2);}
+  else if(k==='viper'){if(a.hp<=1)setV130(a,'leave');}
+  else if(k==='moose'){S.mad=1;if(S.m==='approach'||S.m==='leave'&&a.hp>a.maxHp*.35){setV130(a,'warn',1);}}
+  else if(S.m!=='rush'){S.told=true;S.fails+=.5;S.cd=Math.max(S.cd,2.2);setV130(a,S.fails>=3?'leave':'slink',2);}
+ }
+ return r;
+})(hitAnimal);
+isHerbivore=(c=>function(a){return a&&a.hunterV130?false:c.apply(this,arguments);})(isHerbivore);
+animalNameV42=(c=>function(a){return a&&a.hunterV130?SPEC_V130[a.hunterV130].name:c.apply(this,arguments);})(animalNameV42);
+animalIconV49=(c=>function(a){return a&&a.hunterV130?SPEC_V130[a.hunterV130].icon:c.apply(this,arguments);})(animalIconV49);
+animalRadius=(c=>function(a){return a&&a.hunterV130?SPEC_V130[a.hunterV130].r:c.apply(this,arguments);})(animalRadius);
+animalContactDistance=(c=>function(a){return a&&a.hunterV130?SPEC_V130[a.hunterV130].r+.35:c.apply(this,arguments);})(animalContactDistance);
+farRemovableV48=(c=>function(a){return a&&a.hunterV130?false:c.apply(this,arguments);})(farRemovableV48);
+lodExemptV90=(c=>function(a){return !!(a&&a.hunterV130)||c.apply(this,arguments);})(lodExemptV90);
+speciesOfV57=(c=>function(a,enemy){return a&&a.hunterV130?a.hunterV130:c.apply(this,arguments);})(speciesOfV57);
+safeV130('book',()=>{for(const k of ['jackal','viper','moose','panther'])BOOK_V57.push([k,SPEC_V130[k].icon,SPEC_V130[k].name,k==='jackal'||k==='viper'?'u':'r']);TROPHY_V57.moose=['antlers','\u{1F98C} Moose antlers'];});
+DIFF_V92.hard.info='Hunters come more often \u00B7 damage taken \u00D71.4 \u00B7 weaker hits \u00B7 faster energy drain';
+safeV130('diffUi',()=>updateDiffUiV92());
+function clearHuntersV130(){for(const a of [...animals])if(a.hunterV130)removeAnimal(a);HUNT_V130.packs.length=0;HUNT_V130.lull=0;HUNT_V130.need=0;HUNT_V130.poison.n=0;}
+restoreV42=(c=>async function(d){const r=await c.apply(this,arguments);safeV130('restore',()=>{clearHuntersV130();const h=d&&d.huntV130;HUNT_V130.hint={};if(h&&typeof h==='object')for(const k of ['jackal','viper','moose','panther','stare'])if(Number.isFinite(h[k]))HUNT_V130.hint[k]=Math.max(0,Math.min(99,h[k]|0));});return r;})(restoreV42);
+snapshotV42=(c=>function(){const d=c.apply(this,arguments);safeV130('save',()=>{const o={};for(const k of ['jackal','viper','moose','panther','stare'])if(HUNT_V130.hint[k])o[k]=HUNT_V130.hint[k];d.huntV130=o;});return d;})(snapshotV42);
+setDifficultyV92=(c=>function(mode){const r=c.apply(this,arguments);if(mode==='peaceful')safeV130('calm',clearHuntersV130);HUNT_V130.need=0;return r;})(setDifficultyV92);
+if(flowV42.debug&&window.wildValleyTestV44)window.wildValleyTestV44.v130={H:HUNT_V130,spawn:k=>spawnHunterV130(k),put:(k,x,z)=>{const K=k==='jackal'?{list:[],turn:null,gap:1,age:0,made:1}:null,a=makeV130(k,x,z,K);if(K){K.list.push(a);a.idx130=0;HUNT_V130.packs.push(K);}return a;},clear:clearHuntersV130,poison:poisonV130,pool:poolV130,
+ state:()=>({errs:[...errOnceV130],lull:+HUNT_V130.lull.toFixed(1),need:+HUNT_V130.need.toFixed(1),why:HUNT_V130.why,count:HUNT_V130.count,bites:HUNT_V130.bites,stolen:HUNT_V130.stolen,returned:HUNT_V130.returned,stuns:HUNT_V130.stuns,stared:HUNT_V130.stared,boosted:HUNT_V130.boosted,poison:HUNT_V130.poison.n,live:animals.filter(a=>a.hunterV130).map(a=>[a.hunterV130,a.H130.m,a.hp,+Math.hypot(a.root.position.x-camHolder.position.x,a.root.position.z-camHolder.position.z).toFixed(1)])})};
+/* /V130 */
 
 
 
